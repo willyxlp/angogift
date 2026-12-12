@@ -1,0 +1,45 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: angogift
+          POSTGRES_PASSWORD: angogift
+          POSTGRES_DB: angogift
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://angogift:angogift@localhost:5432/angogift?schema=public
+      JWT_SECRET: ci-secret
+      MCX_PROVIDER: sandbox
+      MCX_WEBHOOK_SECRET: ci-webhook-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Shared package tests
+        run: pnpm --filter @angogift/shared test
+      - name: Migrate and seed
+        working-directory: apps/api
+        run: npx prisma migrate deploy && npx prisma db seed
+      - name: API end-to-end tests
+        run: pnpm --filter @angogift/api test
+      - name: Build API
+        run: pnpm --filter @angogift/api build
+      - name: Build web portal
+        run: pnpm --filter @angogift/web build
+      - name: Typecheck mobile app
+        run: pnpm --filter @angogift/mobile typecheck

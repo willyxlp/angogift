@@ -7,6 +7,7 @@ import { AuthUser, CurrentUser, Public } from '../common/auth';
 
 class SearchDto {
   @IsOptional() @IsString() q?: string;
+  @IsOptional() @IsString() ids?: string; // comma-separated, for "recently viewed"
   @IsOptional() @IsString() category?: string; // slug
   @IsOptional() @IsString() occasion?: string; // slug
   @IsOptional() @IsString() store?: string; // slug
@@ -70,6 +71,7 @@ export class CatalogService {
     const pageSize = dto.pageSize ?? 20;
     const where: Prisma.ProductWhereInput = {
       ...visible,
+      ...(dto.ids && { id: { in: dto.ids.split(',').slice(0, 50) } }),
       ...(dto.q && {
         OR: [
           { name: { contains: dto.q, mode: 'insensitive' } },

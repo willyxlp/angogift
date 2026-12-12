@@ -33,11 +33,12 @@ export class OrdersService {
 
   /** Prices an order without creating it. Used by the checkout screen. */
   async quote(dto: CheckoutDto) {
-    const priced = await this.price(this.prisma, dto);
+    const priced = await this.price(this.prisma, dto, false);
     return { ...priced.totals, lines: priced.lines.map(({ variantId, ...l }) => l), deliveryEtaMins: priced.etaMins };
   }
 
-  private async price(tx: Tx, dto: CheckoutDto) {
+  /** strict=false for quotes: the customer may not have typed the address yet. */
+  private async price(tx: Tx, dto: CheckoutDto, strict = true) {
     const store = await tx.store.findFirst({ where: { id: dto.storeId, status: 'APPROVED' } });
     if (!store) throw new NotFoundException('Loja indisponível');
 
@@ -47,10 +48,10 @@ export class OrdersService {
       PLATFORM_DELIVERY: store.offersPlatformDelivery,
     };
     if (!offered[dto.fulfilment]) throw new BadRequestException('Esta loja não oferece esse tipo de entrega');
-    if (dto.fulfilment !== 'PICKUP' && (!dto.deliveryMunicipality || !dto.deliveryAddress)) {
+    if (dto.fulfilment !== 'PICKUP' && (!dto.deliveryMunicipality || (strict && !dto.deliveryAddress))) {
       throw new BadRequestException('Indique a morada de entrega');
     }
-    if (dto.isGift && dto.fulfilment !== 'PICKUP' && (!dto.recipientName || !dto.recipientPhone)) {
+    if (strict && dto.isGift && dto.fulfilment !== 'PICKUP' && (!dto.recipientName || !dto.recipientPhone)) {
       throw new BadRequestException('Indique o nome e telefone de quem recebe o presente');
     }
 
