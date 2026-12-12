@@ -1,0 +1,473 @@
+// AngoGift data model. All money is integer kwanza (Kz).
+// Enum values mirror packages/shared/src/statuses.ts.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  COURIER
+  ADMIN
+}
+
+enum StoreRole {
+  OWNER
+  MANAGER
+  EMPLOYEE
+  FINANCE
+}
+
+enum StoreStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum FulfilmentType {
+  PLATFORM_DELIVERY
+  STORE_DELIVERY
+  PICKUP
+}
+
+enum OrderStatus {
+  AWAITING_PAYMENT
+  CONFIRMED
+  ACCEPTED
+  PREPARING
+  READY_FOR_PICKUP
+  AWAITING_COURIER
+  PICKED_UP
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+  REJECTED
+  DISPUTED
+}
+
+enum PaymentStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  CANCELLED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum PaymentMethod {
+  MULTICAIXA_EXPRESS
+  CASH_ON_DELIVERY
+  BANK_TRANSFER
+}
+
+enum StockReason {
+  MANUAL_ADJUSTMENT
+  ORDER_RESERVED
+  ORDER_RELEASED
+  RESTOCK
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String?  @unique
+  phone        String   @unique // Angolan mobile, e.g. +244923000000
+  name         String
+  passwordHash String
+  role         UserRole @default(CUSTOMER)
+  locale       String   @default("pt")
+  isSuspended  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  addresses        Address[]
+  memberships      StoreMember[]
+  orders           Order[]          @relation("CustomerOrders")
+  favorites        Favorite[]
+  courierDeliveries Delivery[]      @relation("CourierDeliveries")
+  courierProfile   CourierProfile?
+  importantDates   ImportantDate[]
+  notifications    Notification[]
+}
+
+model Address {
+  id           String  @id @default(cuid())
+  userId       String
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label        String // "Casa", "Trabalho"
+  province     String  @default("Luanda")
+  municipality String // e.g. Talatona, Belas, Maianga
+  neighbourhood String?
+  street       String
+  reference    String? // landmark directions are common in Luanda
+  lat          Float?
+  lng          Float?
+  isDefault    Boolean @default(false)
+}
+
+model Store {
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  name            String
+  description     String
+  logoUrl         String?
+  coverUrl        String?
+  phone           String
+  municipality    String
+  address         String
+  status          StoreStatus   @default(PENDING)
+  nif             String? // Angolan tax id, for verification
+  commissionBps   Int?          // overrides platform default when set
+  openingHours    Json?         // { mon: ["08:00","18:00"], ... }
+  policies        String?
+  offersPickup    Boolean       @default(true)
+  offersStoreDelivery Boolean   @default(false)
+  offersPlatformDelivery Boolean @default(true)
+  storeDeliveryFee Int          @default(0)
+  minOrderValue   Int           @default(0)
+  giftWrapFee     Int?          // null = no gift wrap offered
+  isFeatured      Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  members    StoreMember[]
+  products   Product[]
+  orders     Order[]
+  categories StoreCategory[]
+  serviceZones StoreZone[]
+}
+
+model StoreMember {
+  id        String    @id @default(cuid())
+  storeId   String
+  store     Store     @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      StoreRole
+  createdAt DateTime  @default(now())
+
+  @@unique([storeId, userId])
+}
+
+model Category {
+  id        String  @id @default(cuid())
+  slug      String  @unique
+  namePt    String
+  nameEn    String
+  icon      String? // icon name used by the apps
+  isGift    Boolean @default(true) // shown in the Gifts section
+  sortOrder Int     @default(0)
+
+  products Product[]
+  stores   StoreCategory[]
+}
+
+model StoreCategory {
+  storeId    String
+  categoryId String
+  store      Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([storeId, categoryId])
+}
+
+model Occasion {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  namePt    String
+  nameEn    String
+  emoji     String?
+  // Month/day when it's seasonal (e.g. 2/14); null for any-time occasions.
+  month     Int?
+  day       Int?
+  products  ProductOccasion[]
+}
+
+model Product {
+  id            String   @id @default(cuid())
+  storeId       String
+  store         Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  categoryId    String
+  category      Category @relation(fields: [categoryId], references: [id])
+  name          String
+  description   String
+  price         Int      // Kz
+  compareAtPrice Int?    // shows a discount when set
+  images        String[]
+  isAvailable   Boolean  @default(true)
+  isPersonalizable Boolean @default(false)
+  prepTimeMins  Int      @default(60)
+  popularity    Int      @default(0)
+  isFeatured    Boolean  @default(false)
+  isRemoved     Boolean  @default(false) // admin takedown
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  variants   ProductVariant[]
+  occasions  ProductOccasion[]
+  orderItems OrderItem[]
+  favorites  Favorite[]
+
+  @@index([storeId])
+  @@index([categoryId])
+}
+
+model ProductVariant {
+  id         String  @id @default(cuid())
+  productId  String
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name       String  // "Médio", "Chocolate", "Vermelho"
+  priceDelta Int     @default(0)
+  stock      Int     @default(0)
+  lowStockAt Int     @default(3)
+  sku        String?
+
+  movements  StockMovement[]
+  orderItems OrderItem[]
+}
+
+model StockMovement {
+  id        String         @id @default(cuid())
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  delta     Int
+  reason    StockReason
+  orderId   String?
+  actorId   String?
+  note      String?
+  createdAt DateTime       @default(now())
+}
+
+model ProductOccasion {
+  productId  String
+  occasionId String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  occasion   Occasion @relation(fields: [occasionId], references: [id], onDelete: Cascade)
+
+  @@id([productId, occasionId])
+}
+
+model Favorite {
+  userId    String
+  productId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, productId])
+}
+
+model DeliveryZone {
+  id           String  @id @default(cuid())
+  municipality String  @unique // Luanda municipalities for launch
+  fee          Int     // platform delivery fee in Kz
+  etaMins      Int     @default(90)
+  isActive     Boolean @default(true)
+
+  stores StoreZone[]
+}
+
+model StoreZone {
+  storeId String
+  zoneId  String
+  store   Store        @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  zone    DeliveryZone @relation(fields: [zoneId], references: [id], onDelete: Cascade)
+
+  @@id([storeId, zoneId])
+}
+
+model Coupon {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  percentOff  Int?
+  amountOff   Int?
+  minSubtotal Int       @default(0)
+  storeId     String?   // null = platform-wide
+  expiresAt   DateTime?
+  maxUses     Int?
+  uses        Int       @default(0)
+  isActive    Boolean   @default(true)
+}
+
+model Order {
+  id             String         @id @default(cuid())
+  number         String         @unique // human-friendly, e.g. AG-24A7K9
+  customerId     String
+  customer       User           @relation("CustomerOrders", fields: [customerId], references: [id])
+  storeId        String
+  store          Store          @relation(fields: [storeId], references: [id])
+  status         OrderStatus    @default(AWAITING_PAYMENT)
+  fulfilment     FulfilmentType
+  // Delivery snapshot (copied, so later address edits don't change past orders)
+  deliveryMunicipality String?
+  deliveryAddress String?
+  deliveryReference String?
+  recipientName  String?
+  recipientPhone String?
+  scheduledFor   DateTime?
+  windowLabel    String?        // "09:00–12:00"
+  // Gifting
+  isGift         Boolean        @default(false)
+  giftMessage    String?
+  hideSender     Boolean        @default(false)
+  giftWrap       Boolean        @default(false)
+  notes          String?
+  // Money
+  subtotal       Int
+  discount       Int            @default(0)
+  deliveryFee    Int
+  giftWrapFee    Int            @default(0)
+  total          Int
+  commissionBps  Int
+  commission     Int
+  storeEarnings  Int
+  couponCode     String?
+  // Delivery confirmation code shown to the recipient/customer
+  deliveryCode   String
+  rejectReason   String?
+  idempotencyKey String?        @unique
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  items    OrderItem[]
+  payments Payment[]
+  events   OrderEvent[]
+  delivery Delivery?
+
+  @@index([storeId, status])
+  @@index([customerId])
+}
+
+model OrderItem {
+  id          String          @id @default(cuid())
+  orderId     String
+  order       Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product         @relation(fields: [productId], references: [id])
+  variantId   String?
+  variant     ProductVariant? @relation(fields: [variantId], references: [id])
+  name        String          // snapshot
+  variantName String?
+  unitPrice   Int
+  quantity    Int
+  personalization String?
+}
+
+model OrderEvent {
+  id        String       @id @default(cuid())
+  orderId   String
+  order     Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  from      OrderStatus?
+  to        OrderStatus
+  actorId   String?
+  actorType String       // CUSTOMER, STORE, COURIER, ADMIN, SYSTEM
+  note      String?
+  createdAt DateTime     @default(now())
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  orderId           String
+  order             Order         @relation(fields: [orderId], references: [id])
+  method            PaymentMethod
+  provider          String        // "sandbox", "emis-gpo", ...
+  status            PaymentStatus @default(PENDING)
+  amount            Int
+  refundedAmount    Int           @default(0)
+  providerReference String?       @unique // id from the provider; unique prevents double-processing
+  phone             String?       // Multicaixa Express phone number
+  failureReason     String?
+  confirmedAt       DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  webhookEvents PaymentWebhookEvent[]
+}
+
+/// Every provider callback is stored, verified or not, for reconciliation.
+model PaymentWebhookEvent {
+  id            String   @id @default(cuid())
+  provider      String
+  eventId       String   // provider's event id, used for dedupe
+  paymentId     String?
+  payment       Payment? @relation(fields: [paymentId], references: [id])
+  signatureOk   Boolean
+  payload       Json
+  processedAt   DateTime?
+  createdAt     DateTime @default(now())
+
+  @@unique([provider, eventId])
+}
+
+model CourierProfile {
+  userId     String   @id
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicle    String   // "mota", "carro"
+  plate      String?
+  isVerified Boolean  @default(false)
+  isOnline   Boolean  @default(false)
+}
+
+model Delivery {
+  id          String    @id @default(cuid())
+  orderId     String    @unique
+  order       Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  courierId   String?
+  courier     User?     @relation("CourierDeliveries", fields: [courierId], references: [id])
+  fee         Int
+  courierPay  Int       @default(0)
+  assignedAt  DateTime?
+  pickedUpAt  DateTime?
+  deliveredAt DateTime?
+  proofNote   String?
+}
+
+model ImportantDate {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label     String   // "Aniversário da mãe"
+  month     Int
+  day       Int
+  recipientName String?
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  orderId   String?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId, readAt])
+}
+
+model Banner {
+  id        String  @id @default(cuid())
+  title     String
+  subtitle  String?
+  imageUrl  String
+  link      String? // e.g. "occasion:dia-da-mae"
+  sortOrder Int     @default(0)
+  isActive  Boolean @default(true)
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String   // "store.approve", "order.status", "payment.refund"
+  entityType String
+  entityId   String
+  data       Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+}

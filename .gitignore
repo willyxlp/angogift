@@ -1,0 +1,12 @@
+node_modules
+dist
+.next
+.expo
+*.log
+.env
+.env.local
+coverage
+web-build
+ios
+android
+*.tsbuildinfo
