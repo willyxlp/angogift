@@ -6,6 +6,7 @@ import { Loading, Modal, OrderBadge, PayBadge } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks';
 import { dateTime, fulfilmentPt, kz, methodPt, statusPt } from '@/lib/format';
+import { Icon } from '@/components/icons';
 
 export default function AdminOrders() {
   const [q, setQ] = useState('');
@@ -35,7 +36,7 @@ export default function AdminOrders() {
                 <td className="small">{dateTime(o.createdAt)}</td>
                 <td className="small">{o.store.name}</td>
                 <td className="small">{o.customer.name}<div className="muted">{o.customer.phone}</div></td>
-                <td className="small">{fulfilmentPt[o.fulfilment]}{o.delivery?.courier && <div>🛵 {o.delivery.courier.name}</div>}{o.fulfilment === 'PLATFORM_DELIVERY' && !o.delivery?.courier && !['DELIVERED', 'CANCELLED', 'REJECTED', 'AWAITING_PAYMENT'].includes(o.status) && <div className="badge warn">Sem estafeta</div>}</td>
+                <td className="small">{fulfilmentPt[o.fulfilment]}{o.delivery?.courier && <div className="row" style={{ gap: 6 }}><Icon name="bike" size={14} />{o.delivery.courier.name}</div>}{o.fulfilment === 'PLATFORM_DELIVERY' && !o.delivery?.courier && !['DELIVERED', 'CANCELLED', 'REJECTED', 'AWAITING_PAYMENT'].includes(o.status) && <div className="badge warn">Sem estafeta</div>}</td>
                 <td>{kz(o.total)}</td>
                 <td>{o.payments[0] && <PayBadge s={o.payments[0].status} />}</td>
                 <td><OrderBadge s={o.status} /></td>
@@ -81,7 +82,7 @@ function AdminOrderModal({ id, onClose, onChanged }: { id: string; onClose: () =
             <div className="row between" style={{ marginTop: 6 }}><b>Total</b><b>{kz(order.total)}</b></div>
             <div className="row between muted"><span>Comissão ({order.commissionBps / 100}%)</span><span>{kz(order.commission)}</span></div>
           </div>
-          {order.deliveryAddress && <div className="small">📍 {order.deliveryAddress}, {order.deliveryMunicipality}{order.recipientName && ` · Para ${order.recipientName} (${order.recipientPhone})`}</div>}
+          {order.deliveryAddress && <div className="small">{order.deliveryAddress}, {order.deliveryMunicipality}{order.recipientName && ` · Para ${order.recipientName} (${order.recipientPhone})`}</div>}
           {order.deliveryLat != null && order.deliveryLng != null && <MapView lat={order.deliveryLat} lng={order.deliveryLng} height={180} />}
           <div>
             <h3>Pagamentos</h3>
@@ -98,7 +99,7 @@ function AdminOrderModal({ id, onClose, onChanged }: { id: string; onClose: () =
               <div className="row" style={{ flexWrap: 'nowrap' }}>
                 <select value={courierId} onChange={(e) => setCourierId(e.target.value)}>
                   <option value="">Escolher estafeta…</option>
-                  {couriers.data?.filter((c) => c.courierProfile?.isVerified).map((c) => <option key={c.id} value={c.id}>{c.name} {c.courierProfile?.isOnline ? '🟢' : '⚪'} ({c._count.courierDeliveries} ativas)</option>)}
+                  {couriers.data?.filter((c) => c.courierProfile?.isVerified).map((c) => <option key={c.id} value={c.id}>{c.name} {c.courierProfile?.isOnline ? '· disponível' : '· indisponível'} ({c._count.courierDeliveries} ativas)</option>)}
                 </select>
                 <button className="btn" disabled={!courierId} onClick={() => run(() => api(`/admin/orders/${id}/assign`, { body: { courierId } }))}>Atribuir</button>
               </div>

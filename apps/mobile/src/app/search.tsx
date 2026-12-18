@@ -33,7 +33,7 @@ export default function Search() {
 
   return (
     <View style={s.screen}>
-      <Stack.Screen options={{ title: occ ? `${occ.emoji} ${name(occ)}` : '' }} />
+      <Stack.Screen options={{ title: occ ? name(occ) : '' }} />
       <View style={[s.input, s.row, { marginHorizontal: 16 }]}>
         <Ionicons name="search" size={18} color={colors.muted} />
         <TextInput style={{ flex: 1, fontSize: 16 }} autoFocus={!category && !occasion} value={q} onChangeText={setQ}
@@ -48,7 +48,7 @@ export default function Search() {
             <Chip key={v} label={l} on={sort === v} onPress={() => setSort(v)} />
           ))}
           {PRICE_CAPS.map((p) => <Chip key={p} label={`${t('maxPrice')} ${kz(p)}`} on={maxPrice === p} onPress={() => setMaxPrice(maxPrice === p ? null : p)} />)}
-          <Chip label={`📍 ${municipality}`} on={onlyMyArea} onPress={() => setOnlyMyArea(!onlyMyArea)} />
+          <Chip label={municipality} on={onlyMyArea} onPress={() => setOnlyMyArea(!onlyMyArea)} />
         </ScrollView>
       </View>
       <StateView loading={res.loading && !res.data} error={res.error} onRetry={res.reload} empty={res.data?.items.length === 0} emptyText={t('noResults')}>

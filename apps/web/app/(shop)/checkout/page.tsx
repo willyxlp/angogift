@@ -10,6 +10,7 @@ import { useCart } from '@/lib/cart';
 import { useApi } from '@/lib/hooks';
 import { useT } from '@/lib/i18n';
 import { useSession } from '@/lib/session';
+import { Icon } from '@/components/icons';
 
 const WINDOWS = ['09:00–12:00', '12:00–15:00', '15:00–18:00'];
 type Fulfilment = 'PLATFORM_DELIVERY' | 'STORE_DELIVERY' | 'PICKUP';
@@ -149,14 +150,14 @@ export default function Checkout() {
         <section className="card">
           <h2>{t('howToReceive')}</h2>
           <div className="row">
-            {option('PLATFORM_DELIVERY', `🛵 ${t('platformDelivery')}`, !!store?.offersPlatformDelivery)}
-            {option('STORE_DELIVERY', `🚚 ${t('storeDelivery')}`, !!store?.offersStoreDelivery)}
-            {option('PICKUP', `🏪 ${t('pickup')}`, !!store?.offersPickup)}
+            {option('PLATFORM_DELIVERY', t('platformDelivery'), !!store?.offersPlatformDelivery)}
+            {option('STORE_DELIVERY', t('storeDelivery'), !!store?.offersStoreDelivery)}
+            {option('PICKUP', t('pickup'), !!store?.offersPickup)}
           </div>
         </section>
 
         <section className="card">
-          <Toggle checked={isGift} onChange={setIsGift} label={<h2 style={{ margin: 0 }}>🎁 {t('isGift')}</h2>} />
+          <Toggle checked={isGift} onChange={setIsGift} label={<h2 style={{ margin: 0 }}>{t('isGift')}</h2>} />
           {isGift && (
             <div className="grid k2" style={{ marginTop: 12 }}>
               <Field label={t('recipientName')}><input value={recipientName} onChange={(e) => setRecipientName(e.target.value)} /></Field>
@@ -166,7 +167,7 @@ export default function Checkout() {
             </div>
           )}
           {store?.giftWrapFee != null && (
-            <div style={{ marginTop: 10 }}><Toggle checked={giftWrap} onChange={setGiftWrap} label={`🎀 ${t('addGiftWrap')} (+${kz(store.giftWrapFee)})`} /></div>
+            <div style={{ marginTop: 10 }}><Toggle checked={giftWrap} onChange={setGiftWrap} label={`${t('addGiftWrap')} (+${kz(store.giftWrapFee)})`} /></div>
           )}
         </section>
 
@@ -195,7 +196,7 @@ export default function Checkout() {
             </div>
           </section>
         ) : (
-          store && <section className="card"><h2>🏪 {t('pickup')}</h2><p style={{ margin: 0 }}>{store.name} · {store.municipality}</p></section>
+          store && <section className="card"><h2>{t('pickup')}</h2><p style={{ margin: 0 }}>{store.name} · {store.municipality}</p></section>
         )}
 
         <section className="card">
@@ -211,7 +212,7 @@ export default function Checkout() {
         <section className="card">
           <h2>{t('payment')}</h2>
           <div className="row" style={{ marginBottom: 10 }}>
-            {methods.data?.map((m) => <Chip key={m} on={method === m} onClick={() => setMethod(m)}>{m === 'MULTICAIXA_EXPRESS' ? `💳 ${t('mcx')}` : `💵 ${t('cod')}`}</Chip>)}
+            {methods.data?.map((m) => <Chip key={m} on={method === m} onClick={() => setMethod(m)}>{m === 'MULTICAIXA_EXPRESS' ? <><Icon name="card" size={16} />{t('mcx')}</> : <><Icon name="money" size={16} />{t('cod')}</>}</Chip>)}
           </div>
           {method === 'MULTICAIXA_EXPRESS' && <Field label={t('mcxPhone')}><input value={mcxPhone} onChange={(e) => setMcxPhone(e.target.value)} inputMode="tel" /></Field>}
         </section>

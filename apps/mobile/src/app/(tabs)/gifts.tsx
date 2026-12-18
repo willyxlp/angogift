@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { s, StateView } from '../../components/ui';
@@ -17,7 +18,7 @@ export default function Gifts() {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
           {occ.data?.map((o) => (
             <Pressable key={o.id} onPress={() => router.push(`/search?occasion=${o.slug}`)} style={[s.card, { width: '31%', alignItems: 'center', paddingVertical: 16 }]}>
-              <Text style={{ fontSize: 30 }}>{o.emoji}</Text>
+              <Ionicons name="heart-outline" size={26} color={colors.brand} />
               <Text numberOfLines={2} style={{ textAlign: 'center', fontWeight: '600', marginTop: 6, fontSize: 13, color: colors.ink }}>{name(o)}</Text>
             </Pressable>
           ))}

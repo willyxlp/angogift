@@ -130,14 +130,14 @@ export default function Checkout() {
         <View style={s.card}>
           <Text style={[s.h2, { marginBottom: 10 }]}>{t('howToReceive')}</Text>
           <View style={[s.row, { flexWrap: 'wrap' }]}>
-            {option('PLATFORM_DELIVERY', `🛵 ${t('platformDelivery')}`, !!store?.offersPlatformDelivery)}
-            {option('STORE_DELIVERY', `🚚 ${t('storeDelivery')}`, !!store?.offersStoreDelivery)}
-            {option('PICKUP', `🏪 ${t('pickup')}`, !!store?.offersPickup)}
+            {option('PLATFORM_DELIVERY', t('platformDelivery'), !!store?.offersPlatformDelivery)}
+            {option('STORE_DELIVERY', t('storeDelivery'), !!store?.offersStoreDelivery)}
+            {option('PICKUP', t('pickup'), !!store?.offersPickup)}
           </View>
         </View>
 
         <View style={s.card}>
-          <View style={s.between}><Text style={s.h2}>🎁 {t('isGift')}</Text><Switch value={isGift} onValueChange={setIsGift} trackColor={{ true: colors.brand }} thumbColor="#fff" /></View>
+          <View style={s.between}><Text style={s.h2}>{t('isGift')}</Text><Switch value={isGift} onValueChange={setIsGift} trackColor={{ true: colors.brand }} thumbColor="#fff" /></View>
           {isGift && (
             <View style={{ marginTop: 12 }}>
               <Field label={t('recipientName')} value={recipientName} onChangeText={setRecipientName} />
@@ -147,7 +147,7 @@ export default function Checkout() {
             </View>
           )}
           {store?.giftWrapFee != null && (
-            <View style={[s.between, { marginTop: 10 }]}><Text style={{ color: colors.ink }}>🎀 {t('addGiftWrap')} (+{kz(store.giftWrapFee)})</Text><Switch value={giftWrap} onValueChange={setGiftWrap} trackColor={{ true: colors.brand }} thumbColor="#fff" /></View>
+            <View style={[s.between, { marginTop: 10 }]}><Text style={{ color: colors.ink }}>{t('addGiftWrap')} (+{kz(store.giftWrapFee)})</Text><Switch value={giftWrap} onValueChange={setGiftWrap} trackColor={{ true: colors.brand }} thumbColor="#fff" /></View>
           )}
         </View>
 
@@ -184,7 +184,7 @@ export default function Checkout() {
         <View style={s.card}>
           <Text style={[s.h2, { marginBottom: 10 }]}>{t('payment')}</Text>
           <View style={[s.row, { flexWrap: 'wrap', marginBottom: 10 }]}>
-            {methods.data?.map((m) => <Chip key={m} label={m === 'MULTICAIXA_EXPRESS' ? `💳 ${t('mcx')}` : `💵 ${t('cod')}`} on={method === m} onPress={() => setMethod(m)} />)}
+            {methods.data?.map((m) => <Chip key={m} label={m === 'MULTICAIXA_EXPRESS' ? t('mcx') : t('cod')} on={method === m} onPress={() => setMethod(m)} />)}
           </View>
           {method === 'MULTICAIXA_EXPRESS' && <Field label={t('mcxPhone')} value={mcxPhone} onChangeText={setMcxPhone} keyboardType="phone-pad" />}
           <View style={[s.row, { alignItems: 'flex-end' }]}>

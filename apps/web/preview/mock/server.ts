@@ -35,7 +35,7 @@ function fresh(): A {
   const conversations = [{ id: 'cv-demo', customerId: ana.id, storeId: flores.id, lastMessageAt: at(12), customerReadAt: at(1), storeReadAt: at(12), createdAt: at(0) }];
   const messages = [
     { id: 'msg-demo-1', conversationId: 'cv-demo', senderId: ana.id, from: 'CUSTOMER', body: 'Boa tarde! Conseguem fazer um ramo só com rosas brancas?', orderId: null, createdAt: at(0) },
-    { id: 'msg-demo-2', conversationId: 'cv-demo', senderId: owner.userId, from: 'STORE', body: 'Boa tarde, Ana! Sim, conseguimos. Escolha o ramo de 12 rosas e escreva "brancas" nas notas da encomenda. 🌹', orderId: null, createdAt: at(12) },
+    { id: 'msg-demo-2', conversationId: 'cv-demo', senderId: owner.userId, from: 'STORE', body: 'Boa tarde, Ana! Sim, conseguimos. Escolha o ramo de 12 rosas e escreva "brancas" nas notas da encomenda.', orderId: null, createdAt: at(12) },
   ];
   return { ...s, passwords: {}, orders: [], movements: [], notifications: [], audit: [], payments: [], conversations, messages };
 }

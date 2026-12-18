@@ -30,7 +30,7 @@ const dict = {
     sort: 'Ordenar', relevance: 'Relevância', priceAsc: 'Preço ↑', priceDesc: 'Preço ↓', fastest: 'Mais rápido', maxPrice: 'Até',
     retry: 'Tentar novamente', loading: 'A carregar…', error: 'Algo correu mal', save: 'Guardar', add: 'Adicionar', remove: 'Remover',
     label: 'Nome (ex.: Casa)', dateLabel: 'Ex.: Aniversário da mãe', month: 'Mês', day: 'Dia', outOfStock: 'Esgotado',
-    sandboxApprove: '🧪 Simular aprovação (teste)', sandboxFail: '🧪 Simular recusa (teste)', orderPlaced: 'Encomenda criada',
+    sandboxApprove: 'Simular aprovação (teste)', sandboxFail: 'Simular recusa (teste)', orderPlaced: 'Encomenda criada',
     stores: 'Lojas', items: 'artigos', minutes: 'min', hours: 'h',
   },
   en: {
@@ -59,7 +59,7 @@ const dict = {
     sort: 'Sort', relevance: 'Relevance', priceAsc: 'Price ↑', priceDesc: 'Price ↓', fastest: 'Fastest', maxPrice: 'Up to',
     retry: 'Try again', loading: 'Loading…', error: 'Something went wrong', save: 'Save', add: 'Add', remove: 'Remove',
     label: 'Label (e.g. Home)', dateLabel: "E.g. Mum's birthday", month: 'Month', day: 'Day', outOfStock: 'Out of stock',
-    sandboxApprove: '🧪 Simulate approval (test)', sandboxFail: '🧪 Simulate decline (test)', orderPlaced: 'Order placed',
+    sandboxApprove: 'Simulate approval (test)', sandboxFail: 'Simulate decline (test)', orderPlaced: 'Order placed',
     stores: 'Stores', items: 'items', minutes: 'min', hours: 'h',
   },
 } as const;

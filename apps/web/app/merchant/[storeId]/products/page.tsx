@@ -127,7 +127,7 @@ export default function ProductsPage() {
               )}
               {config.data?.imageUploads && (
                 <label className="btn ghost sm upload">
-                  {uploading ? 'A enviar…' : '📷 Carregar fotos'}
+                  {uploading ? 'A enviar…' : 'Carregar fotos'}
                   <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden disabled={uploading} onChange={(e) => { upload(e.target.files); e.target.value = ''; }} />
                 </label>
               )}
@@ -155,7 +155,7 @@ export default function ProductsPage() {
                   <label key={o.id} className="row small" style={{ fontWeight: 400, gap: 4 }}>
                     <input type="checkbox" style={{ width: 'auto' }} checked={editing.occasionIds.includes(o.id)}
                       onChange={(e) => set({ occasionIds: e.target.checked ? [...editing.occasionIds, o.id] : editing.occasionIds.filter((x) => x !== o.id) })} />
-                    {o.emoji} {o.namePt}
+                    {o.namePt}
                   </label>
                 ))}
               </div>

@@ -38,7 +38,7 @@ export default function Dates() {
               <Text style={s.muted}>{String(d.day).padStart(2, '0')}/{String(d.month).padStart(2, '0')}{d.recipientName ? ` · ${d.recipientName}` : ''}</Text>
             </View>
             <View style={s.row}>
-              <Button title="🎁" variant="ghost" onPress={() => router.push('/gifts')} />
+              <Button title={t('gifts')} variant="ghost" onPress={() => router.push('/gifts')} />
               <Button title={t('remove')} variant="ghost" onPress={async () => { await api(`/me/important-dates/${d.id}`, { method: 'DELETE' }); list.reload(); }} />
             </View>
           </View>

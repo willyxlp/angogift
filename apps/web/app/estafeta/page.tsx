@@ -6,12 +6,13 @@ import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks';
 import { dateTime, kz } from '@/lib/format';
 import { useSession } from '@/lib/session';
+import { Icon } from '@/components/icons';
 
 const DONE = ['DELIVERED', 'CANCELLED', 'REJECTED'];
 const NEXT: Record<string, { to: string; label: string; hint: string }> = {
-  AWAITING_COURIER: { to: 'PICKED_UP', label: '📦 Recolhi na loja', hint: 'Vá à loja, confirme os artigos e recolha a encomenda.' },
-  PICKED_UP: { to: 'OUT_FOR_DELIVERY', label: '🛵 Estou a caminho', hint: 'Avise que está a caminho. O cliente acompanha na app.' },
-  OUT_FOR_DELIVERY: { to: 'DELIVERED', label: '✅ Entregue', hint: 'Peça o código de 4 dígitos a quem recebe.' },
+  AWAITING_COURIER: { to: 'PICKED_UP', label: 'Recolhi na loja', hint: 'Vá à loja, confirme os artigos e recolha a encomenda.' },
+  PICKED_UP: { to: 'OUT_FOR_DELIVERY', label: 'Estou a caminho', hint: 'Avise que está a caminho. O cliente acompanha na app.' },
+  OUT_FOR_DELIVERY: { to: 'DELIVERED', label: 'Entregue', hint: 'Peça o código de 4 dígitos a quem recebe.' },
 };
 
 /** Delivery operator's screen: today's jobs, one big next step each, and the way there. */
@@ -34,7 +35,7 @@ export default function CourierDeliveries() {
     <>
       <div className="courier-hero">
         <div>
-          <div className="page-kicker" style={{ color: '#ff9ec0' }}>Olá{user ? `, ${user.name.split(' ')[0]}` : ''} 👋</div>
+          <div className="page-kicker" style={{ color: '#ff9ec0' }}>Olá{user ? `, ${user.name.split(' ')[0]}` : ''}</div>
           <h1>Entregas</h1>
           {profile && <div className="small muted">{profile.vehicle}{profile.plate ? ` · ${profile.plate}` : ''} · {activeCount} em curso</div>}
         </div>
@@ -91,8 +92,8 @@ function DeliveryCard({ d, onChanged }: { d: any; onChanged: () => void }) {
   return (
     <section className="card courier-card">
       <div className="row between">
-        <div><b>{o.number}</b> <OrderBadge s={o.status} />{o.isGift && <span className="small"> · 🎁 Presente</span>}</div>
-        <div className="small muted">{o.windowLabel ? `🗓 ${o.scheduledFor?.slice(0, 10)} · ${o.windowLabel}` : d.assignedAt && `Atribuída ${dateTime(d.assignedAt)}`}</div>
+        <div><b>{o.number}</b> <OrderBadge s={o.status} />{o.isGift && <span className="small brand-c"> · Presente</span>}</div>
+        <div className="small muted">{o.windowLabel ? `${o.scheduledFor?.slice(0, 10)} · ${o.windowLabel}` : d.assignedAt && `Atribuída ${dateTime(d.assignedAt)}`}</div>
       </div>
 
       <div className="courier-legs">
@@ -100,31 +101,31 @@ function DeliveryCard({ d, onChanged }: { d: any; onChanged: () => void }) {
           <div className="small muted">1 · Recolher em</div>
           <b>{o.store.name}</b>
           <div className="small">{o.store.address}{o.store.municipality ? `, ${o.store.municipality}` : ''}</div>
-          {!done && o.store.phone && <a className="small" href={`tel:${o.store.phone}`}>📞 Ligar à loja</a>}
+          {!done && o.store.phone && <a className="small" href={`tel:${o.store.phone}`}><Icon name="phone" size={14} /> Ligar à loja</a>}
         </div>
         <div>
           <div className="small muted">2 · Entregar a</div>
           <b>{o.recipientName ?? o.customer?.name ?? '—'}</b>
           <div className="small">{destination || 'Morada oculta (entrega concluída)'}</div>
           {o.deliveryReference && <div className="small muted">Ref.: {o.deliveryReference}</div>}
-          {!done && (o.recipientPhone ?? o.customer?.phone) && <a className="small" href={`tel:${o.recipientPhone ?? o.customer?.phone}`}>📞 Ligar a quem recebe</a>}
+          {!done && (o.recipientPhone ?? o.customer?.phone) && <a className="small" href={`tel:${o.recipientPhone ?? o.customer?.phone}`}><Icon name="phone" size={14} /> Ligar a quem recebe</a>}
         </div>
       </div>
 
       {!done && o.deliveryLat != null && o.deliveryLng != null && <MapView lat={o.deliveryLat} lng={o.deliveryLng} height={170} />}
       {!done && o.deliveryLat == null && destination && (
-        <a className="small" target="_blank" rel="noopener" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${destination}, Luanda, Angola`)}`}>🧭 Procurar a morada no mapa</a>
+        <a className="small" target="_blank" rel="noopener" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${destination}, Luanda, Angola`)}`}><Icon name="compass" size={14} /> Procurar a morada no mapa</a>
       )}
 
       <div className="small">
         {o.items.map((i: any) => `${i.quantity}× ${i.name}${i.variantName ? ` (${i.variantName})` : ''}`).join(' · ')}
-        {o.giftWrap && ' · 🎀 embrulhado'}
+        {o.giftWrap && ' · embrulhado'}
       </div>
       {o.notes && <div className="small"><b>Notas:</b> {o.notes}</div>}
       {o.hideSender && !done && <div className="small muted">Não revele quem enviou o presente.</div>}
 
       <div className="row between courier-money">
-        {cash ? <span className="badge warn">💵 Receber {kz(o.total)} em numerário</span> : <span className="badge ok">Pago</span>}
+        {cash ? <span className="badge warn">Receber {kz(o.total)} em numerário</span> : <span className="badge ok">Pago</span>}
         <span className="small">Ganha <b>{kz(d.courierPay)}</b>{d.deliveredAt && ` · entregue ${dateTime(d.deliveredAt)}`}</span>
       </div>
 

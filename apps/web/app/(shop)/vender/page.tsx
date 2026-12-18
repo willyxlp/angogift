@@ -45,7 +45,7 @@ export default function SellPage() {
           </div>
         </div>
       ) : done ? (
-        <div className="card"><div className="alert ok">✅ {t('applicationSent')}</div><Link href="/merchant" className="btn">{t('storePortal')} →</Link></div>
+        <div className="card"><div className="alert ok">{t('applicationSent')}</div><Link href="/merchant" className="btn">{t('storePortal')} →</Link></div>
       ) : (
         <form className="card" onSubmit={submit}>
           <h2>{t('applyStore')}</h2>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Loading, StoreBadge, Tabs } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks';
+import { Icon } from '@/components/icons';
 
 export default function AdminStores() {
   const [status, setStatus] = useState<'PENDING' | 'APPROVED' | 'SUSPENDED' | ''>('PENDING');
@@ -41,7 +42,7 @@ export default function AdminStores() {
                     <option value="">Padrão</option>{[500, 800, 1000, 1200, 1500, 2000].map((b) => <option key={b} value={b}>{b / 100}%</option>)}
                   </select>
                 </td>
-                <td><StoreBadge s={s.status} />{s.isFeatured && <div className="small">⭐ Destaque</div>}</td>
+                <td><StoreBadge s={s.status} />{s.isFeatured && <div className="small row" style={{ gap: 4 }}><Icon name="star" size={14} />Destaque</div>}</td>
                 <td>
                   <div className="row">
                     {s.status !== 'APPROVED' && <button className="btn sm" onClick={() => update(s.id, { status: 'APPROVED' })}>Aprovar</button>}

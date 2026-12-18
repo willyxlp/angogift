@@ -94,7 +94,7 @@ export default function Home() {
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 10 }}>
                 {d.occasions.slice(0, 8).map((o: any) => (
                   <Pressable key={o.id} onPress={() => router.push(`/search?occasion=${o.slug}`)} style={[s.card, { width: 120, alignItems: 'center' }]}>
-                    <Text style={{ fontSize: 30 }}>{o.emoji}</Text>
+                    <Ionicons name="heart-outline" size={26} color={colors.brand} />
                     <Text numberOfLines={2} style={{ textAlign: 'center', fontWeight: '600', marginTop: 4, color: colors.ink }}>{name(o)}</Text>
                   </Pressable>
                 ))}

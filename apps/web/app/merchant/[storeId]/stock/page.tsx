@@ -35,7 +35,7 @@ export default function StockPage() {
   return (
     <>
       <h1>Stock</h1>
-      {low.length > 0 && <div className="alert" style={{ background: '#fdf3e0', color: '#8a5a12' }}>⚠️ {low.length} opção(ões) com stock baixo: {low.map(({ p, v }) => `${p.name} (${v.name}): ${v.stock}`).join(' · ')}</div>}
+      {low.length > 0 && <div className="alert" style={{ background: '#fdf3e0', color: '#8a5a12' }}>{low.length} opção(ões) com stock baixo: {low.map(({ p, v }) => `${p.name} (${v.name}): ${v.stock}`).join(' · ')}</div>}
       {error && <div className="alert">{error}</div>}
       <Loading loading={products.loading} error={products.error} />
       {rows.length > 0 && (

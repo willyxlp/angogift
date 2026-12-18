@@ -11,7 +11,7 @@ export function AuthFrame({ a, em, p, children }: { a: string; em: string; p: st
         <span className="blob a" /><span className="blob b" />
         <div className="big-heart"><LogoMark size={340} /></div>
         <div className="chips">
-          <span>💐 Flores</span><span>🎂 Bolos</span><span>🧺 Cabazes</span><span>🍫 Chocolates</span>
+          <span><Icon name="flower" size={14} /> Flores</span><span><Icon name="cake" size={14} /> Bolos</span><span><Icon name="basket" size={14} /> Cabazes</span><span><Icon name="candy" size={14} /> Chocolates</span>
         </div>
         <div>
           <h2>{a} <em>{em}</em></h2>

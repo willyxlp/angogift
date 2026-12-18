@@ -35,7 +35,7 @@ export default function AdminUsers() {
               <tr key={u.id}>
                 <td>{u.name}{u.isSuspended && <span className="badge err" style={{ marginLeft: 6 }}>Suspenso</span>}</td>
                 <td className="small">{u.phone}</td>
-                <td className="small">{u.role}{u.courierProfile && <div className="muted">{u.courierProfile.vehicle} {u.courierProfile.isVerified ? '✓ verificado' : ''}</div>}</td>
+                <td className="small">{u.role}{u.courierProfile && <div className="muted">{u.courierProfile.vehicle} {u.courierProfile.isVerified ? '· verificado' : ''}</div>}</td>
                 <td>{u._count.orders}</td>
                 <td className="small">{dateTime(u.createdAt)}</td>
                 <td><button className="btn ghost sm" onClick={() => toggle(u)}>{u.isSuspended ? 'Reativar' : 'Suspender'}</button></td>

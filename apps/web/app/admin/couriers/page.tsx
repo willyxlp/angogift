@@ -49,7 +49,7 @@ export default function AdminCouriers() {
                 <td className="small">{c.courierProfile?.vehicle}{c.courierProfile?.plate ? ` · ${c.courierProfile.plate}` : ''}</td>
                 <td>
                   {!c.courierProfile?.isVerified ? <span className="badge warn">Por verificar</span>
-                    : c.courierProfile.isOnline ? <span className="badge ok">🟢 Disponível</span> : <span className="badge">Indisponível</span>}
+                    : c.courierProfile.isOnline ? <span className="badge ok">Disponível</span> : <span className="badge">Indisponível</span>}
                 </td>
                 <td>{c._count.courierDeliveries}</td>
                 <td>

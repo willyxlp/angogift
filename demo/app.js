@@ -24409,7 +24409,7 @@
     const conversations = [{ id: "cv-demo", customerId: ana.id, storeId: flores.id, lastMessageAt: at(12), customerReadAt: at(1), storeReadAt: at(12), createdAt: at(0) }];
     const messages = [
       { id: "msg-demo-1", conversationId: "cv-demo", senderId: ana.id, from: "CUSTOMER", body: "Boa tarde! Conseguem fazer um ramo s\xF3 com rosas brancas?", orderId: null, createdAt: at(0) },
-      { id: "msg-demo-2", conversationId: "cv-demo", senderId: owner.userId, from: "STORE", body: 'Boa tarde, Ana! Sim, conseguimos. Escolha o ramo de 12 rosas e escreva "brancas" nas notas da encomenda. \u{1F339}', orderId: null, createdAt: at(12) }
+      { id: "msg-demo-2", conversationId: "cv-demo", senderId: owner.userId, from: "STORE", body: 'Boa tarde, Ana! Sim, conseguimos. Escolha o ramo de 12 rosas e escreva "brancas" nas notas da encomenda.', orderId: null, createdAt: at(12) }
     ];
     return { ...s, passwords: {}, orders: [], movements: [], notifications: [], audit: [], payments: [], conversations, messages };
   }
@@ -25749,8 +25749,8 @@
       month: "M\xEAs",
       day: "Dia",
       outOfStock: "Esgotado",
-      sandboxApprove: "\u{1F9EA} Simular aprova\xE7\xE3o (teste)",
-      sandboxFail: "\u{1F9EA} Simular recusa (teste)",
+      sandboxApprove: "Simular aprova\xE7\xE3o (teste)",
+      sandboxFail: "Simular recusa (teste)",
       orderPlaced: "Encomenda criada",
       stores: "Lojas",
       items: "artigos",
@@ -25973,8 +25973,8 @@
       month: "Month",
       day: "Day",
       outOfStock: "Out of stock",
-      sandboxApprove: "\u{1F9EA} Simulate approval (test)",
-      sandboxFail: "\u{1F9EA} Simulate decline (test)",
+      sandboxApprove: "Simulate approval (test)",
+      sandboxFail: "Simulate decline (test)",
       orderPlaced: "Order placed",
       stores: "Stores",
       items: "items",
@@ -26465,10 +26465,24 @@
     stock: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16.5h7M16.5 13v7",
     zap: "M13 2 4 14h7l-1 8 9-12h-7l1-8z",
     menu: "M4 7h16M4 12h16M4 17h16",
+    flower: "M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0-4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zm0 4a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM10 9a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zm4 0a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0zm-2 7v6m0-3c-1.5-1.5-3.5-1.5-4.5-1m4.5 1c1.5-1.5 3.5-1.5 4.5-1",
+    cake: "M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V8m0-4c-.8.9-.8 2 0 2.5.8-.5.8-1.6 0-2.5zM8 12V9m8 3V9",
+    candy: "M6 3h12v18H6zM6 9h12M6 15h12M12 3v18",
+    pen: "M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4 11.5-11.5zM14 6l3 3",
+    basket: "M3 10h18l-2 10H5L3 10zm4 0 3-6m7 6-3-6M8 14v3m4-3v3m4-3v3",
+    dress: "M9 3l1 4h4l1-4M10 7 6 21h12L14 7",
+    device: "M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm4 17h2",
+    camera: "M4 7h3l2-3h6l2 3h3v13H4V7zm8 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",
+    calendar: "M4 5h16v16H4zM4 10h16M8 3v4m8-4v4",
+    star: "M12 3l2.8 5.6 6.2.9-4.5 4.4 1 6.1L12 17.1 6.5 20l1-6.1L3 9.5l6.2-.9L12 3z",
+    alert: "M12 3 2 20h20L12 3zm0 6v5m0 3v.01",
+    compass: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm4-13-2.5 5.5L8 16l2.5-5.5L16 8z",
+    receipt: "M6 3h12v18l-3-2-3 2-3-2-3 2V3zm3 5h6m-6 4h6",
+    ribbon: "M12 9c-2-4-7-5-7-1.5S10 10 12 9zm0 0c2-4 7-5 7-1.5S14 10 12 9zm0 0-4 12 2.5-2 1.5 2.5L12 9zm0 0 4 12-2.5-2-1.5 2.5",
     globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"
   };
-  function Icon({ name, size = 20, ...rest }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", className: "ico", ...rest, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("path", { d: P[name] ?? P.sparkle }) });
+  function Icon({ name, size = 20, filled = false, ...rest }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: filled ? "currentColor" : "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", className: "ico", ...rest, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("path", { d: P[name] ?? P.sparkle }) });
   }
 
   // components/shop/Header.tsx
@@ -26683,22 +26697,22 @@
   // components/shop/ui.tsx
   var import_react12 = __toESM(require_react());
   var import_jsx_runtime13 = __toESM(require_jsx_runtime());
-  var CAT_EMOJI = {
-    flower: "\u{1F490}",
-    cake: "\u{1F382}",
-    candy: "\u{1F36B}",
-    sparkles: "\u2728",
-    pen: "\u270D\uFE0F",
-    basket: "\u{1F9FA}",
-    shirt: "\u{1F457}",
-    phone: "\u{1F4F1}",
-    home: "\u{1F3E0}"
+  var CAT_ICON = {
+    flower: "flower",
+    cake: "cake",
+    candy: "candy",
+    sparkles: "sparkle",
+    pen: "pen",
+    basket: "basket",
+    shirt: "dress",
+    phone: "device",
+    home: "home"
   };
   function ProductCard({ p }) {
     const { kz: kz2, t } = useT();
     return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(link_default, { href: `/produto/${p.id}`, className: "pcard", children: [
       /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pimg", "data-cta": t("seeGift"), children: [
-        p.images[0] ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("img", { src: p.images[0], alt: p.name, loading: "lazy" }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "noimg", children: "\u{1F381}" }),
+        p.images[0] ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("img", { src: p.images[0], alt: p.name, loading: "lazy" }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "noimg", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Icon, { name: "gift", size: 40 }) }),
         p.isAvailable === false && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "soldout", children: t("outOfStock") }),
         !!p.compareAtPrice && p.compareAtPrice > p.price && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "sale", children: [
           "\u2212",
@@ -26738,7 +26752,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(link_default, { href: `/loja/${s.slug}`, className: "scard", children: [
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "scover", style: s.coverUrl ? { backgroundImage: `url(${s.coverUrl})` } : void 0 }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "sbody", children: [
-        s.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("img", { className: "slogo", src: s.logoUrl, alt: "" }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "slogo noimg", children: "\u{1F3EA}" }),
+        s.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("img", { className: "slogo", src: s.logoUrl, alt: "" }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "slogo noimg", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Icon, { name: "store", size: 24 }) }),
         /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "sname", children: s.name }),
           /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "small muted row", style: { gap: 4 }, children: [
@@ -26840,14 +26854,10 @@
           b.subtitle && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: b.subtitle })
         ] }, b.id)) })
       ] }),
-      d?.occasions?.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "marquee", "aria-label": t("occasionsMarquee"), children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "track", children: [...d.occasions, ...d.occasions].map((o, i) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(link_default, { href: `/pesquisa?occasion=${o.slug}`, tabIndex: i >= d.occasions.length ? -1 : void 0, children: [
-        o.emoji,
-        " ",
-        name(o)
-      ] }, i)) }) }),
+      d?.occasions?.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "marquee", "aria-label": t("occasionsMarquee"), children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "track", children: [...d.occasions, ...d.occasions].map((o, i) => /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(link_default, { href: `/pesquisa?occasion=${o.slug}`, tabIndex: i >= d.occasions.length ? -1 : void 0, children: name(o) }, i)) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(State, { loading: home.loading && !d, error: !d ? home.error : null, onRetry: home.reload, children: d && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Section, { title: t("categories"), children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "cats", children: d.categories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(link_default, { href: `/pesquisa?category=${c.slug}`, className: "cat", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "cat-ico", children: CAT_EMOJI[c.icon] ?? "\u{1F381}" }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "cat-ico", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Icon, { name: CAT_ICON[c.icon] ?? "gift", size: 28 }) }),
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: name(c) })
         ] }, c.id)) }) }),
         d.popular.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Section, { title: t("popular"), href: "/pesquisa?sort=popular", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Rail, { items: d.popular }) }),
@@ -26859,10 +26869,7 @@
         d.nearbyStores.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Section, { title: `${t("nearby")} \xB7 ${municipality}`, href: "/lojas", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "sgrid", children: d.nearbyStores.map((s) => /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(StoreCard, { s }, s.id)) }) }),
         d.recommended.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Section, { title: t("recommended"), children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Rail, { items: d.recommended }) }),
         d.featuredStores.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Section, { title: t("featuredStores"), href: "/lojas", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "sgrid", children: d.featuredStores.map((s) => /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(StoreCard, { s }, s.id)) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Section, { title: t("occasions"), children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "occs", children: d.occasions.map((o) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(link_default, { href: `/pesquisa?occasion=${o.slug}`, className: "occ", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: o.emoji }),
-          name(o)
-        ] }, o.id)) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Section, { title: t("occasions"), children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "occs", children: d.occasions.map((o) => /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(link_default, { href: `/pesquisa?occasion=${o.slug}`, className: "occ", children: name(o) }, o.id)) }) }),
         recent.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Section, { title: t("recentlyViewed"), children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Rail, { items: recent }) }),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("section", { className: "sell-cta", children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(LogoMark, { size: 220, animate: false }),
@@ -26920,7 +26927,7 @@
     if (onlyMyArea) query.set("municipality", municipality);
     const res = useApi(`/catalog/products?${query.toString()}`);
     const pages = res.data ? Math.ceil(res.data.total / PAGE_SIZE) : 1;
-    const title = q ? `\u201C${q}\u201D` : category ? cats.data?.find((c) => c.slug === category) && name(cats.data.find((c) => c.slug === category)) : occasion ? occs.data?.find((o) => o.slug === occasion) && `${occs.data.find((o) => o.slug === occasion).emoji ?? ""} ${name(occs.data.find((o) => o.slug === occasion))}` : t("explore");
+    const title = q ? `\u201C${q}\u201D` : category ? cats.data?.find((c) => c.slug === category) && name(cats.data.find((c) => c.slug === category)) : occasion ? occs.data?.find((o) => o.slug === occasion) && `${name(occs.data.find((o) => o.slug === occasion))}` : t("explore");
     return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "search-page", children: [
       /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("aside", { className: "filters card", children: [
         /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("h3", { children: t("filters") }),
@@ -26930,11 +26937,7 @@
         ] }) }),
         /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Field, { label: t("occasions"), children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("select", { value: occasion, onChange: (e) => set({ occasion: e.target.value }), children: [
           /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("option", { value: "", children: t("anyOccasion") }),
-          occs.data?.map((o) => /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("option", { value: o.slug, children: [
-            o.emoji,
-            " ",
-            name(o)
-          ] }, o.id))
+          occs.data?.map((o) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("option", { value: o.slug, children: name(o) }, o.id))
         ] }) }),
         /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("form", { className: "field", onSubmit: (e) => {
           e.preventDefault();
@@ -26967,10 +26970,7 @@
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "row", children: SORTS.map(([v, k]) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Chip, { on: sort === v, onClick: () => set({ sort: v }), children: t(k) }, v)) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(State, { loading: res.loading && !res.data, error: res.error, onRetry: res.reload, children: res.data && (res.data.items.length ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(ProductGrid, { items: res.data.items }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "empty card", children: [
-          "\u{1F50E} ",
-          t("noResults")
-        ] })) }),
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(State, { loading: res.loading && !res.data, error: res.error, onRetry: res.reload, children: res.data && (res.data.items.length ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(ProductGrid, { items: res.data.items }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "empty card", children: t("noResults") })) }),
         pages > 1 && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "row", style: { justifyContent: "center", marginTop: 20 }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("button", { className: "btn ghost sm", disabled: page <= 1, onClick: () => set({ page: String(page - 1) }), children: [
             "\u2190 ",
@@ -27057,20 +27057,20 @@
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "product", children: [
         /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "gallery", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "gmain", children: product.images[img] ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("img", { src: product.images[img], alt: product.name }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "noimg", children: "\u{1F381}" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "gmain", children: product.images[img] ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("img", { src: product.images[img], alt: product.name }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "noimg", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Icon, { name: "gift", size: 64 }) }) }),
           product.images.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "gthumbs", children: product.images.map((u, i) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { className: i === img ? "on" : "", onClick: () => setImg(i), children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("img", { src: u, alt: "" }) }, u)) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "pinfo", children: [
           /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "row between nowrap", children: [
             /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h1", { children: product.name }),
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { className: `fav${fav ? " on" : ""}`, onClick: toggleFav, "aria-label": t("favorites"), "aria-pressed": fav, children: fav ? "\u2665" : "\u2661" })
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { className: `fav${fav ? " on" : ""}`, onClick: toggleFav, "aria-label": t("favorites"), "aria-pressed": fav, children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Icon, { name: "heart", size: 22, filled: fav }) })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "row price-row", children: [
             /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "big-price", children: kz2(unit) }),
             product.compareAtPrice && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("s", { className: "muted", children: kz2(product.compareAtPrice) })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(link_default, { href: `/loja/${store2.slug}`, className: "store-line", children: [
-            store2.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("img", { src: store2.logoUrl, alt: "" }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: "\u{1F3EA}" }),
+            store2.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("img", { src: store2.logoUrl, alt: "" }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Icon, { name: "store", size: 20 }),
             /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { children: [
               t("from"),
               " ",
@@ -27080,7 +27080,8 @@
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(link_default, { href: `/mensagens?loja=${store2.id}`, className: "small chat-link", children: [
-            "\u{1F4AC} ",
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Icon, { name: "chat", size: 16 }),
+            " ",
             t("messageStore")
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "meta small muted", children: [
@@ -27090,31 +27091,27 @@
               ": ",
               prep
             ] }),
-            store2.offersPlatformDelivery && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { children: [
-              "\u{1F6F5} ",
+            store2.offersPlatformDelivery && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "row", style: { gap: 6 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Icon, { name: "bike", size: 16 }),
               t("platformDelivery")
             ] }),
-            store2.offersStoreDelivery && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { children: [
-              "\u{1F69A} ",
+            store2.offersStoreDelivery && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "row", style: { gap: 6 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Icon, { name: "truck", size: 16 }),
               t("storeDelivery")
             ] }),
-            store2.offersPickup && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { children: [
-              "\u{1F3EA} ",
+            store2.offersPickup && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "row", style: { gap: 6 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Icon, { name: "store", size: 16 }),
               t("pickup")
             ] }),
-            store2.giftWrapFee != null && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { children: [
-              "\u{1F380} ",
+            store2.giftWrapFee != null && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "row", style: { gap: 6 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Icon, { name: "ribbon", size: 16 }),
               t("addGiftWrap"),
               " +",
               kz2(store2.giftWrapFee)
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "desc", children: product.description }),
-          product.occasions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "row", style: { marginBottom: 16 }, children: product.occasions.map((o) => /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(link_default, { href: `/pesquisa?occasion=${o.slug}`, className: "chip", children: [
-            o.emoji,
-            " ",
-            name(o)
-          ] }, o.id)) }),
+          product.occasions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "row", style: { marginBottom: 16 }, children: product.occasions.map((o) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(link_default, { href: `/pesquisa?occasion=${o.slug}`, className: "chip", children: name(o) }, o.id)) }),
           product.variants.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "field", children: [
             /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("label", { children: t("options") }),
             /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "row", children: product.variants.map((v) => /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(Chip, { on: v.id === variantId, disabled: !v.inStock, onClick: () => setVariantId(v.id), children: [
@@ -27161,11 +27158,11 @@
     const days = locale === "pt" ? DAYS_PT : DAYS_EN;
     return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(State, { loading: s.loading && !store2, error: !store2 ? s.error : null, onRetry: s.reload, children: store2 && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_jsx_runtime17.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "store-hero", style: store2.coverUrl ? { backgroundImage: `linear-gradient(180deg, transparent, rgba(31,27,36,.7)), url(${store2.coverUrl})` } : void 0, children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "store-id", children: [
-        store2.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("img", { src: store2.logoUrl, alt: "" }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "slogo noimg", children: "\u{1F3EA}" }),
+        store2.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("img", { src: store2.logoUrl, alt: "" }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "slogo noimg", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon, { name: "store", size: 30 }) }),
         /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("h1", { children: store2.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { children: [
-            "\u{1F4CD} ",
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "row", style: { gap: 6 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon, { name: "pin", size: 16 }),
             store2.municipality,
             " \xB7 ",
             store2.address
@@ -27189,26 +27186,26 @@
         /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("aside", { className: "card store-side", children: [
           /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("h3", { children: t("howToReceive") }),
           /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("ul", { className: "plain", children: [
-            store2.offersPlatformDelivery && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("li", { children: [
-              "\u{1F6F5} ",
+            store2.offersPlatformDelivery && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("li", { className: "row", style: { gap: 8 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon, { name: "bike", size: 16 }),
               t("platformDelivery")
             ] }),
-            store2.offersStoreDelivery && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("li", { children: [
-              "\u{1F69A} ",
+            store2.offersStoreDelivery && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("li", { className: "row", style: { gap: 8 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon, { name: "truck", size: 16 }),
               t("storeDelivery")
             ] }),
-            store2.offersPickup && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("li", { children: [
-              "\u{1F3EA} ",
+            store2.offersPickup && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("li", { className: "row", style: { gap: 8 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon, { name: "store", size: 16 }),
               t("pickup")
             ] }),
-            store2.giftWrapFee != null && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("li", { children: [
-              "\u{1F380} ",
+            store2.giftWrapFee != null && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("li", { className: "row", style: { gap: 8 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon, { name: "ribbon", size: 16 }),
               t("addGiftWrap"),
               " +",
               kz2(store2.giftWrapFee)
             ] }),
-            store2.minOrderValue > 0 && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("li", { children: [
-              "\u{1F9FE} ",
+            store2.minOrderValue > 0 && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("li", { className: "row", style: { gap: 8 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon, { name: "receipt", size: 16 }),
               t("minOrder"),
               ": ",
               kz2(store2.minOrderValue)
@@ -27222,7 +27219,8 @@
             ] }, k)) }) })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(link_default, { className: "btn ghost block", style: { margin: "12px 0" }, href: `/mensagens?loja=${store2.id}`, children: [
-            "\u{1F4AC} ",
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon, { name: "chat", size: 18 }),
+            " ",
             t("messageStore")
           ] }),
           store2.policies && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_jsx_runtime17.Fragment, { children: [
@@ -27249,7 +27247,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "row", children: [
           /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Chip, { on: !mine, onClick: () => setMine(false), children: t("allStores") }),
           /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(Chip, { on: mine, onClick: () => setMine(true), children: [
-            "\u{1F4CD} ",
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Icon, { name: "pin", size: 16 }),
             municipality
           ] })
         ] })
@@ -27265,7 +27263,7 @@
     const { cart, subtotal, setQty } = useCart();
     if (!cart) {
       return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "empty card big-empty", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { style: { fontSize: 48 }, children: "\u{1F6D2}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "empty-ico", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { name: "bag", size: 34 }) }),
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h2", { children: t("emptyCart") }),
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: t("emptyCartHint") }),
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(link_default, { href: "/pesquisa", className: "btn lg", children: t("explore") })
@@ -27280,12 +27278,12 @@
           /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(link_default, { href: cart.storeSlug ? `/loja/${cart.storeSlug}` : "/lojas", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { children: cart.storeName }) })
         ] }),
         cart.lines.map((l) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "cart-line", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(link_default, { href: `/produto/${l.productId}`, children: l.image ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("img", { src: l.image, alt: "" }) : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "noimg", children: "\u{1F381}" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(link_default, { href: `/produto/${l.productId}`, children: l.image ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("img", { src: l.image, alt: "" }) : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "noimg", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { name: "gift", size: 28 }) }) }),
           /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "grow", children: [
             /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(link_default, { href: `/produto/${l.productId}`, className: "ink", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { children: l.name }) }),
             l.variantName && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "small muted", children: l.variantName }),
             l.personalization && /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "small muted", children: [
-              "\u270D\uFE0F \u201C",
+              "\u201C",
               l.personalization,
               "\u201D"
             ] }),
@@ -27464,7 +27462,8 @@
         ),
         /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { type: "button", className: "btn ghost", disabled: busy, onClick: search2, children: t("search") }),
         /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { type: "button", className: "btn ghost nowrap", onClick: locate, children: [
-          "\u{1F4CD} ",
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Icon, { name: "pin", size: 16 }),
+          " ",
           t("mapMyLocation")
         ] })
       ] }),
@@ -27491,7 +27490,8 @@
     return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "map-view", children: [
       /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { ref: box, className: "map-box", style: { height } }),
       /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("a", { className: "small", href: mapsLink(lat, lng), target: "_blank", rel: "noopener", children: [
-        "\u{1F9ED} ",
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Icon, { name: "compass", size: 14 }),
+        " ",
         t("openInMaps")
       ] })
     ] });
@@ -27634,23 +27634,20 @@
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { className: "card", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { children: t("howToReceive") }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "row", children: [
-            option("PLATFORM_DELIVERY", `\u{1F6F5} ${t("platformDelivery")}`, !!store2?.offersPlatformDelivery),
-            option("STORE_DELIVERY", `\u{1F69A} ${t("storeDelivery")}`, !!store2?.offersStoreDelivery),
-            option("PICKUP", `\u{1F3EA} ${t("pickup")}`, !!store2?.offersPickup)
+            option("PLATFORM_DELIVERY", t("platformDelivery"), !!store2?.offersPlatformDelivery),
+            option("STORE_DELIVERY", t("storeDelivery"), !!store2?.offersStoreDelivery),
+            option("PICKUP", t("pickup"), !!store2?.offersPickup)
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { className: "card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Toggle, { checked: isGift, onChange: setIsGift, label: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("h2", { style: { margin: 0 }, children: [
-            "\u{1F381} ",
-            t("isGift")
-          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Toggle, { checked: isGift, onChange: setIsGift, label: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { style: { margin: 0 }, children: t("isGift") }) }),
           isGift && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "grid k2", style: { marginTop: 12 }, children: [
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Field, { label: t("recipientName"), children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("input", { value: recipientName, onChange: (e) => setRecipientName(e.target.value) }) }),
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Field, { label: t("recipientPhone"), children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("input", { value: recipientPhone, onChange: (e) => setRecipientPhone(e.target.value), inputMode: "tel", placeholder: "923 000 000" }) }),
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Field, { label: t("giftMessage"), className: "span2", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("textarea", { value: giftMessage, maxLength: 500, onChange: (e) => setGiftMessage(e.target.value) }) }),
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "span2", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Toggle, { checked: hideSender, onChange: setHideSender, label: t("hideSender") }) })
           ] }),
-          store2?.giftWrapFee != null && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { style: { marginTop: 10 }, children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Toggle, { checked: giftWrap, onChange: setGiftWrap, label: `\u{1F380} ${t("addGiftWrap")} (+${kz2(store2.giftWrapFee)})` }) })
+          store2?.giftWrapFee != null && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { style: { marginTop: 10 }, children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Toggle, { checked: giftWrap, onChange: setGiftWrap, label: `${t("addGiftWrap")} (+${kz2(store2.giftWrapFee)})` }) })
         ] }),
         fulfilment !== "PICKUP" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { className: "card", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { children: t("address") }),
@@ -27669,10 +27666,7 @@
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Field, { label: t("reference"), className: "span2", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("input", { value: reference, onChange: (e) => setReference(e.target.value), placeholder: "Ex.: ao lado da farm\xE1cia" }) })
           ] })
         ] }) : store2 && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { className: "card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("h2", { children: [
-            "\u{1F3EA} ",
-            t("pickup")
-          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { children: t("pickup") }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { style: { margin: 0 }, children: [
             store2.name,
             " \xB7 ",
@@ -27690,7 +27684,13 @@
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { className: "card", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { children: t("payment") }),
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "row", style: { marginBottom: 10 }, children: methods.data?.map((m) => /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Chip, { on: method === m, onClick: () => setMethod(m), children: m === "MULTICAIXA_EXPRESS" ? `\u{1F4B3} ${t("mcx")}` : `\u{1F4B5} ${t("cod")}` }, m)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "row", style: { marginBottom: 10 }, children: methods.data?.map((m) => /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Chip, { on: method === m, onClick: () => setMethod(m), children: m === "MULTICAIXA_EXPRESS" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { name: "card", size: 16 }),
+            t("mcx")
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { name: "money", size: 16 }),
+            t("cod")
+          ] }) }, m)) }),
           method === "MULTICAIXA_EXPRESS" && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Field, { label: t("mcxPhone"), children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("input", { value: mcxPhone, onChange: (e) => setMcxPhone(e.target.value), inputMode: "tel" }) })
         ] })
       ] }),
@@ -27805,7 +27805,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "modal-bg", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "modal", onClick: (e) => e.stopPropagation(), children: [
       /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "row between", style: { marginBottom: 12 }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("h2", { style: { margin: 0 }, children: title }),
-        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { className: "btn ghost sm", onClick: onClose, children: "\u2715 Fechar" })
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { className: "btn ghost sm", onClick: onClose, children: "Fechar" })
       ] }),
       children
     ] }) });
@@ -27833,7 +27833,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h1", { children: t("myOrders") }),
       /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(State, { loading: !ready || orders.loading && !orders.data, error: orders.error, onRetry: orders.reload, children: [
         orders.data?.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "empty card big-empty", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { style: { fontSize: 40 }, children: "\u{1F4E6}" }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "empty-ico", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Icon, { name: "gift", size: 34 }) }),
           /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { children: t("noOrders") }),
           /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(link_default, { href: "/pesquisa", className: "btn lg", children: t("explore") })
         ] }),
@@ -27848,7 +27848,7 @@
               o.number,
               " \xB7 ",
               date(o.createdAt),
-              o.isGift && o.recipientName ? ` \xB7 \u{1F381} ${t("recipient")} ${o.recipientName}` : ""
+              o.isGift && o.recipientName ? ` \xB7 ${t("recipient")} ${o.recipientName}` : ""
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "small", children: o.items.map((i) => `${i.quantity}\xD7 ${i.name}`).join(", ") })
           ] }),
@@ -27909,8 +27909,8 @@
       ] }),
       isNew && order.status !== "AWAITING_PAYMENT" && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Confetti, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "alert ok", children: [
-          "\u{1F49D} ",
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "alert ok row", style: { gap: 8 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Icon, { name: "heart", size: 18 }),
           t("orderPlaced")
         ] })
       ] }),
@@ -27937,10 +27937,7 @@
             order.rejectReason && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "alert", style: { marginTop: 10 }, children: order.rejectReason })
           ] }),
           order.status === "AWAITING_PAYMENT" && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("section", { className: "card pay-box", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("h2", { children: [
-              "\u{1F4B3} ",
-              t("waitingPayment")
-            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("h2", { children: t("waitingPayment") }),
             payment?.status === "PENDING" && payment.method === "MULTICAIXA_EXPRESS" ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { children: [
                 t("mcx"),
@@ -27983,12 +27980,12 @@
               ] }, st);
             }) }),
             order.delivery?.courier && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "row between", style: { marginTop: 10 }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { children: [
-                "\u{1F6F5} ",
+              /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { className: "row", style: { gap: 8 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Icon, { name: "bike", size: 18 }),
                 order.delivery.courier.name
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("a", { className: "btn ghost sm", href: `tel:${order.delivery.courier.phone}`, children: [
-                "\u{1F4DE} ",
+                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Icon, { name: "phone", size: 16 }),
                 order.delivery.courier.phone
               ] })
             ] })
@@ -28046,7 +28043,6 @@
           ] }),
           order.isGift && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("section", { className: "card", children: [
             /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("h3", { children: [
-              "\u{1F381} ",
               t("recipient"),
               " ",
               order.recipientName
@@ -28059,23 +28055,16 @@
             ] })
           ] }),
           order.fulfilment === "PICKUP" ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("section", { className: "card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("h3", { children: [
-              "\u{1F3EA} ",
-              t("pickup")
-            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("h3", { children: t("pickup") }),
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { children: order.store.address })
           ] }) : order.deliveryAddress && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("section", { className: "card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("h3", { children: [
-              "\u{1F4CD} ",
-              t("address")
-            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("h3", { children: t("address") }),
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { children: order.deliveryAddress }),
             /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "small muted", children: [
               order.deliveryMunicipality,
               order.deliveryReference ? ` \xB7 ${order.deliveryReference}` : ""
             ] }),
             order.windowLabel && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "small", children: [
-              "\u{1F5D3} ",
               order.scheduledFor?.slice(0, 10),
               " \xB7 ",
               order.windowLabel
@@ -28083,10 +28072,7 @@
             order.deliveryLat != null && order.deliveryLng != null && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { style: { marginTop: 10 }, children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(MapView, { lat: order.deliveryLat, lng: order.deliveryLng, height: 180 }) })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("section", { className: "card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("h3", { children: [
-              "\u{1F4AC} ",
-              order.store.name
-            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("h3", { children: order.store.name }),
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "small muted", style: { marginTop: 0 }, children: t("chatIntro") }),
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(link_default, { className: "btn ghost block", href: `/mensagens?loja=${order.store.id}&encomenda=${order.id}`, children: t("contactStore") })
           ] })
@@ -28217,10 +28203,7 @@
               a.reference ? ` \xB7 ${a.reference}` : "",
               a.lat != null && /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
                 " \xB7 ",
-                /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("a", { href: mapsLink(a.lat, a.lng), target: "_blank", rel: "noopener", children: [
-                  "\u{1F4CD} ",
-                  t("deliverySpot")
-                ] })
+                /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("a", { href: mapsLink(a.lat, a.lng), target: "_blank", rel: "noopener", children: t("deliverySpot") })
               ] })
             ] })
           ] }),
@@ -28254,14 +28237,15 @@
         list.data?.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "muted", children: t("noFavorites") }),
         /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pgrid", children: list.data?.map((f) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "pcard", children: [
           /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(link_default, { href: `/produto/${f.product.id}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pimg", children: f.product.images[0] ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("img", { src: f.product.images[0], alt: "" }) : /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "noimg", children: "\u{1F381}" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pimg", children: f.product.images[0] ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("img", { src: f.product.images[0], alt: "" }) : /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "noimg", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Icon, { name: "gift", size: 28 }) }) }),
             /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pname", children: f.product.name })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pstore", children: f.product.store.name }),
           /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "row between", children: [
             /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("b", { className: "brand-c", children: kz2(f.product.price) }),
             /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("button", { className: "btn ghost sm", onClick: () => api(`/me/favorites/${f.product.id}`, { method: "DELETE" }).then(list.reload), children: [
-              "\u2665 ",
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Icon, { name: "heart", size: 14 }),
+              " ",
               t("remove")
             ] })
           ] })
@@ -28302,10 +28286,7 @@
           ] }) : null
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(link_default, { href: "/pesquisa?sort=popular", className: "btn ghost sm", children: [
-            "\u{1F381} ",
-            t("explore")
-          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(link_default, { href: "/pesquisa?sort=popular", className: "btn ghost sm", children: t("explore") }),
           /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("button", { className: "btn ghost sm", onClick: () => api(`/me/important-dates/${d.id}`, { method: "DELETE" }).then(list.reload), children: t("remove") })
         ] })
       ] }, d.id)) }),
@@ -28379,10 +28360,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(link_default, { href: "/registar?next=/vender", className: "btn ghost", children: t("register") })
         ] })
       ] }) : done ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "alert ok", children: [
-          "\u2705 ",
-          t("applicationSent")
-        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "alert ok", children: t("applicationSent") }),
         /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(link_default, { href: "/merchant", className: "btn", children: [
           t("storePortal"),
           " \u2192"
@@ -28481,7 +28459,6 @@
         messages.length === 0 && intro && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "small muted", style: { textAlign: "center", padding: 20 }, children: intro }),
         messages.map((m) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `bubble${m.from === mine ? " mine" : ""}`, children: [
           m.orderId && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "ref", children: [
-            "\u{1F4E6} ",
             t("aboutOrder"),
             " ",
             orderHref ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(link_default, { href: orderHref(m.orderId), children: m.orderNumber ?? "" }) : m.orderNumber
@@ -28632,10 +28609,22 @@
         /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "blob b" }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "big-heart", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(LogoMark, { size: 340 }) }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "chips", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { children: "\u{1F490} Flores" }),
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { children: "\u{1F382} Bolos" }),
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { children: "\u{1F9FA} Cabazes" }),
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { children: "\u{1F36B} Chocolates" })
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Icon, { name: "flower", size: 14 }),
+            " Flores"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Icon, { name: "cake", size: 14 }),
+            " Bolos"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Icon, { name: "basket", size: 14 }),
+            " Cabazes"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Icon, { name: "candy", size: 14 }),
+            " Chocolates"
+          ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("h2", { children: [
@@ -28938,8 +28927,8 @@
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("td", { className: "small", children: [
             fulfilmentPt[o.fulfilment],
-            o.delivery?.courier && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { children: [
-              "\u{1F6F5} ",
+            o.delivery?.courier && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "row", style: { gap: 6 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Icon, { name: "bike", size: 14 }),
               o.delivery.courier.name
             ] }),
             o.fulfilment === "PLATFORM_DELIVERY" && !o.delivery?.courier && !["DELIVERED", "CANCELLED", "REJECTED", "AWAITING_PAYMENT"].includes(o.status) && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "badge warn", children: "Sem estafeta" })
@@ -29005,7 +28994,6 @@
           ] })
         ] }),
         order.deliveryAddress && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "small", children: [
-          "\u{1F4CD} ",
           order.deliveryAddress,
           ", ",
           order.deliveryMunicipality,
@@ -29042,7 +29030,7 @@
               couriers.data?.filter((c) => c.courierProfile?.isVerified).map((c) => /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("option", { value: c.id, children: [
                 c.name,
                 " ",
-                c.courierProfile?.isOnline ? "\u{1F7E2}" : "\u26AA",
+                c.courierProfile?.isOnline ? "\xB7 dispon\xEDvel" : "\xB7 indispon\xEDvel",
                 " (",
                 c._count.courierDeliveries,
                 " ativas)"
@@ -29135,7 +29123,10 @@
           ] }) }),
           /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("td", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(StoreBadge, { s: s.status }),
-            s.isFeatured && /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: "small", children: "\u2B50 Destaque" })
+            s.isFeatured && /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "small row", style: { gap: 4 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon, { name: "star", size: 14 }),
+              "Destaque"
+            ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "row", children: [
             s.status !== "APPROVED" && /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("button", { className: "btn sm", onClick: () => update(s.id, { status: "APPROVED" }), children: "Aprovar" }),
@@ -29159,7 +29150,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("h1", { children: "Pagamentos" }),
       issues.data && (issues.data.flags.length > 0 || issues.data.badWebhooks.length > 0) && /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "card", style: { marginBottom: 16, borderColor: "#f3c1c1" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("h2", { children: "\u26A0\uFE0F Precisa de aten\xE7\xE3o" }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("h2", { children: "Precisa de aten\xE7\xE3o" }),
         issues.data.flags.map((f) => /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "small", children: [
           dateTime(f.createdAt),
           " \u2014 ",
@@ -29261,7 +29252,7 @@
             u.courierProfile && /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "muted", children: [
               u.courierProfile.vehicle,
               " ",
-              u.courierProfile.isVerified ? "\u2713 verificado" : ""
+              u.courierProfile.isVerified ? "\xB7 verificado" : ""
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("td", { children: u._count.orders }),
@@ -29387,7 +29378,7 @@
             c.courierProfile?.vehicle,
             c.courierProfile?.plate ? ` \xB7 ${c.courierProfile.plate}` : ""
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("td", { children: !c.courierProfile?.isVerified ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "badge warn", children: "Por verificar" }) : c.courierProfile.isOnline ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "badge ok", children: "\u{1F7E2} Dispon\xEDvel" }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "badge", children: "Indispon\xEDvel" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("td", { children: !c.courierProfile?.isVerified ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "badge warn", children: "Por verificar" }) : c.courierProfile.isOnline ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "badge ok", children: "Dispon\xEDvel" }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "badge", children: "Indispon\xEDvel" }) }),
           /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("td", { children: c._count.courierDeliveries }),
           /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { className: "btn ghost sm", onClick: () => patch(c.id, { isVerified: !c.courierProfile?.isVerified }), children: c.courierProfile?.isVerified ? "Retirar verifica\xE7\xE3o" : "Verificar" }) })
         ] }, c.id)) })
@@ -29435,9 +29426,9 @@
   var import_jsx_runtime42 = __toESM(require_jsx_runtime());
   var DONE2 = ["DELIVERED", "CANCELLED", "REJECTED"];
   var NEXT = {
-    AWAITING_COURIER: { to: "PICKED_UP", label: "\u{1F4E6} Recolhi na loja", hint: "V\xE1 \xE0 loja, confirme os artigos e recolha a encomenda." },
-    PICKED_UP: { to: "OUT_FOR_DELIVERY", label: "\u{1F6F5} Estou a caminho", hint: "Avise que est\xE1 a caminho. O cliente acompanha na app." },
-    OUT_FOR_DELIVERY: { to: "DELIVERED", label: "\u2705 Entregue", hint: "Pe\xE7a o c\xF3digo de 4 d\xEDgitos a quem recebe." }
+    AWAITING_COURIER: { to: "PICKED_UP", label: "Recolhi na loja", hint: "V\xE1 \xE0 loja, confirme os artigos e recolha a encomenda." },
+    PICKED_UP: { to: "OUT_FOR_DELIVERY", label: "Estou a caminho", hint: "Avise que est\xE1 a caminho. O cliente acompanha na app." },
+    OUT_FOR_DELIVERY: { to: "DELIVERED", label: "Entregue", hint: "Pe\xE7a o c\xF3digo de 4 d\xEDgitos a quem recebe." }
   };
   function CourierDeliveries() {
     const { user, refresh } = useSession();
@@ -29461,8 +29452,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "page-kicker", style: { color: "#ff9ec0" }, children: [
             "Ol\xE1",
-            user ? `, ${user.name.split(" ")[0]}` : "",
-            " \u{1F44B}"
+            user ? `, ${user.name.split(" ")[0]}` : ""
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("h1", { children: "Entregas" }),
           profile && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "small muted", children: [
@@ -29516,9 +29506,9 @@
           /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("b", { children: o.number }),
           " ",
           /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(OrderBadge, { s: o.status }),
-          o.isGift && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "small", children: " \xB7 \u{1F381} Presente" })
+          o.isGift && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "small brand-c", children: " \xB7 Presente" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "small muted", children: o.windowLabel ? `\u{1F5D3} ${o.scheduledFor?.slice(0, 10)} \xB7 ${o.windowLabel}` : d.assignedAt && `Atribu\xEDda ${dateTime(d.assignedAt)}` })
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "small muted", children: o.windowLabel ? `${o.scheduledFor?.slice(0, 10)} \xB7 ${o.windowLabel}` : d.assignedAt && `Atribu\xEDda ${dateTime(d.assignedAt)}` })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "courier-legs", children: [
         /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { children: [
@@ -29528,7 +29518,10 @@
             o.store.address,
             o.store.municipality ? `, ${o.store.municipality}` : ""
           ] }),
-          !done && o.store.phone && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("a", { className: "small", href: `tel:${o.store.phone}`, children: "\u{1F4DE} Ligar \xE0 loja" })
+          !done && o.store.phone && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("a", { className: "small", href: `tel:${o.store.phone}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Icon, { name: "phone", size: 14 }),
+            " Ligar \xE0 loja"
+          ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "small muted", children: "2 \xB7 Entregar a" }),
@@ -29538,14 +29531,20 @@
             "Ref.: ",
             o.deliveryReference
           ] }),
-          !done && (o.recipientPhone ?? o.customer?.phone) && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("a", { className: "small", href: `tel:${o.recipientPhone ?? o.customer?.phone}`, children: "\u{1F4DE} Ligar a quem recebe" })
+          !done && (o.recipientPhone ?? o.customer?.phone) && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("a", { className: "small", href: `tel:${o.recipientPhone ?? o.customer?.phone}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Icon, { name: "phone", size: 14 }),
+            " Ligar a quem recebe"
+          ] })
         ] })
       ] }),
       !done && o.deliveryLat != null && o.deliveryLng != null && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(MapView, { lat: o.deliveryLat, lng: o.deliveryLng, height: 170 }),
-      !done && o.deliveryLat == null && destination && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("a", { className: "small", target: "_blank", rel: "noopener", href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${destination}, Luanda, Angola`)}`, children: "\u{1F9ED} Procurar a morada no mapa" }),
+      !done && o.deliveryLat == null && destination && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("a", { className: "small", target: "_blank", rel: "noopener", href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${destination}, Luanda, Angola`)}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Icon, { name: "compass", size: 14 }),
+        " Procurar a morada no mapa"
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "small", children: [
         o.items.map((i) => `${i.quantity}\xD7 ${i.name}${i.variantName ? ` (${i.variantName})` : ""}`).join(" \xB7 "),
-        o.giftWrap && " \xB7 \u{1F380} embrulhado"
+        o.giftWrap && " \xB7 embrulhado"
       ] }),
       o.notes && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "small", children: [
         /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("b", { children: "Notas:" }),
@@ -29555,7 +29554,7 @@
       o.hideSender && !done && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "small muted", children: "N\xE3o revele quem enviou o presente." }),
       /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "row between courier-money", children: [
         cash ? /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("span", { className: "badge warn", children: [
-          "\u{1F4B5} Receber ",
+          "Receber ",
           kz(o.total),
           " em numer\xE1rio"
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "badge ok", children: "Pago" }),
@@ -29790,7 +29789,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("tbody", { children: list.map((o) => /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("tr", { className: "click", onClick: () => setOpenId(o.id), children: [
           /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("td", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("b", { children: o.number }),
-            o.isGift && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "small", children: "\u{1F381} Presente" })
+            o.isGift && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "small brand-c", children: "Presente" })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("td", { className: "small", children: [
             dateTime(o.createdAt),
@@ -29854,10 +29853,10 @@
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("span", { children: kz(i.unitPrice * i.quantity) })
           ] }, i.id)),
-          order.giftWrap && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "small", children: "\u{1F380} Com embrulho de presente" })
+          order.giftWrap && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "small", children: "Com embrulho de presente" })
         ] }),
         order.isGift && /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", { className: "card", style: { background: "#fbe8ef", border: 0 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("h3", { children: "\u{1F381} Presente" }),
+          /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("h3", { children: "Presente" }),
           order.giftMessage && /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("p", { style: { margin: 0 }, children: [
             "\u201C",
             order.giftMessage,
@@ -29978,7 +29977,10 @@
     const inbox = `/merchant/${storeId}/mensagens`;
     if (!thread.data) return null;
     if (thread.data.id) {
-      return /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(link_default, { className: "btn ghost sm", href: `${inbox}?c=${thread.data.id}&encomenda=${orderId}`, children: "\u{1F4AC} Abrir conversa com o cliente" }) });
+      return /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(link_default, { className: "btn ghost sm", href: `${inbox}?c=${thread.data.id}&encomenda=${orderId}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Icon, { name: "chat", size: 16 }),
+        " Abrir conversa com o cliente"
+      ] }) });
     }
     async function start2() {
       setBusy(true);
@@ -29992,7 +29994,7 @@
       }
     }
     return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("h3", { children: "\u{1F4AC} Mensagem ao cliente" }),
+      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("h3", { children: "Mensagem ao cliente" }),
       error && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "alert", children: error }),
       /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", { className: "row nowrap", children: [
         /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("input", { value: body, onChange: (e) => setBody(e.target.value), maxLength: 1e3, placeholder: "Ex.: Temos rosas brancas, pode ser?", "aria-label": "Mensagem ao cliente", style: { flex: 1 } }),
@@ -30149,7 +30151,7 @@
               /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("button", { type: "button", title: "Remover", onClick: () => set({ images: editing.images.filter((x) => x !== url) }), children: "\xD7" })
             ] }, url)) }),
             config.data?.imageUploads && /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("label", { className: "btn ghost sm upload", children: [
-              uploading ? "A enviar\u2026" : "\u{1F4F7} Carregar fotos",
+              uploading ? "A enviar\u2026" : "Carregar fotos",
               /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("input", { type: "file", accept: "image/jpeg,image/png,image/webp", multiple: true, hidden: true, disabled: uploading, onChange: (e) => {
                 upload(e.target.files);
                 e.target.value = "";
@@ -30182,8 +30184,6 @@
                   onChange: (e) => set({ occasionIds: e.target.checked ? [...editing.occasionIds, o.id] : editing.occasionIds.filter((x) => x !== o.id) })
                 }
               ),
-              o.emoji,
-              " ",
               o.namePt
             ] }, o.id)) })
           ] }),
@@ -30225,7 +30225,6 @@
     return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("h1", { children: "Stock" }),
       low.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "alert", style: { background: "#fdf3e0", color: "#8a5a12" }, children: [
-        "\u26A0\uFE0F ",
         low.length,
         " op\xE7\xE3o(\xF5es) com stock baixo: ",
         low.map(({ p, v }) => `${p.name} (${v.name}): ${v.stock}`).join(" \xB7 ")
@@ -30438,7 +30437,8 @@
       }
     }
     const uploadBtn = (k) => config.data?.imageUploads && /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)("label", { className: "btn ghost sm upload", style: { marginTop: 6 }, children: [
-      "\u{1F4F7} Carregar imagem",
+      /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Icon, { name: "camera", size: 16 }),
+      " Carregar imagem",
       /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("input", { type: "file", accept: "image/jpeg,image/png,image/webp", hidden: true, onChange: (e) => {
         upload(k, e.target.files?.[0]);
         e.target.value = "";

@@ -3,6 +3,7 @@ import { FormEvent, useState } from 'react';
 import { useStore } from '@/components/merchant/store-context';
 import { api, uploadStoreImage } from '@/lib/api';
 import { useApi } from '@/lib/hooks';
+import { Icon } from '@/components/icons';
 
 export default function SettingsPage() {
   const { store, reload } = useStore();
@@ -22,7 +23,7 @@ export default function SettingsPage() {
     catch (err) { setMsg({ ok: false, text: (err as Error).message }); }
   }
   const uploadBtn = (k: 'logoUrl' | 'coverUrl') => config.data?.imageUploads && (
-    <label className="btn ghost sm upload" style={{ marginTop: 6 }}>📷 Carregar imagem
+    <label className="btn ghost sm upload" style={{ marginTop: 6 }}><Icon name="camera" size={16} /> Carregar imagem
       <input type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { upload(k, e.target.files?.[0]); e.target.value = ''; }} />
     </label>
   );

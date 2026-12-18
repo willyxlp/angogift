@@ -47,7 +47,7 @@ function Search() {
 
   const title = q ? `“${q}”`
     : category ? (cats.data?.find((c) => c.slug === category) && name(cats.data.find((c) => c.slug === category)))
-    : occasion ? occs.data?.find((o) => o.slug === occasion) && `${occs.data.find((o) => o.slug === occasion).emoji ?? ''} ${name(occs.data.find((o) => o.slug === occasion))}`
+    : occasion ? occs.data?.find((o) => o.slug === occasion) && `${name(occs.data.find((o) => o.slug === occasion))}`
     : t('explore');
 
   return (
@@ -63,7 +63,7 @@ function Search() {
         <Field label={t('occasions')}>
           <select value={occasion} onChange={(e) => set({ occasion: e.target.value })}>
             <option value="">{t('anyOccasion')}</option>
-            {occs.data?.map((o) => <option key={o.id} value={o.slug}>{o.emoji} {name(o)}</option>)}
+            {occs.data?.map((o) => <option key={o.id} value={o.slug}>{name(o)}</option>)}
           </select>
         </Field>
         <form className="field" onSubmit={(e) => { e.preventDefault(); set({ minPrice, maxPrice }); }}>
@@ -92,7 +92,7 @@ function Search() {
           </div>
         </div>
         <State loading={res.loading && !res.data} error={res.error} onRetry={res.reload}>
-          {res.data && (res.data.items.length ? <ProductGrid items={res.data.items} /> : <div className="empty card">🔎 {t('noResults')}</div>)}
+          {res.data && (res.data.items.length ? <ProductGrid items={res.data.items} /> : <div className="empty card">{t('noResults')}</div>)}
         </State>
         {pages > 1 && (
           <div className="row" style={{ justifyContent: 'center', marginTop: 20 }}>

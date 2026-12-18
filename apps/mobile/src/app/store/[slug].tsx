@@ -35,9 +35,9 @@ export default function Store() {
                   </View>
                   <Text style={{ marginTop: 10, color: colors.ink }}>{d.description}</Text>
                   <View style={[s.row, { flexWrap: 'wrap', marginTop: 10 }]}>
-                    {d.offersPlatformDelivery && <Chip label={`🛵 ${t('platformDelivery')}`} onPress={() => {}} />}
-                    {d.offersStoreDelivery && <Chip label={`🚚 ${t('storeDelivery')}`} onPress={() => {}} />}
-                    {d.offersPickup && <Chip label={`🏪 ${t('pickup')}`} onPress={() => {}} />}
+                    {d.offersPlatformDelivery && <Chip label={t('platformDelivery')} onPress={() => {}} />}
+                    {d.offersStoreDelivery && <Chip label={t('storeDelivery')} onPress={() => {}} />}
+                    {d.offersPickup && <Chip label={t('pickup')} onPress={() => {}} />}
                   </View>
                   {d.policies && <Text style={[s.muted, { marginTop: 10, fontSize: 13 }]}>{d.policies}</Text>}
                 </View>

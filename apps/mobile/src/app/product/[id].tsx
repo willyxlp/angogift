@@ -85,7 +85,7 @@ export default function Product() {
                 <Text style={{ marginTop: 14, fontSize: 15, lineHeight: 22, color: colors.ink }}>{product.description}</Text>
                 {product.occasions.length > 0 && (
                   <View style={[s.row, { flexWrap: 'wrap', marginTop: 12 }]}>
-                    {product.occasions.map((o: any) => <Chip key={o.id} label={`${o.emoji} ${name(o)}`} onPress={() => router.push(`/search?occasion=${o.slug}`)} />)}
+                    {product.occasions.map((o: any) => <Chip key={o.id} label={name(o)} onPress={() => router.push(`/search?occasion=${o.slug}`)} />)}
                   </View>
                 )}
                 {product.variants.length > 1 && (

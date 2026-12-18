@@ -4,6 +4,7 @@ import { Chip, State, StoreCard } from '@/components/shop/ui';
 import { useArea } from '@/lib/area';
 import { useApi } from '@/lib/hooks';
 import { useT } from '@/lib/i18n';
+import { Icon } from '@/components/icons';
 
 export default function StoresPage() {
   const { t } = useT();
@@ -17,7 +18,7 @@ export default function StoresPage() {
         <h1 style={{ margin: 0 }}>{t('allStores')}</h1>
         <div className="row">
           <Chip on={!mine} onClick={() => setMine(false)}>{t('allStores')}</Chip>
-          <Chip on={mine} onClick={() => setMine(true)}>📍 {municipality}</Chip>
+          <Chip on={mine} onClick={() => setMine(true)}><Icon name="pin" size={16} />{municipality}</Chip>
         </div>
       </div>
       <State loading={stores.loading} error={stores.error} onRetry={stores.reload}>
