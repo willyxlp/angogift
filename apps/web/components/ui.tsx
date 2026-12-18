@@ -33,7 +33,7 @@ export function Modal({ onClose, children, title }: { onClose: () => void; child
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <div className="row between" style={{ marginBottom: 12 }}>
           <h2 style={{ margin: 0 }}>{title}</h2>
-          <button className="btn ghost sm" onClick={onClose}>✕ Fechar</button>
+          <button className="btn ghost sm" onClick={onClose}>Fechar</button>
         </div>
         {children}
       </div>

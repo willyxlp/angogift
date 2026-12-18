@@ -34,14 +34,28 @@ const P: Record<string, string> = {
   stock: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16.5h7M16.5 13v7',
   zap: 'M13 2 4 14h7l-1 8 9-12h-7l1-8z',
   menu: 'M4 7h16M4 12h16M4 17h16',
+  flower: 'M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0-4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zm0 4a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM10 9a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zm4 0a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0zm-2 7v6m0-3c-1.5-1.5-3.5-1.5-4.5-1m4.5 1c1.5-1.5 3.5-1.5 4.5-1',
+  cake: 'M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V8m0-4c-.8.9-.8 2 0 2.5.8-.5.8-1.6 0-2.5zM8 12V9m8 3V9',
+  candy: 'M6 3h12v18H6zM6 9h12M6 15h12M12 3v18',
+  pen: 'M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4 11.5-11.5zM14 6l3 3',
+  basket: 'M3 10h18l-2 10H5L3 10zm4 0 3-6m7 6-3-6M8 14v3m4-3v3m4-3v3',
+  dress: 'M9 3l1 4h4l1-4M10 7 6 21h12L14 7',
+  device: 'M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm4 17h2',
+  camera: 'M4 7h3l2-3h6l2 3h3v13H4V7zm8 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+  calendar: 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4',
+  star: 'M12 3l2.8 5.6 6.2.9-4.5 4.4 1 6.1L12 17.1 6.5 20l1-6.1L3 9.5l6.2-.9L12 3z',
+  alert: 'M12 3 2 20h20L12 3zm0 6v5m0 3v.01',
+  compass: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm4-13-2.5 5.5L8 16l2.5-5.5L16 8z',
+  receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2V3zm3 5h6m-6 4h6',
+  ribbon: 'M12 9c-2-4-7-5-7-1.5S10 10 12 9zm0 0c2-4 7-5 7-1.5S14 10 12 9zm0 0-4 12 2.5-2 1.5 2.5L12 9zm0 0 4 12-2.5-2-1.5 2.5',
   globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z',
 };
 
 export type IconName = keyof typeof P;
 
-export function Icon({ name, size = 20, ...rest }: { name: IconName | string; size?: number } & SVGProps<SVGSVGElement>) {
+export function Icon({ name, size = 20, filled = false, ...rest }: { name: IconName | string; size?: number; filled?: boolean } & SVGProps<SVGSVGElement>) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ico" {...rest}>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ico" {...rest}>
       <path d={P[name] ?? P.sparkle} />
     </svg>
   );

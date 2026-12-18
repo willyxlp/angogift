@@ -74,7 +74,7 @@ export function ChatPane({
         {messages.map((m) => (
           <div key={m.id} className={`bubble${m.from === mine ? ' mine' : ''}`}>
             {m.orderId && (
-              <div className="ref">📦 {t('aboutOrder')}{' '}
+              <div className="ref">{t('aboutOrder')}{' '}
                 {orderHref ? <Link href={orderHref(m.orderId)}>{m.orderNumber ?? ''}</Link> : m.orderNumber}
               </div>
             )}

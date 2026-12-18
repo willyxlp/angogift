@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { CAT_EMOJI, ProductCardData, Rail, Section, State, StoreCard } from '@/components/shop/ui';
+import { CAT_ICON, ProductCardData, Rail, Section, State, StoreCard } from '@/components/shop/ui';
 import { api } from '@/lib/api';
 import { recentlyViewed, useArea } from '@/lib/area';
 import { useApi } from '@/lib/hooks';
@@ -67,7 +67,7 @@ export default function Home() {
         <div className="marquee" aria-label={t('occasionsMarquee')}>
           <div className="track">
             {[...d.occasions, ...d.occasions].map((o: any, i: number) => (
-              <Link key={i} href={`/pesquisa?occasion=${o.slug}`} tabIndex={i >= d.occasions.length ? -1 : undefined}>{o.emoji} {name(o)}</Link>
+              <Link key={i} href={`/pesquisa?occasion=${o.slug}`} tabIndex={i >= d.occasions.length ? -1 : undefined}>{name(o)}</Link>
             ))}
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function Home() {
               <div className="cats">
                 {d.categories.map((c: any) => (
                   <Link key={c.id} href={`/pesquisa?category=${c.slug}`} className="cat">
-                    <span className="cat-ico">{CAT_EMOJI[c.icon] ?? '🎁'}</span>
+                    <span className="cat-ico"><Icon name={CAT_ICON[c.icon] ?? 'gift'} size={28} /></span>
                     <span>{name(c)}</span>
                   </Link>
                 ))}
@@ -117,7 +117,7 @@ export default function Home() {
               <div className="occs">
                 {d.occasions.map((o: any) => (
                   <Link key={o.id} href={`/pesquisa?occasion=${o.slug}`} className="occ">
-                    <span>{o.emoji}</span>{name(o)}
+                    {name(o)}
                   </Link>
                 ))}
               </div>

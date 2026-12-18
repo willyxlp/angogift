@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(18,80%,72%)"/><stop offset="1" stop-color="hsl(42,90%,52%)"/></linearGradient><radialGradient id="r" cx=".5" cy=".55" r=".45"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="800" height="800" fill="url(#g)"/><circle cx="307" cy="38" r="43" fill="#fff" opacity=".09"/><circle cx="76" cy="409" r="108" fill="#fff" opacity=".09"/><circle cx="19" cy="702" r="79" fill="#fff" opacity=".09"/><circle cx="604" cy="375" r="72" fill="#fff" opacity=".09"/><circle cx="751" cy="493" r="115" fill="#fff" opacity=".09"/><circle cx="187" cy="723" r="103" fill="#fff" opacity=".09"/><circle cx="646" cy="380" r="123" fill="#fff" opacity=".09"/><circle cx="400" cy="420" r="300" fill="url(#r)"/><text x="400" y="500" font-size="260" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">💐</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e0f3a"/><stop offset="1" stop-color="#2a0b1a"/></linearGradient></defs><rect width="800" height="800" fill="url(#g)"/><circle cx="400" cy="430" r="285" fill="#8a1a4c" fill-opacity=".45"/><circle cx="400" cy="430" r="330" fill="none" stroke="#ffd6e4" stroke-opacity=".12" stroke-width="2"/><g fill="none" stroke="#ffd6e4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M330 330 L400 560 M470 320 L400 560 M400 260 L400 560 M300 420 C 330 400, 350 400, 360 430 M500 410 C 470 395, 450 400, 442 428"/>
+    <path d="M280 400 L400 660 L520 400 Z" fill="#ffd6e4" fill-opacity=".08"/>
+    <path d="M330 400 L400 560 L470 400" stroke-opacity=".45"/>
+    
+  <circle cx="330" cy="320" r="58"/>
+  <path d="M303.9 325.8 C 301 288.1, 359 285.2, 356.1 320 C 353.2 343.2, 321.3 346.1, 321.3 322.9 C 321.3 308.4, 341.6 308.4, 338.7 322.9" stroke="#ff5c93"/>
+  <circle cx="472" cy="310" r="58"/>
+  <path d="M445.9 315.8 C 443 278.1, 501 275.2, 498.1 310 C 495.2 333.2, 463.3 336.1, 463.3 312.9 C 463.3 298.4, 483.6 298.4, 480.7 312.9" stroke="#ff5c93"/>
+  <circle cx="400" cy="245" r="62"/>
+  <path d="M372.1 251.2 C 369 210.9, 431 207.8, 427.9 245 C 424.8 269.8, 390.7 272.9, 390.7 248.1 C 390.7 232.6, 412.4 232.6, 409.3 248.1" stroke="#ff5c93"/>
+    <path d="M400 585 C 360 545, 320 570, 352 600 C 372 616, 392 600, 400 585 C 408 600, 428 616, 448 600 C 480 570, 440 545, 400 585 Z" stroke="#ff5c93"/>
+    <path d="M392 598 L372 660 M408 598 L428 660" stroke="#ff5c93"/></g></svg>

@@ -57,7 +57,7 @@ export default function OrderScreen() {
 
             {order.status === 'AWAITING_PAYMENT' && (
               <View style={[s.card, { borderColor: colors.gold, gap: 10 }]}>
-                <Text style={s.h2}>💳 {t('waitingPayment')}</Text>
+                <Text style={s.h2}>{t('waitingPayment')}</Text>
                 {payment?.status === 'PENDING' && payment.method === 'MULTICAIXA_EXPRESS' && (
                   <>
                     <Text style={{ color: colors.ink }}>Abra a app Multicaixa Express e aprove o pagamento de <Text style={{ fontWeight: '800' }}>{kz(order.total)}</Text>.</Text>
@@ -110,7 +110,7 @@ export default function OrderScreen() {
                 })}
                 {order.delivery?.courier && (
                   <View style={[s.between, { marginTop: 10 }]}>
-                    <Text style={{ color: colors.ink }}>🛵 {order.delivery.courier.name}</Text>
+                    <Text style={{ color: colors.ink }}>{order.delivery.courier.name}</Text>
                     <Button title="Ligar" variant="ghost" onPress={() => Linking.openURL(`tel:${order.delivery.courier.phone}`)} />
                   </View>
                 )}
@@ -133,12 +133,12 @@ export default function OrderScreen() {
 
             {order.isGift && (
               <View style={s.card}>
-                <Text style={s.h2}>🎁 {order.recipientName}</Text>
+                <Text style={s.h2}>{order.recipientName}</Text>
                 {order.giftMessage && <Text style={{ fontStyle: 'italic', marginTop: 6, color: colors.ink }}>“{order.giftMessage}”</Text>}
               </View>
             )}
             {order.fulfilment === 'PICKUP' && (
-              <View style={s.card}><Text style={s.h2}>🏪 {t('pickup')}</Text><Text style={{ color: colors.ink }}>{order.store.address}</Text></View>
+              <View style={s.card}><Text style={s.h2}>{t('pickup')}</Text><Text style={{ color: colors.ink }}>{order.store.address}</Text></View>
             )}
           </ScrollView>
         )}

@@ -3,6 +3,7 @@ import type * as L from 'leaflet';
 import { useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/api';
 import { useT } from '@/lib/i18n';
+import { Icon } from '@/components/icons';
 
 /**
  * Free maps: OpenStreetMap tiles drawn with Leaflet, and addresses looked up
@@ -140,7 +141,7 @@ export function MapPicker({ value, onPick }: { value: { lat: number; lng: number
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); search(); } }}
         />
         <button type="button" className="btn ghost" disabled={busy} onClick={search}>{t('search')}</button>
-        <button type="button" className="btn ghost nowrap" onClick={locate}>📍 {t('mapMyLocation')}</button>
+        <button type="button" className="btn ghost nowrap" onClick={locate}><Icon name="pin" size={16} /> {t('mapMyLocation')}</button>
       </div>
       {results && (
         <div className="map-results">
@@ -168,7 +169,7 @@ export function MapView({ lat, lng, height = 200 }: { lat: number; lng: number; 
   return (
     <div className="map-view">
       <div ref={box} className="map-box" style={{ height }} />
-      <a className="small" href={mapsLink(lat, lng)} target="_blank" rel="noopener">🧭 {t('openInMaps')}</a>
+      <a className="small" href={mapsLink(lat, lng)} target="_blank" rel="noopener"><Icon name="compass" size={14} /> {t('openInMaps')}</a>
     </div>
   );
 }

@@ -8,3 +8,6 @@ placeholders in `public/img`). Everything a tester does stays in that browser's
 localStorage. A bar in the corner switches demo accounts and resets the data.
 
 Only used for previews; the real app always talks to the API.
+
+The demo pictures in `public/img` are line illustrations drawn by `node preview/images.mjs`
+(no emoji); edit that script and run it again to change them.

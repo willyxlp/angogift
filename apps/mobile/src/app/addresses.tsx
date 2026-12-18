@@ -8,7 +8,7 @@ import { useT } from '../lib/i18n';
 import { colors } from '../lib/theme';
 
 export default function Addresses() {
-  const { t } = useT();
+  const { t, locale } = useT();
   const list = useApi<any[]>('/me/addresses');
   const zones = useApi<any[]>('/catalog/zones');
   const [f, setF] = useState({ label: '', municipality: 'Talatona', street: '', reference: '' });
@@ -32,7 +32,7 @@ export default function Addresses() {
         {list.data?.map((a) => (
           <View key={a.id} style={[s.card, s.between]}>
             <View style={{ flex: 1 }}>
-              <Text style={{ fontWeight: '700', color: colors.ink }}>{a.label}{a.isDefault ? ' ★' : ''}</Text>
+              <Text style={{ fontWeight: '700', color: colors.ink }}>{a.label}{a.isDefault ? (locale === 'pt' ? ' · Principal' : ' · Default') : ''}</Text>
               <Text style={s.muted}>{a.street}, {a.municipality}</Text>
               {a.reference && <Text style={[s.muted, { fontSize: 12 }]}>{a.reference}</Text>}
             </View>

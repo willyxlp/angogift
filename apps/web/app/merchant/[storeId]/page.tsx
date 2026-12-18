@@ -9,6 +9,7 @@ import { useStore } from '@/components/merchant/store-context';
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks';
 import { dateTime, fulfilmentPt, kz, methodPt, statusPt } from '@/lib/format';
+import { Icon } from '@/components/icons';
 
 type Tab = 'new' | 'active' | 'done' | 'all';
 const GROUPS: Record<Tab, string[] | null> = {
@@ -46,7 +47,7 @@ function Orders() {
           <tbody>
             {list.map((o) => (
               <tr key={o.id} className="click" onClick={() => setOpenId(o.id)}>
-                <td><b>{o.number}</b>{o.isGift && <div className="small">🎁 Presente</div>}</td>
+                <td><b>{o.number}</b>{o.isGift && <div className="small brand-c">Presente</div>}</td>
                 <td className="small">{dateTime(o.createdAt)}{o.scheduledFor && <div>Para: {dateTime(o.scheduledFor)}</div>}</td>
                 <td className="small">{o.items.map((i: any) => `${i.quantity}× ${i.name}${i.variantName ? ` (${i.variantName})` : ''}`).join(', ')}</td>
                 <td className="small">{fulfilmentPt[o.fulfilment]}{o.deliveryMunicipality && <div className="muted">{o.deliveryMunicipality}</div>}</td>
@@ -97,11 +98,11 @@ function OrderModal({ order, storeId, onClose, onChanged }: { order: any; storeI
               <span>{kz(i.unitPrice * i.quantity)}</span>
             </div>
           ))}
-          {order.giftWrap && <div className="small">🎀 Com embrulho de presente</div>}
+          {order.giftWrap && <div className="small">Com embrulho de presente</div>}
         </div>
         {order.isGift && (
           <div className="card" style={{ background: '#fbe8ef', border: 0 }}>
-            <h3>🎁 Presente</h3>
+            <h3>Presente</h3>
             {order.giftMessage && <p style={{ margin: 0 }}>“{order.giftMessage}”</p>}
             {order.hideSender && <div className="small muted">O remetente pediu para não ser identificado ao destinatário.</div>}
           </div>
@@ -170,7 +171,7 @@ function OrderChat({ storeId, orderId }: { storeId: string; orderId: string }) {
   const inbox = `/merchant/${storeId}/mensagens`;
   if (!thread.data) return null;
   if (thread.data.id) {
-    return <div><Link className="btn ghost sm" href={`${inbox}?c=${thread.data.id}&encomenda=${orderId}`}>💬 Abrir conversa com o cliente</Link></div>;
+    return <div><Link className="btn ghost sm" href={`${inbox}?c=${thread.data.id}&encomenda=${orderId}`}><Icon name="chat" size={16} /> Abrir conversa com o cliente</Link></div>;
   }
   async function start() {
     setBusy(true);
@@ -185,7 +186,7 @@ function OrderChat({ storeId, orderId }: { storeId: string; orderId: string }) {
   }
   return (
     <div>
-      <h3>💬 Mensagem ao cliente</h3>
+      <h3>Mensagem ao cliente</h3>
       {error && <div className="alert">{error}</div>}
       <div className="row nowrap">
         <input value={body} onChange={(e) => setBody(e.target.value)} maxLength={1000} placeholder="Ex.: Temos rosas brancas, pode ser?" aria-label="Mensagem ao cliente" style={{ flex: 1 }} />

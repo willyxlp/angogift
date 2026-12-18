@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Chip, ProductGrid, State } from '@/components/shop/ui';
 import { useApi } from '@/lib/hooks';
 import { useT } from '@/lib/i18n';
+import { Icon } from '@/components/icons';
 
 const DAYS_PT: Record<string, string> = { mon: 'Seg', tue: 'Ter', wed: 'Qua', thu: 'Qui', fri: 'Sex', sat: 'Sáb', sun: 'Dom' };
 const DAYS_EN: Record<string, string> = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' };
@@ -30,10 +31,10 @@ export default function StorePage() {
         <>
           <div className="store-hero" style={store.coverUrl ? { backgroundImage: `linear-gradient(180deg, transparent, rgba(31,27,36,.7)), url(${store.coverUrl})` } : undefined}>
             <div className="store-id">
-              {store.logoUrl ? <img src={store.logoUrl} alt="" /> : <div className="slogo noimg">🏪</div>}
+              {store.logoUrl ? <img src={store.logoUrl} alt="" /> : <div className="slogo noimg"><Icon name="store" size={30} /></div>}
               <div>
                 <h1>{store.name}</h1>
-                <div>📍 {store.municipality} · {store.address}</div>
+                <div className="row" style={{ gap: 6 }}><Icon name="pin" size={16} />{store.municipality} · {store.address}</div>
               </div>
             </div>
           </div>
@@ -51,11 +52,11 @@ export default function StorePage() {
             <aside className="card store-side">
               <h3>{t('howToReceive')}</h3>
               <ul className="plain">
-                {store.offersPlatformDelivery && <li>🛵 {t('platformDelivery')}</li>}
-                {store.offersStoreDelivery && <li>🚚 {t('storeDelivery')}</li>}
-                {store.offersPickup && <li>🏪 {t('pickup')}</li>}
-                {store.giftWrapFee != null && <li>🎀 {t('addGiftWrap')} +{kz(store.giftWrapFee)}</li>}
-                {store.minOrderValue > 0 && <li>🧾 {t('minOrder')}: {kz(store.minOrderValue)}</li>}
+                {store.offersPlatformDelivery && <li className="row" style={{ gap: 8 }}><Icon name="bike" size={16} />{t('platformDelivery')}</li>}
+                {store.offersStoreDelivery && <li className="row" style={{ gap: 8 }}><Icon name="truck" size={16} />{t('storeDelivery')}</li>}
+                {store.offersPickup && <li className="row" style={{ gap: 8 }}><Icon name="store" size={16} />{t('pickup')}</li>}
+                {store.giftWrapFee != null && <li className="row" style={{ gap: 8 }}><Icon name="ribbon" size={16} />{t('addGiftWrap')} +{kz(store.giftWrapFee)}</li>}
+                {store.minOrderValue > 0 && <li className="row" style={{ gap: 8 }}><Icon name="receipt" size={16} />{t('minOrder')}: {kz(store.minOrderValue)}</li>}
               </ul>
               {hours && (
                 <>
@@ -69,7 +70,7 @@ export default function StorePage() {
                   </table>
                 </>
               )}
-              <Link className="btn ghost block" style={{ margin: '12px 0' }} href={`/mensagens?loja=${store.id}`}>💬 {t('messageStore')}</Link>
+              <Link className="btn ghost block" style={{ margin: '12px 0' }} href={`/mensagens?loja=${store.id}`}><Icon name="chat" size={18} /> {t('messageStore')}</Link>
               {store.policies && <><h3>{t('policies')}</h3><p className="small muted">{store.policies}</p></>}
             </aside>
           </div>

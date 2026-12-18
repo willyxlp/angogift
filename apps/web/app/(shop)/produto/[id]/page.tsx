@@ -9,6 +9,7 @@ import { CartLine, useCart } from '@/lib/cart';
 import { useApi } from '@/lib/hooks';
 import { useT } from '@/lib/i18n';
 import { useSession } from '@/lib/session';
+import { Icon } from '@/components/icons';
 
 export default function ProductPage() {
   const { id } = useParams<{ id: string }>();
@@ -69,7 +70,7 @@ export default function ProductPage() {
           <div className="product">
             <div className="gallery">
               <div className="gmain">
-                {product.images[img] ? <img src={product.images[img]} alt={product.name} /> : <div className="noimg">🎁</div>}
+                {product.images[img] ? <img src={product.images[img]} alt={product.name} /> : <div className="noimg"><Icon name="gift" size={64} /></div>}
               </div>
               {product.images.length > 1 && (
                 <div className="gthumbs">
@@ -83,29 +84,29 @@ export default function ProductPage() {
             <div className="pinfo">
               <div className="row between nowrap">
                 <h1>{product.name}</h1>
-                <button className={`fav${fav ? ' on' : ''}`} onClick={toggleFav} aria-label={t('favorites')} aria-pressed={fav}>{fav ? '♥' : '♡'}</button>
+                <button className={`fav${fav ? ' on' : ''}`} onClick={toggleFav} aria-label={t('favorites')} aria-pressed={fav}><Icon name="heart" size={22} filled={fav} /></button>
               </div>
               <div className="row price-row">
                 <span className="big-price">{kz(unit)}</span>
                 {product.compareAtPrice && <s className="muted">{kz(product.compareAtPrice)}</s>}
               </div>
               <Link href={`/loja/${store.slug}`} className="store-line">
-                {store.logoUrl ? <img src={store.logoUrl} alt="" /> : <span>🏪</span>}
+                {store.logoUrl ? <img src={store.logoUrl} alt="" /> : <Icon name="store" size={20} />}
                 <span>{t('from')} <b>{store.name}</b> · {store.municipality}</span>
               </Link>
-              <Link href={`/mensagens?loja=${store.id}`} className="small chat-link">💬 {t('messageStore')}</Link>
+              <Link href={`/mensagens?loja=${store.id}`} className="small chat-link"><Icon name="chat" size={16} /> {t('messageStore')}</Link>
               <div className="meta small muted">
                 <span>⏱ {t('prepTime')}: {prep}</span>
-                {store.offersPlatformDelivery && <span>🛵 {t('platformDelivery')}</span>}
-                {store.offersStoreDelivery && <span>🚚 {t('storeDelivery')}</span>}
-                {store.offersPickup && <span>🏪 {t('pickup')}</span>}
-                {store.giftWrapFee != null && <span>🎀 {t('addGiftWrap')} +{kz(store.giftWrapFee)}</span>}
+                {store.offersPlatformDelivery && <span className="row" style={{ gap: 6 }}><Icon name="bike" size={16} />{t('platformDelivery')}</span>}
+                {store.offersStoreDelivery && <span className="row" style={{ gap: 6 }}><Icon name="truck" size={16} />{t('storeDelivery')}</span>}
+                {store.offersPickup && <span className="row" style={{ gap: 6 }}><Icon name="store" size={16} />{t('pickup')}</span>}
+                {store.giftWrapFee != null && <span className="row" style={{ gap: 6 }}><Icon name="ribbon" size={16} />{t('addGiftWrap')} +{kz(store.giftWrapFee)}</span>}
               </div>
               <p className="desc">{product.description}</p>
 
               {product.occasions.length > 0 && (
                 <div className="row" style={{ marginBottom: 16 }}>
-                  {product.occasions.map((o: any) => <Link key={o.id} href={`/pesquisa?occasion=${o.slug}`} className="chip">{o.emoji} {name(o)}</Link>)}
+                  {product.occasions.map((o: any) => <Link key={o.id} href={`/pesquisa?occasion=${o.slug}`} className="chip">{name(o)}</Link>)}
                 </div>
               )}
 

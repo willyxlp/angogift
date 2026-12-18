@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, Text, View } from 'react-native';
@@ -15,7 +16,7 @@ export default function CartScreen() {
   if (!cart?.lines.length)
     return (
       <View style={[s.screen, s.center]}>
-        <Text style={{ fontSize: 48 }}>🎁</Text>
+        <Ionicons name="bag-handle-outline" size={48} color={colors.brand} />
         <Text style={[s.h2, { marginTop: 10 }]}>{t('emptyCart')}</Text>
         <Text style={[s.muted, { marginVertical: 8 }]}>{t('emptyCartHint')}</Text>
         <Button title={t('explore')} onPress={() => router.push('/')} />

@@ -14,7 +14,7 @@ export default function AdminPayments() {
       <h1>Pagamentos</h1>
       {issues.data && (issues.data.flags.length > 0 || issues.data.badWebhooks.length > 0) && (
         <div className="card" style={{ marginBottom: 16, borderColor: '#f3c1c1' }}>
-          <h2>⚠️ Precisa de atenção</h2>
+          <h2>Precisa de atenção</h2>
           {issues.data.flags.map((f: any) => (
             <div key={f.id} className="small">{dateTime(f.createdAt)} — {f.action === 'payment.needs_refund' ? 'Pago depois de cancelado: reembolsar' : 'Valor recebido diferente do esperado'} (pagamento {f.entityId})</div>
           ))}

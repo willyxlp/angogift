@@ -9,6 +9,7 @@ import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks';
 import { Key, useT } from '@/lib/i18n';
 import { useSession } from '@/lib/session';
+import { Icon } from '@/components/icons';
 
 type Tab = 'profile' | 'addresses' | 'favorites' | 'dates' | 'notifications';
 const TABS: [Tab, Key][] = [['profile', 'profile'], ['addresses', 'addresses'], ['favorites', 'favorites'], ['dates', 'importantDates'], ['notifications', 'notifications']];
@@ -107,7 +108,7 @@ function Addresses() {
         {list.data?.length === 0 && <p className="muted">{t('noAddresses')}</p>}
         {list.data?.map((a) => (
           <div key={a.id} className="row between list-row">
-            <div><b>{a.label}</b> {a.isDefault && <span className="badge info">{t('defaultAddress')}</span>}<div className="small muted">{a.street}, {a.municipality}{a.reference ? ` · ${a.reference}` : ''}{a.lat != null && <> · <a href={mapsLink(a.lat, a.lng)} target="_blank" rel="noopener">📍 {t('deliverySpot')}</a></>}</div></div>
+            <div><b>{a.label}</b> {a.isDefault && <span className="badge info">{t('defaultAddress')}</span>}<div className="small muted">{a.street}, {a.municipality}{a.reference ? ` · ${a.reference}` : ''}{a.lat != null && <> · <a href={mapsLink(a.lat, a.lng)} target="_blank" rel="noopener">{t('deliverySpot')}</a></>}</div></div>
             <button className="btn ghost sm" onClick={() => api(`/me/addresses/${a.id}`, { method: 'DELETE' }).then(list.reload)}>{t('remove')}</button>
           </div>
         ))}
@@ -148,12 +149,12 @@ function Favorites() {
           {list.data?.map((f) => (
             <div key={f.id} className="pcard">
               <Link href={`/produto/${f.product.id}`}>
-                <div className="pimg">{f.product.images[0] ? <img src={f.product.images[0]} alt="" /> : <div className="noimg">🎁</div>}</div>
+                <div className="pimg">{f.product.images[0] ? <img src={f.product.images[0]} alt="" /> : <div className="noimg"><Icon name="gift" size={28} /></div>}</div>
                 <div className="pname">{f.product.name}</div>
               </Link>
               <div className="pstore">{f.product.store.name}</div>
               <div className="row between"><b className="brand-c">{kz(f.product.price)}</b>
-                <button className="btn ghost sm" onClick={() => api(`/me/favorites/${f.product.id}`, { method: 'DELETE' }).then(list.reload)}>♥ {t('remove')}</button></div>
+                <button className="btn ghost sm" onClick={() => api(`/me/favorites/${f.product.id}`, { method: 'DELETE' }).then(list.reload)}><Icon name="heart" size={14} /> {t('remove')}</button></div>
             </div>
           ))}
         </div>
@@ -181,7 +182,7 @@ function Dates() {
           <div key={d.id} className="row between list-row">
             <div><b>{String(d.day).padStart(2, '0')}/{String(d.month).padStart(2, '0')}</b> · {d.label}{d.recipientName ? <span className="muted"> · {d.recipientName}</span> : null}</div>
             <div className="row">
-              <Link href="/pesquisa?sort=popular" className="btn ghost sm">🎁 {t('explore')}</Link>
+              <Link href="/pesquisa?sort=popular" className="btn ghost sm">{t('explore')}</Link>
               <button className="btn ghost sm" onClick={() => api(`/me/important-dates/${d.id}`, { method: 'DELETE' }).then(list.reload)}>{t('remove')}</button>
             </div>
           </div>

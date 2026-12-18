@@ -10,8 +10,9 @@ export type ProductCardData = {
   store: { name: string; slug?: string; municipality?: string };
 };
 
-export const CAT_EMOJI: Record<string, string> = {
-  flower: '💐', cake: '🎂', candy: '🍫', sparkles: '✨', pen: '✍️', basket: '🧺', shirt: '👗', phone: '📱', home: '🏠',
+/** Category icon keys (from the database) to line icons. */
+export const CAT_ICON: Record<string, string> = {
+  flower: 'flower', cake: 'cake', candy: 'candy', sparkles: 'sparkle', pen: 'pen', basket: 'basket', shirt: 'dress', phone: 'device', home: 'home',
 };
 
 export function ProductCard({ p }: { p: ProductCardData }) {
@@ -19,7 +20,7 @@ export function ProductCard({ p }: { p: ProductCardData }) {
   return (
     <Link href={`/produto/${p.id}`} className="pcard">
       <div className="pimg" data-cta={t('seeGift')}>
-        {p.images[0] ? <img src={p.images[0]} alt={p.name} loading="lazy" /> : <div className="noimg">🎁</div>}
+        {p.images[0] ? <img src={p.images[0]} alt={p.name} loading="lazy" /> : <div className="noimg"><Icon name="gift" size={40} /></div>}
         {p.isAvailable === false && <span className="soldout">{t('outOfStock')}</span>}
         {!!p.compareAtPrice && p.compareAtPrice > p.price && <span className="sale">−{Math.round((1 - p.price / p.compareAtPrice) * 100)}%</span>}
       </div>
@@ -59,7 +60,7 @@ export function StoreCard({ s }: { s: { slug: string; name: string; logoUrl?: st
     <Link href={`/loja/${s.slug}`} className="scard">
       <div className="scover" style={s.coverUrl ? { backgroundImage: `url(${s.coverUrl})` } : undefined} />
       <div className="sbody">
-        {s.logoUrl ? <img className="slogo" src={s.logoUrl} alt="" /> : <div className="slogo noimg">🏪</div>}
+        {s.logoUrl ? <img className="slogo" src={s.logoUrl} alt="" /> : <div className="slogo noimg"><Icon name="store" size={24} /></div>}
         <div>
           <div className="sname">{s.name}</div>
           <div className="small muted row" style={{ gap: 4 }}><Icon name="pin" size={14} />{s.municipality}</div>

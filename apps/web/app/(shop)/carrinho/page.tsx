@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useCart } from '@/lib/cart';
 import { useT } from '@/lib/i18n';
+import { Icon } from '@/components/icons';
 
 export default function CartPage() {
   const { t, kz } = useT();
@@ -10,7 +11,7 @@ export default function CartPage() {
   if (!cart) {
     return (
       <div className="empty card big-empty">
-        <div style={{ fontSize: 48 }}>🛒</div>
+        <div className="empty-ico"><Icon name="bag" size={34} /></div>
         <h2>{t('emptyCart')}</h2>
         <p>{t('emptyCartHint')}</p>
         <Link href="/pesquisa" className="btn lg">{t('explore')}</Link>
@@ -25,11 +26,11 @@ export default function CartPage() {
         <p className="muted small">{t('from')} <Link href={cart.storeSlug ? `/loja/${cart.storeSlug}` : '/lojas'}><b>{cart.storeName}</b></Link></p>
         {cart.lines.map((l) => (
           <div key={`${l.variantId}-${l.personalization ?? ''}`} className="cart-line">
-            <Link href={`/produto/${l.productId}`}>{l.image ? <img src={l.image} alt="" /> : <div className="noimg">🎁</div>}</Link>
+            <Link href={`/produto/${l.productId}`}>{l.image ? <img src={l.image} alt="" /> : <div className="noimg"><Icon name="gift" size={28} /></div>}</Link>
             <div className="grow">
               <Link href={`/produto/${l.productId}`} className="ink"><b>{l.name}</b></Link>
               {l.variantName && <div className="small muted">{l.variantName}</div>}
-              {l.personalization && <div className="small muted">✍️ “{l.personalization}”</div>}
+              {l.personalization && <div className="small muted">“{l.personalization}”</div>}
               <div className="small">{kz(l.unitPrice)}</div>
             </div>
             <div className="qty sm">
