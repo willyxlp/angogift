@@ -70,6 +70,7 @@ const me = (u: A) => ({
   memberships: db.members.filter((m: A) => m.userId === u.id).map((m: A) => {
     const s = store(m.storeId); return { role: m.role, store: { id: s.id, name: s.name, slug: s.slug, status: s.status } };
   }),
+  courierProfile: u.courierProfile ? { vehicle: u.courierProfile.vehicle, plate: u.courierProfile.plate, isVerified: u.courierProfile.isVerified, isOnline: u.courierProfile.isOnline } : null,
 });
 
 function notify(userId: string, title: string, body: string, orderId?: string) {
@@ -543,6 +544,46 @@ export async function handle(method: string, path: string, q: Record<string, str
     return { url: await imageToDataUrl(file!) };
   }
 
+  // delivery operators
+  if (path.startsWith('/courier')) {
+    const c = need();
+    if (c.role !== 'COURIER' && c.role !== 'ADMIN') fail(403, 'Sem permissão');
+    if (r === 'PUT /courier/availability') {
+      const p = c.courierProfile ?? fail(404, 'Perfil de estafeta não encontrado');
+      if (body.isOnline && !p.isVerified) fail(400, 'A sua conta ainda não foi verificada pela AngoGift');
+      p.isOnline = !!body.isOnline; return { ...p, userId: c.id };
+    }
+    const view = (o: A) => {
+      const s = store(o.storeId), cu = userById(o.customerId);
+      const order = {
+        id: o.id, number: o.number, status: o.status, fulfilment: o.fulfilment, scheduledFor: o.scheduledFor, windowLabel: o.windowLabel,
+        deliveryMunicipality: o.deliveryMunicipality, deliveryAddress: o.deliveryAddress, deliveryReference: o.deliveryReference,
+        deliveryLat: o.deliveryLat ?? null, deliveryLng: o.deliveryLng ?? null, recipientName: o.recipientName, recipientPhone: o.recipientPhone,
+        isGift: o.isGift, notes: o.notes, total: o.total, giftWrap: o.giftWrap, hideSender: o.hideSender,
+        customer: { name: cu.name, phone: cu.phone }, store: { name: s.name, phone: s.phone, address: s.address, municipality: s.municipality },
+        items: o.items.map((i: A) => ({ name: i.name, variantName: i.variantName, quantity: i.quantity })),
+        payments: db.payments.filter((p: A) => p.orderId === o.id).map((p: A) => ({ method: p.method, status: p.status })),
+      };
+      return ['DELIVERED', 'CANCELLED'].includes(o.status) ? { ...order, deliveryAddress: null, recipientPhone: null, customer: null } : order;
+    };
+    const mine = () => db.orders.filter((o: A) => o.delivery?.courierId === c.id);
+    if (r === 'GET /courier/deliveries') return mine().sort((a: A, b: A) => (b.delivery.assignedAt ?? '').localeCompare(a.delivery.assignedAt ?? ''))
+      .map((o: A) => ({ ...o.delivery, order: view(o) }));
+    if (r === 'GET /courier/earnings') {
+      const done = mine().filter((o: A) => o.delivery.deliveredAt).map((o: A) => o.delivery);
+      const today = new Date().toISOString().slice(0, 10), month = today.slice(0, 7);
+      const pick = (pre: string) => done.filter((d: A) => d.deliveredAt.startsWith(pre));
+      const sum = (xs: A[]) => ({ deliveries: xs.length, earnings: xs.reduce((n: number, d: A) => n + d.courierPay, 0) });
+      return { today: sum(pick(today)), month: sum(pick(month)), allTime: sum(done) };
+    }
+    if ((m = path.match(/^\/courier\/deliveries\/([^/]+)\/transition$/))) {
+      const o = db.orders.find((x: A) => x.id === m![1] && (x.delivery?.courierId === c.id || c.role === 'ADMIN')) ?? fail(404, 'Entrega não encontrada');
+      transition(o.id, body.to, { type: 'COURIER', userId: c.id }, { note: body.note, code: body.code });
+      return view(o);
+    }
+    fail(404, 'Not Found');
+  }
+
   // store portal
   if (path.startsWith('/merchant')) {
     const me_ = need();
@@ -740,8 +781,36 @@ export async function handle(method: string, path: string, q: Record<string, str
       if (m[1] === a.id) fail(400, 'Não pode suspender a sua própria conta');
       const x = userById(m[1]) ?? fail(404, 'Not Found'); x.isSuspended = !!body.isSuspended; return { id: x.id, isSuspended: x.isSuspended };
     }
-    if (r === 'GET /admin/couriers') return db.users.filter((x: A) => x.role === 'COURIER' && !x.isSuspended).map((x: A) => ({ id: x.id, name: x.name, phone: x.phone, courierProfile: x.courierProfile,
-      _count: { courierDeliveries: db.orders.filter((o: A) => o.delivery?.courierId === x.id && !o.delivery.deliveredAt).length } }));
+    if (r === 'GET /admin/couriers') return db.users.filter((x: A) => x.role === 'COURIER' && (q.all === '1' || !x.isSuspended)).sort((a: A, b: A) => a.name.localeCompare(b.name))
+      .map((x: A) => ({ id: x.id, name: x.name, phone: x.phone, isSuspended: !!x.isSuspended, createdAt: x.createdAt, courierProfile: x.courierProfile,
+        _count: { courierDeliveries: db.orders.filter((o: A) => o.delivery?.courierId === x.id && !o.delivery.deliveredAt && !['CANCELLED', 'REJECTED'].includes(o.status)).length } }));
+    if (r === 'POST /admin/couriers') {
+      if (!body.name || body.name.trim().length < 2) fail(400, 'name must be longer than or equal to 2 characters');
+      if (!['mota', 'carro', 'bicicleta'].includes(body.vehicle)) fail(400, 'vehicle must be one of the following values: mota, carro, bicicleta');
+      const phone = phoneNorm(body.phone ?? '');
+      const ex = db.users.find((x: A) => x.phone === phone);
+      if (ex && ex.role !== 'CUSTOMER') fail(400, ex.role === 'COURIER' ? 'Este número já é de um estafeta' : 'Este número pertence a um administrador');
+      if (ex && db.members.some((x: A) => x.userId === ex.id)) fail(400, 'Este número pertence à equipa de uma loja');
+      if (!ex && (!body.password || body.password.length < 8)) fail(400, 'Indique uma palavra-passe inicial (mínimo 8 caracteres)');
+      const profile = { vehicle: body.vehicle, plate: body.plate || null, isVerified: true, isOnline: false };
+      let u2 = ex;
+      if (ex) { ex.role = 'COURIER'; ex.courierProfile = { ...profile, userId: ex.id }; }
+      else {
+        u2 = { id: cuid('u'), name: body.name.trim(), phone, email: null, role: 'COURIER', locale: 'pt', isSuspended: false, createdAt: now(), courierProfile: null };
+        u2.courierProfile = { ...profile, userId: u2.id };
+        db.users.push(u2); db.passwords[u2.id] = body.password;
+      }
+      audit(a.id, 'courier.add', 'User', u2.id, { existing: !!ex });
+      return { id: u2.id };
+    }
+    if ((m = path.match(/^\/admin\/couriers\/([^/]+)$/))) {
+      const x = userById(m[1]); const p = x?.courierProfile ?? fail(404, 'Estafeta não encontrado');
+      if (body.isVerified !== undefined) { p.isVerified = !!body.isVerified; if (!p.isVerified) p.isOnline = false; }
+      if (body.vehicle) p.vehicle = body.vehicle;
+      if (body.plate !== undefined) p.plate = body.plate || null;
+      audit(a.id, 'courier.update', 'User', x.id, body);
+      return p;
+    }
     if (r === 'GET /admin/orders') {
       const t = (q.q ?? '').toLowerCase();
       return db.orders.filter((o: A) => (!q.status || o.status === q.status) && (!t || `${o.number} ${store(o.storeId).name} ${userById(o.customerId).name} ${userById(o.customerId).phone}`.toLowerCase().includes(t)))
@@ -755,7 +824,9 @@ export async function handle(method: string, path: string, q: Record<string, str
         const c = db.users.find((x: A) => x.id === body.courierId && x.role === 'COURIER' && !x.isSuspended) ?? fail(404, 'Estafeta não encontrado');
         if (!o.delivery) fail(400, 'Esta encomenda não usa entrega da plataforma');
         if (o.delivery.deliveredAt) fail(400, 'Entrega já concluída');
+        if (!c.courierProfile?.isVerified) fail(400, 'Este estafeta ainda não foi verificado');
         Object.assign(o.delivery, { courierId: c.id, assignedAt: now(), courierPay: body.courierPay ?? Math.round(o.delivery.fee * 0.7) });
+        notify(c.id, 'Nova entrega atribuída', `Encomenda ${o.number} · recolher em ${store(o.storeId).name}`, o.id);
         audit(a.id, 'delivery.assign', 'Order', o.id, { courierId: c.id });
         notify(c.id, 'Nova entrega atribuída', `Encomenda ${o.number}`, o.id);
         return o.delivery;

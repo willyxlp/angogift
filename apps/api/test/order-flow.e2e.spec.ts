@@ -232,3 +232,22 @@ test('checkout keeps the map pin', async () => {
   expect([seen.deliveryLat, seen.deliveryLng]).toEqual([-8.9123, 13.1834]);
   expect(seen.store.phone).toBeUndefined();
 });
+
+test('delivery operators: admin adds and verifies them; only verified ones go online or get jobs', async () => {
+  const auth = (t: string) => ({ Authorization: `Bearer ${t}` });
+  const phone = `+24493${String(Date.now()).slice(-7)}`;
+  await http.post('/v1/admin/couriers').set(auth(customer)).send({ name: 'X', phone, vehicle: 'mota', password: 'segredo123' }).expect(403);
+  await http.post('/v1/admin/couriers').set(auth(admin)).send({ name: 'Novo Estafeta', phone, vehicle: 'mota' }).expect(400);
+  await http.post('/v1/admin/couriers').set(auth(admin)).send({ name: 'Dona', phone: '+244923000101', vehicle: 'mota' }).expect(400);
+  const { id } = (await http.post('/v1/admin/couriers').set(auth(admin)).send({ name: 'Novo Estafeta', phone, vehicle: 'mota', password: 'segredo123' }).expect(201)).body;
+  const token = (await http.post('/v1/auth/login').send({ phone, password: 'segredo123' }).expect(201)).body;
+  expect(token.user).toMatchObject({ role: 'COURIER', courierProfile: { isVerified: true, isOnline: false } });
+  await http.put('/v1/courier/availability').set(auth(token.token)).send({ isOnline: true }).expect(200);
+
+  await http.patch(`/v1/admin/couriers/${id}`).set(auth(admin)).send({ isVerified: false }).expect(200);
+  await http.put('/v1/courier/availability').set(auth(token.token)).send({ isOnline: true }).expect(400);
+  const listed = (await http.get('/v1/admin/couriers?all=1').set(auth(admin)).expect(200)).body.find((c: { id: string }) => c.id === id);
+  expect(listed.courierProfile).toMatchObject({ isVerified: false, isOnline: false });
+  expect((await http.get('/v1/courier/deliveries').set(auth(token.token)).expect(200)).body).toEqual([]);
+  await http.get('/v1/courier/deliveries').set(auth(customer)).expect(403);
+});

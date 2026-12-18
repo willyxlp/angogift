@@ -26,6 +26,10 @@ import AdminStores from '../app/admin/stores/page';
 import AdminPayments from '../app/admin/payments/page';
 import AdminUsers from '../app/admin/users/page';
 import AdminZones from '../app/admin/zones/page';
+import AdminCouriers from '../app/admin/couriers/page';
+import CourierLayout from '../app/estafeta/layout';
+import CourierHome from '../app/estafeta/page';
+import CourierEarnings from '../app/estafeta/ganhos/page';
 import MerchantHome from '../app/merchant/page';
 import StoreLayout from '../app/merchant/[storeId]/layout';
 import MOrders from '../app/merchant/[storeId]/page';
@@ -43,7 +47,8 @@ const routes: [string, ComponentType, L?][] = [
   ['/encomendas/:id', Order, ShopLayout], ['/conta', Account, ShopLayout], ['/vender', Sell, ShopLayout], ['/mensagens', Messages, ShopLayout],
   ['/login', Login], ['/registar', Register],
   ['/admin', AdminHome, AdminLayout], ['/admin/orders', AdminOrders, AdminLayout], ['/admin/stores', AdminStores, AdminLayout],
-  ['/admin/payments', AdminPayments, AdminLayout], ['/admin/users', AdminUsers, AdminLayout], ['/admin/zones', AdminZones, AdminLayout],
+  ['/admin/payments', AdminPayments, AdminLayout], ['/admin/users', AdminUsers, AdminLayout], ['/admin/zones', AdminZones, AdminLayout], ['/admin/couriers', AdminCouriers, AdminLayout],
+  ['/estafeta', CourierHome, CourierLayout], ['/estafeta/ganhos', CourierEarnings, CourierLayout],
   ['/merchant', MerchantHome], ['/merchant/:storeId', MOrders, StoreLayout], ['/merchant/:storeId/products', MProducts, StoreLayout],
   ['/merchant/:storeId/stock', MStock, StoreLayout], ['/merchant/:storeId/finance', MFinance, StoreLayout],
   ['/merchant/:storeId/staff', MStaff, StoreLayout], ['/merchant/:storeId/settings', MSettings, StoreLayout], ['/merchant/:storeId/mensagens', MMessages, StoreLayout],

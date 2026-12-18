@@ -51,7 +51,7 @@ const dict = {
     mapPin: 'Local da entrega', openInMaps: 'Abrir no mapa', deliverySpot: 'Local no mapa', clearPin: 'Remover pino',
     messages: 'Mensagens', messageStore: 'Enviar mensagem à loja', contactStore: 'Falar com a loja', noMessages: 'Ainda não tem conversas. Pode falar com qualquer loja a partir da página dela.',
     writeMessage: 'Escreva a sua mensagem…', aboutOrder: 'Sobre a encomenda', you: 'Você', chatIntro: 'Pergunte à loja sobre produtos, personalização ou a sua encomenda. Respondemos aqui.',
-    chatWith: 'Conversa com', noOrderRef: 'Sem encomenda', visitStore: 'Ver a loja',
+    chatWith: 'Conversa com', noOrderRef: 'Sem encomenda', visitStore: 'Ver a loja', courierPortal: 'Portal do estafeta',
     send: 'Enviar', sandboxNote: 'Modo de teste: nenhum pagamento real é feito.', saved: 'Guardado', viewOrder: 'Ver encomenda', orderNow: 'Encomendar',
   },
   en: {
@@ -101,7 +101,7 @@ const dict = {
     mapPin: 'Delivery spot', openInMaps: 'Open in maps', deliverySpot: 'Spot on the map', clearPin: 'Remove pin',
     messages: 'Messages', messageStore: 'Message the store', contactStore: 'Contact the store', noMessages: "No conversations yet. You can message any store from its page.",
     writeMessage: 'Write your message…', aboutOrder: 'About order', you: 'You', chatIntro: 'Ask the store about products, personalisation or your order. They reply here.',
-    chatWith: 'Chat with', noOrderRef: 'No order', visitStore: 'Visit the store',
+    chatWith: 'Chat with', noOrderRef: 'No order', visitStore: 'Visit the store', courierPortal: 'Courier portal',
     send: 'Send', sandboxNote: 'Test mode: no real payment is made.', saved: 'Saved', viewOrder: 'View order', orderNow: 'Order',
   },
 } as const;

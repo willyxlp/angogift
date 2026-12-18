@@ -1,6 +1,8 @@
 import { BadRequestException, Body, Controller, Get, Module, NotFoundException, Param, Patch, Post, Query } from '@nestjs/common';
 import { OrderStatus, StoreStatus } from '@prisma/client';
-import { IsBoolean, IsEnum, IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
+import { IsBoolean, IsEnum, IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min, MinLength } from 'class-validator';
+import * as bcrypt from 'bcryptjs';
+import { normalisePhone } from '../common/util';
 import { PrismaService } from '../prisma.service';
 import { AuthUser, CurrentUser, Roles } from '../common/auth';
 import { AuditService, NotificationService } from '../common/audit.service';
@@ -18,6 +20,19 @@ class StoreStatusDto {
 class AssignDto { @IsString() courierId: string; @IsOptional() @IsInt() @Min(0) courierPay?: number; }
 class ZoneDto { @IsString() municipality: string; @IsInt() @Min(0) fee: number; @IsOptional() @IsInt() etaMins?: number; @IsOptional() @IsBoolean() isActive?: boolean; }
 class ProductModerationDto { @IsOptional() @IsBoolean() isRemoved?: boolean; @IsOptional() @IsBoolean() isFeatured?: boolean; @IsOptional() @IsString() note?: string; }
+class CourierCreateDto {
+  @IsString() @MinLength(2) @MaxLength(80) name: string;
+  @IsString() phone: string;
+  @IsIn(['mota', 'carro', 'bicicleta']) vehicle: string;
+  @IsOptional() @IsString() @MaxLength(20) plate?: string;
+  /** Needed only for a new account; an existing account keeps its password. */
+  @IsOptional() @IsString() @MinLength(8) password?: string;
+}
+class CourierUpdateDto {
+  @IsOptional() @IsBoolean() isVerified?: boolean;
+  @IsOptional() @IsIn(['mota', 'carro', 'bicicleta']) vehicle?: string;
+  @IsOptional() @IsString() @MaxLength(20) plate?: string;
+}
 class UserModerationDto { @IsBoolean() isSuspended: boolean; @IsOptional() @IsString() note?: string; }
 
 /** Every admin action is role-gated and audit-logged (concept §13). */
@@ -132,11 +147,44 @@ export class AdminController {
     return user;
   }
 
-  @Get('couriers') couriers() {
+  @Get('couriers') couriers(@Query('all') all?: string) {
     return this.prisma.user.findMany({
-      where: { role: 'COURIER', isSuspended: false },
-      select: { id: true, name: true, phone: true, courierProfile: true, _count: { select: { courierDeliveries: { where: { deliveredAt: null } } } } },
+      where: { role: 'COURIER', ...(all !== '1' && { isSuspended: false }) },
+      select: {
+        id: true, name: true, phone: true, isSuspended: true, createdAt: true, courierProfile: true,
+        _count: { select: { courierDeliveries: { where: { deliveredAt: null, order: { status: { notIn: ['CANCELLED', 'REJECTED'] } } } } } },
+      },
+      orderBy: { name: 'asc' },
     });
+  }
+
+  /** Add a delivery operator: a new account, or an existing customer account by phone. */
+  @Post('couriers') async addCourier(@CurrentUser() u: AuthUser, @Body() dto: CourierCreateDto) {
+    const phone = normalisePhone(dto.phone);
+    const existing = await this.prisma.user.findUnique({ where: { phone } });
+    if (existing && existing.role !== 'CUSTOMER') throw new BadRequestException(existing.role === 'COURIER' ? 'Este número já é de um estafeta' : 'Este número pertence a um administrador');
+    if (existing && (await this.prisma.storeMember.count({ where: { userId: existing.id } }))) throw new BadRequestException('Este número pertence à equipa de uma loja');
+    if (!existing && !dto.password) throw new BadRequestException('Indique uma palavra-passe inicial (mínimo 8 caracteres)');
+    const profile = { vehicle: dto.vehicle, plate: dto.plate || null, isVerified: true };
+    const user = existing
+      ? await this.prisma.user.update({ where: { id: existing.id }, data: { role: 'COURIER', courierProfile: { upsert: { create: profile, update: profile } } }, select: { id: true } })
+      : await this.prisma.user.create({
+          data: { name: dto.name.trim(), phone, role: 'COURIER', passwordHash: await bcrypt.hash(dto.password!, 10), courierProfile: { create: profile } },
+          select: { id: true },
+        });
+    await this.audit.log(u.id, 'courier.add', 'User', user.id, { existing: !!existing });
+    return user;
+  }
+
+  @Patch('couriers/:id') async updateCourier(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() dto: CourierUpdateDto) {
+    const c = await this.prisma.courierProfile.findUnique({ where: { userId: id } });
+    if (!c) throw new NotFoundException('Estafeta não encontrado');
+    const updated = await this.prisma.courierProfile.update({
+      where: { userId: id },
+      data: { isVerified: dto.isVerified, vehicle: dto.vehicle, ...(dto.plate !== undefined && { plate: dto.plate || null }), ...(dto.isVerified === false && { isOnline: false }) },
+    });
+    await this.audit.log(u.id, 'courier.update', 'User', id, { ...dto });
+    return updated;
   }
 
   // ---------- Orders & deliveries ----------
@@ -171,8 +219,9 @@ export class AdminController {
 
   /** Phase 1 delivery is manual: ops assigns a courier from this dashboard. */
   @Post('orders/:id/assign') async assign(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() dto: AssignDto) {
-    const courier = await this.prisma.user.findFirst({ where: { id: dto.courierId, role: 'COURIER', isSuspended: false } });
+    const courier = await this.prisma.user.findFirst({ where: { id: dto.courierId, role: 'COURIER', isSuspended: false }, include: { courierProfile: true } });
     if (!courier) throw new NotFoundException('Estafeta não encontrado');
+    if (!courier.courierProfile?.isVerified) throw new BadRequestException('Este estafeta ainda não foi verificado');
     const delivery = await this.prisma.delivery.findUnique({ where: { orderId: id } });
     if (!delivery) throw new BadRequestException('Esta encomenda não usa entrega da plataforma');
     if (delivery.deliveredAt) throw new BadRequestException('Entrega já concluída');
@@ -181,7 +230,8 @@ export class AdminController {
       data: { courierId: courier.id, assignedAt: new Date(), courierPay: dto.courierPay ?? Math.round(delivery.fee * 0.7) },
     });
     await this.audit.log(u.id, 'delivery.assign', 'Order', id, { courierId: courier.id });
-    await this.notifications.notify(courier.id, 'Nova entrega atribuída', `Encomenda ${id}`, id);
+    const order = await this.prisma.order.findUnique({ where: { id }, select: { number: true, store: { select: { name: true } } } });
+    await this.notifications.notify(courier.id, 'Nova entrega atribuída', `Encomenda ${order?.number ?? id} · recolher em ${order?.store.name ?? 'loja'}`, id);
     return updated;
   }
 

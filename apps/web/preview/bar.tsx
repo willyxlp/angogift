@@ -8,6 +8,7 @@ const ROLES: [string, string, string][] = [
   ['Cliente (Ana)', '923000001', '/'],
   ['Florista (dona)', '+244923000101', '/merchant'],
   ['Pastelaria (dona)', '+244923000102', '/merchant'],
+  ['Estafeta (Mateus)', '+244923000201', '/estafeta'],
   ['Administração', '+244900000001', '/admin'],
 ];
 

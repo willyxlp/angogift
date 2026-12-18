@@ -6,7 +6,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <Shell title="Administração" links={[
       ['/admin', 'Visão geral'], ['/admin/orders', 'Encomendas'], ['/admin/stores', 'Lojas'],
-      ['/admin/payments', 'Pagamentos'], ['/admin/users', 'Utilizadores'], ['/admin/zones', 'Zonas de entrega'],
+      ['/admin/payments', 'Pagamentos'], ['/admin/couriers', 'Estafetas'], ['/admin/users', 'Utilizadores'], ['/admin/zones', 'Zonas de entrega'],
     ]}>
       {children}
     </Shell>
