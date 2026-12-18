@@ -10,3 +10,4 @@ web-build
 ios
 android
 *.tsbuildinfo
+apps/web/preview/dist/
