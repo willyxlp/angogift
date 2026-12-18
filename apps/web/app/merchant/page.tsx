@@ -40,7 +40,7 @@ export default function MerchantHome() {
 
       <div className="card" style={{ maxWidth: 640 }}>
         <h2>Registar uma loja</h2>
-        <p className="muted small">Florista, pastelaria, loja de presentes… Depois de aprovada, a sua loja aparece na app AngoGift.</p>
+        <p className="muted small">Florista, pastelaria, loja de presentes… Depois de aprovada, a sua loja aparece no site e na app AngoGift.</p>
         {msg && <div className={`alert ${msg.ok ? 'ok' : ''}`}>{msg.text}</div>}
         <form onSubmit={apply}>
           <div className="field"><label>Nome da loja</label><input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>

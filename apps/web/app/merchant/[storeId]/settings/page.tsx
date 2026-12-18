@@ -1,7 +1,7 @@
 'use client';
 import { FormEvent, useState } from 'react';
 import { useStore } from '@/components/merchant/store-context';
-import { api } from '@/lib/api';
+import { api, uploadStoreImage } from '@/lib/api';
 import { useApi } from '@/lib/hooks';
 
 export default function SettingsPage() {
@@ -15,6 +15,17 @@ export default function SettingsPage() {
     zoneIds: store.serviceZones.map((z: any) => z.zoneId) as string[],
   });
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const config = useApi<{ imageUploads: boolean }>('/config');
+  async function upload(k: 'logoUrl' | 'coverUrl', file?: File) {
+    if (!file) return;
+    try { const url = await uploadStoreImage(store.id, file); setF((x) => ({ ...x, [k]: url })); }
+    catch (err) { setMsg({ ok: false, text: (err as Error).message }); }
+  }
+  const uploadBtn = (k: 'logoUrl' | 'coverUrl') => config.data?.imageUploads && (
+    <label className="btn ghost sm upload" style={{ marginTop: 6 }}>📷 Carregar imagem
+      <input type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { upload(k, e.target.files?.[0]); e.target.value = ''; }} />
+    </label>
+  );
 
   async function save(e: FormEvent) {
     e.preventDefault();
@@ -41,8 +52,8 @@ export default function SettingsPage() {
         <div className="grid k2">
           <div className="field"><label>Telefone</label><input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></div>
           <div className="field"><label>Morada</label><input value={f.address} onChange={(e) => setF({ ...f, address: e.target.value })} /></div>
-          <div className="field"><label>Logótipo (link)</label><input value={f.logoUrl} onChange={(e) => setF({ ...f, logoUrl: e.target.value })} /></div>
-          <div className="field"><label>Capa (link)</label><input value={f.coverUrl} onChange={(e) => setF({ ...f, coverUrl: e.target.value })} /></div>
+          <div className="field"><label>Logótipo</label>{f.logoUrl && <img className="thumb" src={f.logoUrl} alt="" style={{ display: 'block', marginBottom: 6 }} />}<input value={f.logoUrl} placeholder="https://…" onChange={(e) => setF({ ...f, logoUrl: e.target.value })} />{uploadBtn('logoUrl')}</div>
+          <div className="field"><label>Capa</label>{f.coverUrl && <img src={f.coverUrl} alt="" style={{ display: 'block', height: 44, borderRadius: 8, marginBottom: 6 }} />}<input value={f.coverUrl} placeholder="https://…" onChange={(e) => setF({ ...f, coverUrl: e.target.value })} />{uploadBtn('coverUrl')}</div>
         </div>
         <div className="field"><label>Políticas (trocas, cancelamentos…)</label><textarea value={f.policies} onChange={(e) => setF({ ...f, policies: e.target.value })} /></div>
       </div>

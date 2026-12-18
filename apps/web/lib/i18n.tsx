@@ -1,0 +1,119 @@
+'use client';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { formatKz, Locale, orderStatusLabel, paymentStatusLabel } from '@angogift/shared';
+
+/** Portuguese first (Angola), English optional. Shared wording with the mobile app. */
+const dict = {
+  pt: {
+    home: 'Início', gifts: 'Presentes', cart: 'Carrinho', orders: 'Encomendas', account: 'Conta',
+    deliverTo: 'Entregar em', searchPlaceholder: 'Flores, bolos, perfumes…', categories: 'Categorias',
+    occasions: 'Ocasiões especiais', popular: 'Presentes populares', nearby: 'Lojas perto de si', recommended: 'Recomendados',
+    featuredStores: 'Lojas em destaque', recentlyViewed: 'Vistos recentemente', seeAll: 'Ver tudo',
+    addToCart: 'Adicionar ao carrinho', options: 'Opções', quantity: 'Quantidade', personalization: 'Personalização',
+    personalizationHint: 'Nome ou mensagem a gravar/escrever', prepTime: 'Preparação', from: 'Vendido por',
+    emptyCart: 'O seu carrinho está vazio', emptyCartHint: 'Encontre um presente especial para alguém.', explore: 'Explorar',
+    checkout: 'Finalizar encomenda', subtotal: 'Subtotal', delivery: 'Entrega', discount: 'Desconto', giftWrap: 'Embrulho', total: 'Total',
+    replaceCart: 'O carrinho tem produtos de outra loja. Substituir?', replace: 'Substituir', cancel: 'Cancelar',
+    howToReceive: 'Como quer receber?', platformDelivery: 'Entrega AngoGift', storeDelivery: 'Entrega pela loja', pickup: 'Levantar na loja',
+    isGift: 'É um presente para outra pessoa', recipientName: 'Nome de quem recebe', recipientPhone: 'Telefone de quem recebe',
+    giftMessage: 'Mensagem no cartão', hideSender: 'Não revelar quem enviou', addGiftWrap: 'Embrulho de presente',
+    address: 'Morada', municipality: 'Município', street: 'Rua, casa, prédio', reference: 'Ponto de referência',
+    when: 'Quando?', asap: 'O mais cedo possível', schedule: 'Agendar', notes: 'Notas para a loja', coupon: 'Código promocional', apply: 'Aplicar',
+    payment: 'Pagamento', mcx: 'Multicaixa Express', mcxPhone: 'Telefone associado ao Multicaixa Express', cod: 'Numerário na entrega',
+    placeOrder: 'Encomendar e pagar', login: 'Entrar', register: 'Criar conta', logout: 'Terminar sessão', phone: 'Telefone', password: 'Palavra-passe',
+    name: 'Nome', noAccount: 'Ainda não tem conta?', haveAccount: 'Já tem conta?', loginToContinue: 'Entre para continuar',
+    myOrders: 'As minhas encomendas', noOrders: 'Ainda não fez encomendas', orderNumber: 'Encomenda', deliveryCode: 'Código de entrega',
+    deliveryCodeHint: 'Mostre este código ao estafeta (ou partilhe-o com quem recebe o presente).',
+    waitingPayment: 'A aguardar pagamento', approveOnPhone: 'Já aprovei no telefone', payAgain: 'Tentar pagar novamente',
+    cancelOrder: 'Cancelar encomenda', tracking: 'Acompanhamento', favorites: 'Favoritos', addresses: 'Moradas', importantDates: 'Datas importantes',
+    language: 'Idioma', support: 'Apoio ao cliente', notifications: 'Notificações', results: 'resultados', noResults: 'Nada encontrado',
+    sort: 'Ordenar', relevance: 'Relevância', priceAsc: 'Preço ↑', priceDesc: 'Preço ↓', fastest: 'Mais rápido', maxPrice: 'Até',
+    retry: 'Tentar novamente', loading: 'A carregar…', error: 'Algo correu mal', save: 'Guardar', add: 'Adicionar', remove: 'Remover',
+    label: 'Nome (ex.: Casa)', dateLabel: 'Ex.: Aniversário da mãe', month: 'Mês', day: 'Dia', outOfStock: 'Esgotado',
+    sandboxApprove: '🧪 Simular aprovação (teste)', sandboxFail: '🧪 Simular recusa (teste)', orderPlaced: 'Encomenda criada',
+    stores: 'Lojas', items: 'artigos', minutes: 'min', hours: 'h',
+    // Web only
+    search: 'Pesquisar', allStores: 'Todas as lojas', storePortal: 'Portal da loja', admin: 'Administração',
+    sellWithUs: 'Venda na AngoGift', sellPitch: 'Tem uma florista, pastelaria ou loja de presentes? Abra a sua loja online, receba pagamentos Multicaixa Express e entregas em Luanda.',
+    applyStore: 'Registar a minha loja', storeName: 'Nome da loja', storeDescription: 'O que vende?', storePhone: 'Telefone da loja', nif: 'NIF (opcional)',
+    applicationSent: 'Pedido enviado. A equipa AngoGift vai rever a sua loja e entrar em contacto.', myStores: 'As minhas lojas',
+    filters: 'Filtros', anyCategory: 'Todas as categorias', anyOccasion: 'Todas as ocasiões', minPrice: 'Desde', clear: 'Limpar',
+    deliversIn: 'Entrega em', viewStore: 'Ver loja', products: 'Produtos', openingHours: 'Horário', policies: 'Políticas',
+    continueShopping: 'Continuar a comprar', goToCheckout: 'Finalizar encomenda', placedOn: 'Feita em', profile: 'Perfil', email: 'Email (opcional)',
+    passwordHint: 'Pelo menos 8 caracteres', markAllRead: 'Marcar tudo como lido', noFavorites: 'Ainda não guardou favoritos',
+    noNotifications: 'Sem notificações', noAddresses: 'Ainda não guardou moradas', noDates: 'Guarde aniversários e datas especiais para não se esquecer de ninguém.',
+    defaultAddress: 'Principal', recipient: 'Para', heroTitle: 'Presentes que chegam a tempo, em Luanda', heroSub: 'Flores, bolos, cabazes e muito mais das melhores lojas locais. Pague com Multicaixa Express.',
+    loginRequired: 'Entre na sua conta para finalizar a encomenda.', addedToCart: 'Adicionado ao carrinho', page: 'Página', previous: 'Anterior', next: 'Seguinte',
+    minOrder: 'Encomenda mínima', footerNote: 'Marketplace de presentes e lojas locais em Angola.', disputeOrder: 'Reportar um problema', disputeNote: 'O que aconteceu?',
+    send: 'Enviar', sandboxNote: 'Modo de teste: nenhum pagamento real é feito.', saved: 'Guardado', viewOrder: 'Ver encomenda', orderNow: 'Encomendar',
+  },
+  en: {
+    home: 'Home', gifts: 'Gifts', cart: 'Cart', orders: 'Orders', account: 'Account',
+    deliverTo: 'Deliver to', searchPlaceholder: 'Flowers, cakes, perfume…', categories: 'Categories',
+    occasions: 'Special occasions', popular: 'Popular gifts', nearby: 'Stores near you', recommended: 'Recommended',
+    featuredStores: 'Featured stores', recentlyViewed: 'Recently viewed', seeAll: 'See all',
+    addToCart: 'Add to cart', options: 'Options', quantity: 'Quantity', personalization: 'Personalisation',
+    personalizationHint: 'Name or message to print/write', prepTime: 'Preparation', from: 'Sold by',
+    emptyCart: 'Your cart is empty', emptyCartHint: 'Find a special gift for someone.', explore: 'Explore',
+    checkout: 'Checkout', subtotal: 'Subtotal', delivery: 'Delivery', discount: 'Discount', giftWrap: 'Gift wrap', total: 'Total',
+    replaceCart: 'Your cart has items from another store. Replace them?', replace: 'Replace', cancel: 'Cancel',
+    howToReceive: 'How do you want it?', platformDelivery: 'AngoGift delivery', storeDelivery: 'Store delivery', pickup: 'Pick up in store',
+    isGift: "It's a gift for someone else", recipientName: "Recipient's name", recipientPhone: "Recipient's phone",
+    giftMessage: 'Card message', hideSender: "Don't reveal the sender", addGiftWrap: 'Gift wrap',
+    address: 'Address', municipality: 'Municipality', street: 'Street, house, building', reference: 'Landmark',
+    when: 'When?', asap: 'As soon as possible', schedule: 'Schedule', notes: 'Notes for the store', coupon: 'Promo code', apply: 'Apply',
+    payment: 'Payment', mcx: 'Multicaixa Express', mcxPhone: 'Phone linked to Multicaixa Express', cod: 'Cash on delivery',
+    placeOrder: 'Order and pay', login: 'Log in', register: 'Create account', logout: 'Log out', phone: 'Phone', password: 'Password',
+    name: 'Name', noAccount: "Don't have an account?", haveAccount: 'Already have an account?', loginToContinue: 'Log in to continue',
+    myOrders: 'My orders', noOrders: 'No orders yet', orderNumber: 'Order', deliveryCode: 'Delivery code',
+    deliveryCodeHint: 'Show this code to the courier (or share it with the gift recipient).',
+    waitingPayment: 'Waiting for payment', approveOnPhone: "I've approved it on my phone", payAgain: 'Try paying again',
+    cancelOrder: 'Cancel order', tracking: 'Tracking', favorites: 'Favourites', addresses: 'Addresses', importantDates: 'Important dates',
+    language: 'Language', support: 'Customer support', notifications: 'Notifications', results: 'results', noResults: 'Nothing found',
+    sort: 'Sort', relevance: 'Relevance', priceAsc: 'Price ↑', priceDesc: 'Price ↓', fastest: 'Fastest', maxPrice: 'Up to',
+    retry: 'Try again', loading: 'Loading…', error: 'Something went wrong', save: 'Save', add: 'Add', remove: 'Remove',
+    label: 'Label (e.g. Home)', dateLabel: "E.g. Mum's birthday", month: 'Month', day: 'Day', outOfStock: 'Out of stock',
+    sandboxApprove: '🧪 Simulate approval (test)', sandboxFail: '🧪 Simulate decline (test)', orderPlaced: 'Order placed',
+    stores: 'Stores', items: 'items', minutes: 'min', hours: 'h',
+    // Web only
+    search: 'Search', allStores: 'All stores', storePortal: 'Store portal', admin: 'Admin',
+    sellWithUs: 'Sell on AngoGift', sellPitch: 'Run a florist, bakery or gift shop? Open your online store, take Multicaixa Express payments and deliver across Luanda.',
+    applyStore: 'Register my store', storeName: 'Store name', storeDescription: 'What do you sell?', storePhone: 'Store phone', nif: 'Tax number (NIF, optional)',
+    applicationSent: 'Application sent. The AngoGift team will review your store and get in touch.', myStores: 'My stores',
+    filters: 'Filters', anyCategory: 'All categories', anyOccasion: 'All occasions', minPrice: 'From', clear: 'Clear',
+    deliversIn: 'Delivers to', viewStore: 'View store', products: 'Products', openingHours: 'Opening hours', policies: 'Policies',
+    continueShopping: 'Continue shopping', goToCheckout: 'Checkout', placedOn: 'Placed on', profile: 'Profile', email: 'Email (optional)',
+    passwordHint: 'At least 8 characters', markAllRead: 'Mark all as read', noFavorites: 'No favourites yet',
+    noNotifications: 'No notifications', noAddresses: 'No saved addresses yet', noDates: "Save birthdays and special dates so you never forget anyone.",
+    defaultAddress: 'Default', recipient: 'To', heroTitle: 'Gifts that arrive on time, in Luanda', heroSub: 'Flowers, cakes, hampers and more from the best local stores. Pay with Multicaixa Express.',
+    loginRequired: 'Log in to place your order.', addedToCart: 'Added to cart', page: 'Page', previous: 'Previous', next: 'Next',
+    minOrder: 'Minimum order', footerNote: 'Gifts and local stores marketplace for Angola.', disputeOrder: 'Report a problem', disputeNote: 'What happened?',
+    send: 'Send', sandboxNote: 'Test mode: no real payment is made.', saved: 'Saved', viewOrder: 'View order', orderNow: 'Order',
+  },
+} as const;
+
+export type Key = keyof (typeof dict)['pt'];
+
+const I18nContext = createContext<{ locale: Locale; setLocale: (l: Locale) => void }>({ locale: 'pt', setLocale: () => {} });
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [locale, setLocaleState] = useState<Locale>('pt');
+  useEffect(() => { if (localStorage.getItem('ag_locale') === 'en') setLocaleState('en'); }, []);
+  useEffect(() => { document.documentElement.lang = locale === 'pt' ? 'pt-AO' : 'en'; }, [locale]);
+  const setLocale = (l: Locale) => { setLocaleState(l); localStorage.setItem('ag_locale', l); };
+  return <I18nContext.Provider value={{ locale, setLocale }}>{children}</I18nContext.Provider>;
+}
+
+export function useT() {
+  const { locale, setLocale } = useContext(I18nContext);
+  return {
+    locale,
+    setLocale,
+    t: (k: Key) => dict[locale][k],
+    kz: (n: number | null | undefined) => formatKz(n ?? 0, locale),
+    orderStatus: (s: string) => (orderStatusLabel[locale] as Record<string, string>)[s] ?? s,
+    payStatus: (s: string) => (paymentStatusLabel[locale] as Record<string, string>)[s] ?? s,
+    name: (x: { namePt: string; nameEn: string }) => (locale === 'pt' ? x.namePt : x.nameEn),
+    date: (d: string | Date) => new Date(d).toLocaleString(locale === 'pt' ? 'pt-PT' : 'en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Luanda' }),
+  };
+}

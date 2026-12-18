@@ -4,22 +4,46 @@ Gifts and multi-vendor marketplace for Angola. Customers buy gifts and products 
 businesses in Luanda, pay with **Multicaixa Express** (or cash on delivery), and get them
 delivered to themselves or straight to someone else.
 
-This repository is the **Phase 1 MVP** from the product concept: one backend shared by four
-interfaces.
+This repository is the **Phase 1 MVP** from the product concept: one backend shared by every
+interface, with **Supabase** as the database and photo storage.
 
 | Folder | What it is | Stack |
 |---|---|---|
-| `apps/api` | Central backend: auth, roles, catalogue, inventory, orders, payments, delivery, admin, audit log | NestJS 11, Prisma 6, PostgreSQL 16 |
+| `apps/api` | Central backend: auth, roles, catalogue, inventory, orders, payments, delivery, admin, audit log, photo uploads | NestJS 11, Prisma 6, PostgreSQL on Supabase |
+| `apps/web` | **The web app**: customer shop (`/`), store operator portal (`/merchant`) and admin dashboard (`/admin`), one login | Next.js 15 |
 | `apps/mobile` | Customer app (Portuguese first, English optional) | Expo SDK 58, Expo Router, React Native |
-| `apps/web` | Store operator portal (`/merchant`) and admin dashboard (`/admin`) | Next.js 15 |
 | `packages/shared` | Order state machine, statuses, money/commission maths, PT/EN labels | TypeScript |
 
 The courier app from the concept is Phase 2. Couriers already have API endpoints
 (`/v1/courier/*`), and in Phase 1 ops assign couriers by hand from the admin dashboard.
 
+## The web app
+
+| Page | What it does |
+|---|---|
+| `/` | Home: delivery area, search, banners, categories, popular gifts, nearby and featured stores, occasions, recently viewed |
+| `/pesquisa` | Search and filters (category, occasion, price in Kz, delivers to my area, sort) |
+| `/produto/:id`, `/loja/:slug`, `/lojas` | Product (options, personalisation, favourites), store pages, all stores |
+| `/carrinho`, `/checkout` | Cart (one store at a time) and checkout: delivery or pickup, gift for someone else, card message, hide sender, gift wrap, scheduled date and time window, promo code, Multicaixa Express or cash |
+| `/encomendas`, `/encomendas/:id` | Order history and live tracking, delivery code, payment retry, cancel, report a problem |
+| `/conta` | Profile and language, saved addresses, favourites, important dates, notifications, my stores |
+| `/vender` | Store application (an admin approves it in `/admin/stores`) |
+| `/login`, `/registar` | One login for everyone; customers land in the shop, store staff in `/merchant`, admins in `/admin` |
+| `/merchant/*`, `/admin/*` | Store portal and admin dashboard, unchanged apart from photo uploads |
+
+Portuguese by default with an **EN** switch in the header. All data goes through the API.
+
+## Database: Supabase
+
+The API uses Prisma, so the database is plain PostgreSQL: Supabase in production, a local
+Postgres (or Docker) for development and CI. **To connect Supabase, follow
+[`supabase/README.md`](supabase/README.md)**: run `supabase/setup.sql`, paste two connection
+strings into `apps/api/.env`, run the migrations. Product photos go to Supabase Storage when
+`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set.
+
 ## Run it locally
 
-You need Node 20+, pnpm 10, and PostgreSQL 16 (or Docker).
+You need Node 20+, pnpm 10, and PostgreSQL 16 (or Docker), or a Supabase project.
 
 ```bash
 pnpm install
@@ -45,7 +69,7 @@ On a real phone, set `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` to your compute
 
 | Who | Phone | Where to log in |
 |---|---|---|
-| Customer (Ana) | 923 000 001 | Mobile app |
+| Customer (Ana) | 923 000 001 | Web shop `/` or mobile app |
 | Admin | +244 900 000 001 | Web `/admin` |
 | Florist owner (Flores da Ilha) | +244 923 000 101 | Web `/merchant` |
 | Bakery owner (Pastelaria Kianda) | +244 923 000 102 | Web `/merchant` |
@@ -58,7 +82,7 @@ store application for trying the admin approval flow.
 
 ## Try the whole flow
 
-1. In the app, open a product, add it to the cart, and check out as a gift with AngoGift delivery.
+1. In the web shop (http://localhost:3000) or the app, open a product, add it to the cart, and check out as a gift with AngoGift delivery.
 2. Pay with Multicaixa Express. In sandbox mode the order screen shows **Simular aprovação**,
    which plays the part of the customer approving on their phone.
 3. In the merchant portal the order appears under **Novas**. Accept it, then move it through
@@ -124,7 +148,6 @@ These are listed in the concept and left for later phases or need decisions firs
 
 - A real Multicaixa Express adapter (needs provider access, see above).
 - Push notifications (Firebase). Notifications are stored and shown in-app; `NotificationService` is the hook.
-- Image upload. Products and stores take image links for now; Supabase Storage or S3 is the next step.
 - Courier mobile app, live map tracking, automatic courier assignment (Phase 2).
 - Multi-store checkout (Phase 2, after single-store is reliable).
 - Settlement payouts to stores. Earnings and settlements are calculated and shown, payouts are manual.

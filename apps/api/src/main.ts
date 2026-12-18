@@ -8,7 +8,8 @@ export async function createApp() {
     rawBody: true,
     logger: process.env.NODE_ENV === 'test' ? ['error'] : undefined,
   });
-  app.enableCors({ origin: process.env.CORS_ORIGINS?.split(',') ?? true });
+  const origins = process.env.CORS_ORIGINS?.split(',').map((o) => o.trim()).filter(Boolean);
+  app.enableCors({ origin: origins?.length ? origins : true });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true, forbidUnknownValues: false }));
   app.setGlobalPrefix('v1', { exclude: ['health'] });
   return app;

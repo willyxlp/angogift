@@ -14,10 +14,22 @@ import { OrdersModule } from './orders/orders.module';
 import { MerchantModule } from './merchant/merchant.module';
 import { CourierModule } from './courier/courier.module';
 import { AdminModule } from './admin/admin.module';
+import { UploadsModule } from './uploads/uploads.module';
 
 @Controller()
 class HealthController {
   @Public() @Get('health') health() { return { ok: true }; }
+}
+
+@Controller('config')
+class PublicConfigController {
+  /** Lets the web app know which optional features this server has turned on. */
+  @Public() @Get() config() {
+    return {
+      imageUploads: !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY),
+      sandboxPayments: (process.env.MCX_PROVIDER ?? 'sandbox') === 'sandbox',
+    };
+  }
 }
 
 @Module({
@@ -38,8 +50,9 @@ class HealthController {
     MerchantModule,
     CourierModule,
     AdminModule,
+    UploadsModule,
   ],
-  controllers: [HealthController],
+  controllers: [HealthController, PublicConfigController],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },

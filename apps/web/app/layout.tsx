@@ -1,15 +1,17 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  title: 'AngoGift — Lojas e Administração',
-  description: 'Portal de lojas e painel de administração AngoGift',
+  title: { default: 'AngoGift — Presentes e lojas locais em Luanda', template: '%s · AngoGift' },
+  description: 'Flores, bolos, cabazes e presentes das melhores lojas de Luanda, com entrega e pagamento Multicaixa Express.',
 };
+export const viewport: Viewport = { themeColor: '#b3134f', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-AO">
-      <body>{children}</body>
+      <body><Providers>{children}</Providers></body>
     </html>
   );
 }

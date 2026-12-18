@@ -19,6 +19,7 @@ jobs:
           --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       DATABASE_URL: postgresql://angogift:angogift@localhost:5432/angogift?schema=public
+      DIRECT_URL: postgresql://angogift:angogift@localhost:5432/angogift?schema=public
       JWT_SECRET: ci-secret
       MCX_PROVIDER: sandbox
       MCX_WEBHOOK_SECRET: ci-webhook-secret
