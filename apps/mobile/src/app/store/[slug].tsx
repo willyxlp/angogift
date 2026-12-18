@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { FlatList, Linking, Text, View } from 'react-native';
+import { FlatList, Text, View } from 'react-native';
 import { Chip, ProductCard, s, StateView } from '../../components/ui';
 import { useApi } from '../../lib/hooks';
 import { useT } from '../../lib/i18n';
@@ -38,7 +38,6 @@ export default function Store() {
                     {d.offersPlatformDelivery && <Chip label={`🛵 ${t('platformDelivery')}`} onPress={() => {}} />}
                     {d.offersStoreDelivery && <Chip label={`🚚 ${t('storeDelivery')}`} onPress={() => {}} />}
                     {d.offersPickup && <Chip label={`🏪 ${t('pickup')}`} onPress={() => {}} />}
-                    <Chip label={`📞 ${d.phone}`} onPress={() => Linking.openURL(`tel:${d.phone}`)} />
                   </View>
                   {d.policies && <Text style={[s.muted, { marginTop: 10, fontSize: 13 }]}>{d.policies}</Text>}
                 </View>

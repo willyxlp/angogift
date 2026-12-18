@@ -32,12 +32,19 @@ export function Header() {
   const { user, signOut } = useSession();
   const { municipality, setMunicipality } = useArea();
   const zones = useApi<{ id: string; municipality: string }[]>('/catalog/zones');
+  const unread = useApi<{ count: number }>(user ? '/chats/unread' : null, 30_000);
   const [menu, setMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const path = usePathname();
   const router = useRouter();
 
   useEffect(() => setMenu(false), [path]);
+  // The messages page fires this after it marks a conversation as read.
+  useEffect(() => {
+    const r = () => unread.reload();
+    window.addEventListener('ag-chat', r);
+    return () => window.removeEventListener('ag-chat', r);
+  }, [unread.reload]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const close = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setMenu(false); };
     document.addEventListener('click', close);
@@ -59,6 +66,11 @@ export function Header() {
         <nav className="hnav">
           <Link href="/lojas" className={path.startsWith('/loja') ? 'on' : ''}>{t('stores')}</Link>
           {user && <Link href="/encomendas" className={path.startsWith('/encomendas') ? 'on' : ''}>{t('orders')}</Link>}
+          {user && (
+            <Link href="/mensagens" className={`hmsg${path.startsWith('/mensagens') ? ' on' : ''}`} aria-label={`${t('messages')}${unread.data?.count ? ` (${unread.data.count})` : ''}`}>
+              💬<span className="hide-sm"> {t('messages')}</span>{!!unread.data?.count && <span className="nav-badge">{unread.data.count}</span>}
+            </Link>
+          )}
           <button className="lang" onClick={() => setLocale(locale === 'pt' ? 'en' : 'pt')} title={t('language')}>{locale === 'pt' ? 'EN' : 'PT'}</button>
           <Link href="/carrinho" className="hcart" aria-label={t('cart')}>🛒{count > 0 && <span className="count">{count}</span>}</Link>
           {user ? (
@@ -69,6 +81,7 @@ export function Header() {
                   <div className="dd-head"><b>{user.name}</b><div className="small muted">{user.phone}</div></div>
                   <Link href="/conta">{t('account')}</Link>
                   <Link href="/encomendas">{t('myOrders')}</Link>
+                  <Link href="/mensagens">{t('messages')}</Link>
                   <Link href="/conta?tab=favorites">{t('favorites')}</Link>
                   {user.memberships.length > 0 && <Link href="/merchant">{t('storePortal')}</Link>}
                   {user.role === 'ADMIN' && <Link href="/admin">{t('admin')}</Link>}

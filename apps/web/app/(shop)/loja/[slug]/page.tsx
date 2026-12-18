@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Chip, ProductGrid, State } from '@/components/shop/ui';
@@ -68,7 +69,7 @@ export default function StorePage() {
                   </table>
                 </>
               )}
-              {store.phone && <p className="small">📞 <a href={`tel:${store.phone}`}>{store.phone}</a></p>}
+              <Link className="btn ghost block" style={{ margin: '12px 0' }} href={`/mensagens?loja=${store.id}`}>💬 {t('messageStore')}</Link>
               {store.policies && <><h3>{t('policies')}</h3><p className="small muted">{store.policies}</p></>}
             </aside>
           </div>

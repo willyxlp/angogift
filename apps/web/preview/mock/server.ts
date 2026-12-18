@@ -26,12 +26,25 @@ const phoneNorm = (raw: string) => {
 let db: A;
 function fresh(): A {
   const s = JSON.parse(JSON.stringify(seed));
-  return { ...s, passwords: {}, orders: [], movements: [], notifications: [], audit: [], payments: [] };
+  // One demo conversation, so the store inbox and the customer's messages aren't empty.
+  const ana = s.users.find((u: A) => u.phone === '+244923000001');
+  const flores = s.stores.find((x: A) => x.slug === 'flores-da-ilha');
+  const owner = s.members.find((x: A) => x.storeId === flores.id && x.role === 'OWNER');
+  const t0 = Date.now() - 3 * 3600_000;
+  const at = (min: number) => new Date(t0 + min * 60_000).toISOString();
+  const conversations = [{ id: 'cv-demo', customerId: ana.id, storeId: flores.id, lastMessageAt: at(12), customerReadAt: at(1), storeReadAt: at(12), createdAt: at(0) }];
+  const messages = [
+    { id: 'msg-demo-1', conversationId: 'cv-demo', senderId: ana.id, from: 'CUSTOMER', body: 'Boa tarde! Conseguem fazer um ramo só com rosas brancas?', orderId: null, createdAt: at(0) },
+    { id: 'msg-demo-2', conversationId: 'cv-demo', senderId: owner.userId, from: 'STORE', body: 'Boa tarde, Ana! Sim, conseguimos. Escolha o ramo de 12 rosas e escreva "brancas" nas notas da encomenda. 🌹', orderId: null, createdAt: at(12) },
+  ];
+  return { ...s, passwords: {}, orders: [], movements: [], notifications: [], audit: [], payments: [], conversations, messages };
 }
 export function load(): A {
   if (db) return db;
   try { db = JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { db = null; }
   if (!db) db = fresh();
+  db.conversations ??= [];
+  db.messages ??= [];
   return db;
 }
 export function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* storage full or blocked */ } }
@@ -140,7 +153,7 @@ function detail(o: A) {
   const d = o.delivery && { ...o.delivery, courier: o.delivery.courierId ? (({ id, name, phone }) => ({ id, name, phone }))(userById(o.delivery.courierId)) : null };
   return {
     ...o, delivery: d,
-    store: { id: s.id, name: s.name, slug: s.slug, phone: s.phone, address: s.address, municipality: s.municipality },
+    store: { id: s.id, name: s.name, slug: s.slug, address: s.address, municipality: s.municipality },
     payments: db.payments.filter((p: A) => p.orderId === o.id).sort((a: A, b: A) => b.createdAt.localeCompare(a.createdAt))
       .map(({ id, method, status, amount, providerReference, createdAt, confirmedAt, phone, failureReason }: A) => ({ id, method, status, amount, providerReference, createdAt, confirmedAt, phone, failureReason })),
   };
@@ -215,6 +228,58 @@ async function imageToDataUrl(file: File): Promise<string> {
 }
 
 // ---------- router ----------
+/** What customers may see about a store: no phone (they use the chat), tax number or commission. */
+const publicStore = ({ phone: _p, nif: _n, commissionBps: _c, ...s }: A) => s;
+
+// ---- maps: the real app asks OpenStreetMap (Nominatim); the preview fakes it with district centres ----
+const CENTRES: Record<string, [number, number]> = {
+  Ingombota: [-8.8147, 13.2302], Maianga: [-8.8339, 13.2366], Sambizanga: [-8.8003, 13.2567], Rangel: [-8.8308, 13.2625],
+  Cazenga: [-8.8283, 13.2958], 'Kilamba Kiaxi': [-8.8889, 13.2611], Talatona: [-8.9167, 13.1833], Belas: [-8.9833, 13.15],
+  Camama: [-8.9333, 13.2417], Kilamba: [-8.9989, 13.2733], Viana: [-8.9035, 13.3742], Cacuaco: [-8.7767, 13.3708],
+};
+const STREETS = ['Rua Rainha Ginga', 'Av. 4 de Fevereiro', 'Rua Amílcar Cabral', 'Rua Direita', 'Av. Deolinda Rodrigues', 'Rua da Missão', 'Via Expressa'];
+function nearest(lat: number, lng: number) {
+  let best = 'Ingombota', d = Infinity;
+  for (const [k, [a, b]] of Object.entries(CENTRES)) { const x = (a - lat) ** 2 + (b - lng) ** 2; if (x < d) { d = x; best = k; } }
+  return best;
+}
+function fakePlace(lat: number, lng: number, municipality = nearest(lat, lng)) {
+  const street = STREETS[Math.abs(Math.round(lat * 1000 + lng * 1000)) % STREETS.length];
+  return { lat, lng, label: `${street}, ${municipality}, Luanda`, street, neighbourhood: null, municipality, province: 'Luanda' };
+}
+
+// ---- chat ----
+function chatMessages(cid: string) {
+  return db.messages.filter((x: A) => x.conversationId === cid).sort((a: A, b: A) => a.createdAt.localeCompare(b.createdAt)).map((x: A) => ({
+    ...x, sender: { name: userById(x.senderId)?.name }, orderNumber: x.orderId ? db.orders.find((o: A) => o.id === x.orderId)?.number ?? null : null,
+  }));
+}
+function unreadIn(c: A, side: 'CUSTOMER' | 'STORE') {
+  const readAt = side === 'CUSTOMER' ? c.customerReadAt : c.storeReadAt;
+  return db.messages.filter((x: A) => x.conversationId === c.id && x.from !== side && (!readAt || x.createdAt > readAt)).length;
+}
+function lastOf(cid: string) {
+  const ms = db.messages.filter((x: A) => x.conversationId === cid);
+  const l = ms[ms.length - 1];
+  return l ? { body: l.body, from: l.from, createdAt: l.createdAt } : null;
+}
+function postMessage(c: A, senderId: string, from: 'CUSTOMER' | 'STORE', text: string, orderId?: string) {
+  const body = String(text ?? '').trim();
+  if (!body) fail(400, 'Escreva uma mensagem');
+  if (body.length > 1000) fail(400, 'body must be shorter than or equal to 1000 characters');
+  if (orderId && !db.orders.some((o: A) => o.id === orderId && o.customerId === c.customerId && o.storeId === c.storeId)) fail(400, 'Encomenda não encontrada');
+  const msg = { id: cuid('msg'), conversationId: c.id, senderId, from, body, orderId: orderId || null, createdAt: now() };
+  db.messages.push(msg);
+  c.lastMessageAt = msg.createdAt;
+  if (from === 'CUSTOMER') c.customerReadAt = msg.createdAt; else c.storeReadAt = msg.createdAt;
+  const preview = body.length > 80 ? body.slice(0, 77) + '…' : body;
+  if (from === 'CUSTOMER') db.members.filter((x: A) => x.storeId === c.storeId && x.role !== 'FINANCE').forEach((x: A) => notify(x.userId, `Mensagem de ${userById(c.customerId).name}`, preview, orderId));
+  else notify(c.customerId, `Mensagem de ${store(c.storeId).name}`, preview, orderId);
+  return msg;
+}
+const storeCardOf = (sid: string) => { const s = store(sid); return { id: s.id, name: s.name, slug: s.slug, logoUrl: s.logoUrl }; };
+const byRecent = (a: A, b: A) => b.lastMessageAt.localeCompare(a.lastMessageAt);
+
 export async function handle(method: string, path: string, q: Record<string, string>, body: A, headers: Record<string, string>) {
   load();
   const tok = (headers.Authorization ?? headers.authorization ?? '').replace('Bearer ', '');
@@ -273,10 +338,50 @@ export async function handle(method: string, path: string, q: Record<string, str
       isFavorite: !!u && db.favorites.some((f: A) => f.userId === u.id && f.productId === p.id),
     };
   }
-  if (r === 'GET /catalog/stores') return db.stores.filter((s: A) => s.status === 'APPROVED').sort((a: A, b: A) => +b.isFeatured - +a.isFeatured || a.name.localeCompare(b.name));
+  if (r === 'GET /catalog/stores') return db.stores.filter((s: A) => s.status === 'APPROVED').sort((a: A, b: A) => +b.isFeatured - +a.isFeatured || a.name.localeCompare(b.name)).map(publicStore);
   if ((m = path.match(/^\/catalog\/stores\/([^/]+)$/))) {
     const s = db.stores.find((x: A) => x.slug === m![1] && x.status === 'APPROVED') ?? fail(404, 'Loja não encontrada');
-    return { ...s, products: db.products.filter((p: A) => p.storeId === s.id && !p.isRemoved).sort((a: A, b: A) => b.popularity - a.popularity).map(card) };
+    return { ...publicStore(s), products: db.products.filter((p: A) => p.storeId === s.id && !p.isRemoved).sort((a: A, b: A) => b.popularity - a.popularity).map(card) };
+  }
+
+  // maps
+  if (r === 'GET /geo/reverse') {
+    need();
+    const lat = +q.lat, lng = +q.lng;
+    if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) fail(400, 'Coordenadas inválidas');
+    return fakePlace(lat, lng);
+  }
+  if (r === 'GET /geo/search') {
+    need();
+    const t = (q.q ?? '').trim().toLowerCase();
+    if (t.length < 3) fail(400, 'Escreva pelo menos 3 letras');
+    const zones = Object.keys(CENTRES).filter((k) => k.toLowerCase().includes(t));
+    const streets = STREETS.filter((x) => x.toLowerCase().includes(t));
+    return [
+      ...zones.map((k) => ({ ...fakePlace(...CENTRES[k], k), street: null, label: `${k}, Luanda` })),
+      ...streets.map((x) => ({ ...fakePlace(...CENTRES.Ingombota), street: x, label: `${x}, Ingombota, Luanda` })),
+    ].slice(0, 5);
+  }
+
+  // chat, customer side
+  if (path.startsWith('/chats')) {
+    const c = need();
+    if (r === 'GET /chats') return db.conversations.filter((x: A) => x.customerId === c.id).sort(byRecent)
+      .map((x: A) => ({ ...x, store: storeCardOf(x.storeId), last: lastOf(x.id), unread: unreadIn(x, 'CUSTOMER') }));
+    if (r === 'GET /chats/unread') return { count: db.conversations.filter((x: A) => x.customerId === c.id).reduce((n: number, x: A) => n + unreadIn(x, 'CUSTOMER'), 0) };
+    const thread = (x: A) => { x.customerReadAt = now(); return { ...x, store: storeCardOf(x.storeId), messages: chatMessages(x.id) }; };
+    if (r === 'POST /chats') {
+      const s = db.stores.find((x: A) => x.id === body.storeId && x.status === 'APPROVED') ?? fail(404, 'Loja não encontrada');
+      let x = db.conversations.find((y: A) => y.customerId === c.id && y.storeId === s.id);
+      if (!x) { x = { id: cuid('cv'), customerId: c.id, storeId: s.id, lastMessageAt: now(), customerReadAt: null, storeReadAt: null, createdAt: now() }; db.conversations.push(x); }
+      postMessage(x, c.id, 'CUSTOMER', body.body, body.orderId);
+      return thread(x);
+    }
+    if ((m = path.match(/^\/chats\/([^/]+)(\/messages)?$/))) {
+      const x = db.conversations.find((y: A) => y.id === m![1] && y.customerId === c.id) ?? fail(404, 'Conversa não encontrada');
+      if (m[2] && method === 'POST') return postMessage(x, c.id, 'CUSTOMER', body.body, body.orderId);
+      return thread(x);
+    }
   }
 
   // account
@@ -335,7 +440,7 @@ export async function handle(method: string, path: string, q: Record<string, str
     const pick = body.fulfilment === 'PICKUP';
     const o = {
       id, number: 'AG-' + Math.random().toString(36).slice(2, 8).toUpperCase(), customerId: c.id, storeId: p.s.id, status: 'AWAITING_PAYMENT', fulfilment: body.fulfilment,
-      deliveryMunicipality: pick ? null : body.deliveryMunicipality, deliveryAddress: pick ? null : body.deliveryAddress ?? null, deliveryReference: body.deliveryReference ?? null,
+      deliveryMunicipality: pick ? null : body.deliveryMunicipality, deliveryLat: pick ? null : body.deliveryLat ?? null, deliveryLng: pick ? null : body.deliveryLng ?? null, deliveryAddress: pick ? null : body.deliveryAddress ?? null, deliveryReference: body.deliveryReference ?? null,
       recipientName: body.recipientName ?? null, recipientPhone: body.recipientPhone ?? null, scheduledFor: body.scheduledFor ? new Date(body.scheduledFor).toISOString() : null, windowLabel: body.windowLabel ?? null,
       isGift: !!body.isGift, giftMessage: body.giftMessage ?? null, hideSender: !!body.hideSender, giftWrap: !!body.giftWrap, notes: body.notes ?? null,
       ...p.totals, commissionBps: p.commissionBps, couponCode: p.couponCode, deliveryCode: String(Math.floor(1000 + Math.random() * 9000)), rejectReason: null,
@@ -412,6 +517,33 @@ export async function handle(method: string, path: string, q: Record<string, str
     if (!(m = path.match(/^\/merchant\/stores\/([^/]+)(\/.*)?$/))) fail(404, 'Not Found');
     const sid = m![1], sub = m![2] ?? '';
     const s = store(sid) ?? fail(404, 'Loja não encontrada');
+    if (sub.startsWith('/chats')) {
+      access(me_, sid, 'manageOrders');
+      if (sub === '/chats' && method === 'GET') return db.conversations.filter((x: A) => x.storeId === sid).sort(byRecent)
+        .map((x: A) => ({ ...x, customer: { id: x.customerId, name: userById(x.customerId).name }, last: lastOf(x.id), unread: unreadIn(x, 'STORE') }));
+      if (sub === '/chats' && method === 'POST') {
+        if (!body.orderId) fail(400, 'orderId must be a string');
+        const o = db.orders.find((y: A) => y.id === body.orderId && y.storeId === sid) ?? fail(404, 'Encomenda não encontrada');
+        let x = db.conversations.find((y: A) => y.customerId === o.customerId && y.storeId === sid);
+        if (!x) { x = { id: cuid('cv'), customerId: o.customerId, storeId: sid, lastMessageAt: now(), customerReadAt: null, storeReadAt: null, createdAt: now() }; db.conversations.push(x); }
+        postMessage(x, me_.id, 'STORE', body.body, o.id);
+        return { id: x.id };
+      }
+      let mm: RegExpMatchArray | null;
+      if ((mm = sub.match(/^\/chats\/for-order\/([^/]+)$/))) {
+        const o = db.orders.find((y: A) => y.id === mm![1] && y.storeId === sid) ?? fail(404, 'Encomenda não encontrada');
+        return { id: db.conversations.find((y: A) => y.customerId === o.customerId && y.storeId === sid)?.id ?? null };
+      }
+      if ((mm = sub.match(/^\/chats\/([^/]+)(\/messages)?$/))) {
+        const x = db.conversations.find((y: A) => y.id === mm![1] && y.storeId === sid) ?? fail(404, 'Conversa não encontrada');
+        if (mm[2] && method === 'POST') return postMessage(x, me_.id, 'STORE', body.body, body.orderId);
+        x.storeReadAt = now();
+        const orders = db.orders.filter((o: A) => o.customerId === x.customerId && o.storeId === sid && o.status !== 'AWAITING_PAYMENT').slice(0, 5)
+          .map((o: A) => ({ id: o.id, number: o.number, status: o.status, total: o.total, createdAt: o.createdAt }));
+        return { ...x, customer: { id: x.customerId, name: userById(x.customerId).name }, messages: chatMessages(x.id), orders };
+      }
+      fail(404, 'Not Found');
+    }
     if (sub === '' && method === 'GET') {
       let mem: A; try { mem = access(me_, sid, 'manageOrders'); } catch { mem = access(me_, sid, 'viewFinance'); }
       return { ...s, serviceZones: zonesOfStore(sid), categories: db.storeCategories.filter((x: A) => x.storeId === sid).map((x: A) => ({ ...x, category: cat(x.categoryId) })), myRole: mem.role };

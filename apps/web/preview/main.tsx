@@ -16,6 +16,7 @@ import Orders from '../app/(shop)/encomendas/page';
 import Order from '../app/(shop)/encomendas/[id]/page';
 import Account from '../app/(shop)/conta/page';
 import Sell from '../app/(shop)/vender/page';
+import Messages from '../app/(shop)/mensagens/page';
 import Login from '../app/login/page';
 import Register from '../app/registar/page';
 import AdminLayout from '../app/admin/layout';
@@ -33,18 +34,19 @@ import MStock from '../app/merchant/[storeId]/stock/page';
 import MFinance from '../app/merchant/[storeId]/finance/page';
 import MStaff from '../app/merchant/[storeId]/staff/page';
 import MSettings from '../app/merchant/[storeId]/settings/page';
+import MMessages from '../app/merchant/[storeId]/mensagens/page';
 
 type L = ComponentType<{ children: ReactNode }>;
 const routes: [string, ComponentType, L?][] = [
   ['/', Home, ShopLayout], ['/pesquisa', Search, ShopLayout], ['/produto/:id', Product, ShopLayout], ['/loja/:slug', Store, ShopLayout],
   ['/lojas', Stores, ShopLayout], ['/carrinho', Cart, ShopLayout], ['/checkout', Checkout, ShopLayout], ['/encomendas', Orders, ShopLayout],
-  ['/encomendas/:id', Order, ShopLayout], ['/conta', Account, ShopLayout], ['/vender', Sell, ShopLayout],
+  ['/encomendas/:id', Order, ShopLayout], ['/conta', Account, ShopLayout], ['/vender', Sell, ShopLayout], ['/mensagens', Messages, ShopLayout],
   ['/login', Login], ['/registar', Register],
   ['/admin', AdminHome, AdminLayout], ['/admin/orders', AdminOrders, AdminLayout], ['/admin/stores', AdminStores, AdminLayout],
   ['/admin/payments', AdminPayments, AdminLayout], ['/admin/users', AdminUsers, AdminLayout], ['/admin/zones', AdminZones, AdminLayout],
   ['/merchant', MerchantHome], ['/merchant/:storeId', MOrders, StoreLayout], ['/merchant/:storeId/products', MProducts, StoreLayout],
   ['/merchant/:storeId/stock', MStock, StoreLayout], ['/merchant/:storeId/finance', MFinance, StoreLayout],
-  ['/merchant/:storeId/staff', MStaff, StoreLayout], ['/merchant/:storeId/settings', MSettings, StoreLayout],
+  ['/merchant/:storeId/staff', MStaff, StoreLayout], ['/merchant/:storeId/settings', MSettings, StoreLayout], ['/merchant/:storeId/mensagens', MMessages, StoreLayout],
 ];
 
 function match(path: string) {

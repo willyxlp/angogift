@@ -93,6 +93,7 @@ export default function ProductPage() {
                 {store.logoUrl ? <img src={store.logoUrl} alt="" /> : <span>🏪</span>}
                 <span>{t('from')} <b>{store.name}</b> · {store.municipality}</span>
               </Link>
+              <Link href={`/mensagens?loja=${store.id}`} className="small chat-link">💬 {t('messageStore')}</Link>
               <div className="meta small muted">
                 <span>⏱ {t('prepTime')}: {prep}</span>
                 {store.offersPlatformDelivery && <span>🛵 {t('platformDelivery')}</span>}

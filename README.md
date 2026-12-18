@@ -24,14 +24,36 @@ The courier app from the concept is Phase 2. Couriers already have API endpoints
 | `/` | Home: delivery area, search, banners, categories, popular gifts, nearby and featured stores, occasions, recently viewed |
 | `/pesquisa` | Search and filters (category, occasion, price in Kz, delivers to my area, sort) |
 | `/produto/:id`, `/loja/:slug`, `/lojas` | Product (options, personalisation, favourites), store pages, all stores |
-| `/carrinho`, `/checkout` | Cart (one store at a time) and checkout: delivery or pickup, gift for someone else, card message, hide sender, gift wrap, scheduled date and time window, promo code, Multicaixa Express or cash |
+| `/carrinho`, `/checkout` | Cart (one store at a time) and checkout: pin the delivery spot on a map (fills in the street and municipality), delivery or pickup, gift for someone else, card message, hide sender, gift wrap, scheduled date and time window, promo code, Multicaixa Express or cash |
 | `/encomendas`, `/encomendas/:id` | Order history and live tracking, delivery code, payment retry, cancel, report a problem |
-| `/conta` | Profile and language, saved addresses, favourites, important dates, notifications, my stores |
+| `/mensagens` | Chat with stores: start from a store, product or order page; can point a message at an order. Unread count in the header |
+| `/conta` | Profile and language, saved addresses (with a map pin), favourites, important dates, notifications, my stores |
 | `/vender` | Store application (an admin approves it in `/admin/stores`) |
 | `/login`, `/registar` | One login for everyone; customers land in the shop, store staff in `/merchant`, admins in `/admin` |
-| `/merchant/*`, `/admin/*` | Store portal and admin dashboard, unchanged apart from photo uploads |
+| `/merchant/*`, `/admin/*` | Store portal (with a **Mensagens** inbox, and the delivery pin on each order) and admin dashboard |
 
 Portuguese by default with an **EN** switch in the header. All data goes through the API.
+
+### Maps (free, OpenStreetMap)
+
+The map uses [Leaflet](https://leafletjs.com) with OpenStreetMap tiles, and addresses are looked up
+through the API (`GET /v1/geo/reverse`, `GET /v1/geo/search`), which calls
+[Nominatim](https://nominatim.org). There is no API key and no cost, but the public servers have
+usage rules that the API follows: at most one lookup per second, an identifying User-Agent,
+results cached for 7 days, search only when the person presses Enter (no autocomplete), and the
+OpenStreetMap credit on every map ([Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/),
+[tile policy](https://operations.osmfoundation.org/policies/tiles/)). Set `GEOCODER_CONTACT` to a
+contact email or site in production. When traffic grows, point `GEOCODER_URL` and
+`NEXT_PUBLIC_MAP_TILE_URL` at a paid or self-hosted provider; nothing else changes. If the lookup
+fails, the customer types the address as before; the pin is saved either way.
+
+### Chat with stores
+
+Customers no longer see store phone numbers: the public API leaves them out, and customers message
+the store inside AngoGift. One conversation per customer and store; staff who handle orders
+(owner, manager, employee) answer from the store portal, and either side can attach an order to a
+message. Each message creates an in-app notification. Pages poll every few seconds;
+Supabase Realtime can replace polling later.
 
 ## Database: Supabase
 
@@ -148,7 +170,8 @@ These are listed in the concept and left for later phases or need decisions firs
 
 - A real Multicaixa Express adapter (needs provider access, see above).
 - Push notifications (Firebase). Notifications are stored and shown in-app; `NotificationService` is the hook.
-- Courier mobile app, live map tracking, automatic courier assignment (Phase 2).
+- Chat in the mobile app (the web app has it), photos in chat, and live chat updates (pages poll).
+- Courier mobile app, live courier tracking on the map, automatic courier assignment (Phase 2).
 - Multi-store checkout (Phase 2, after single-store is reliable).
 - Settlement payouts to stores. Earnings and settlements are calculated and shown, payouts are manual.
 - Reviews, support tickets, sponsored listings, subscriptions (Phase 3).

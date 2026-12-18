@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { MapPicker, mapsLink, type Place } from '@/components/shop/Map';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FormEvent, Suspense, useEffect, useState } from 'react';
 import { StoreBadge } from '@/components/ui';
@@ -88,12 +89,14 @@ function Addresses() {
   const list = useApi<any[]>('/me/addresses');
   const zones = useApi<any[]>('/catalog/zones');
   const [form, setForm] = useState({ label: '', municipality: '', street: '', reference: '' });
+  const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null);
   const [err, setErr] = useState<string | null>(null);
   async function add(e: FormEvent) {
     e.preventDefault();
     try {
-      await api('/me/addresses', { body: { ...form, municipality: form.municipality || zones.data?.[0]?.municipality, reference: form.reference || undefined } });
+      await api('/me/addresses', { body: { ...form, municipality: form.municipality || zones.data?.[0]?.municipality, reference: form.reference || undefined, ...(pin && { lat: pin.lat, lng: pin.lng }) } });
       setForm({ label: '', municipality: '', street: '', reference: '' });
+      setPin(null);
       list.reload();
     } catch (er) { setErr((er as Error).message); }
   }
@@ -104,13 +107,23 @@ function Addresses() {
         {list.data?.length === 0 && <p className="muted">{t('noAddresses')}</p>}
         {list.data?.map((a) => (
           <div key={a.id} className="row between list-row">
-            <div><b>{a.label}</b> {a.isDefault && <span className="badge info">{t('defaultAddress')}</span>}<div className="small muted">{a.street}, {a.municipality}{a.reference ? ` · ${a.reference}` : ''}</div></div>
+            <div><b>{a.label}</b> {a.isDefault && <span className="badge info">{t('defaultAddress')}</span>}<div className="small muted">{a.street}, {a.municipality}{a.reference ? ` · ${a.reference}` : ''}{a.lat != null && <> · <a href={mapsLink(a.lat, a.lng)} target="_blank" rel="noopener">📍 {t('deliverySpot')}</a></>}</div></div>
             <button className="btn ghost sm" onClick={() => api(`/me/addresses/${a.id}`, { method: 'DELETE' }).then(list.reload)}>{t('remove')}</button>
           </div>
         ))}
       </State>
       <form onSubmit={add} className="grid k2" style={{ marginTop: 16 }}>
         {err && <div className="alert span2">{err}</div>}
+        <div className="span2">
+          <MapPicker value={pin} onPick={(p: Place) => {
+            setPin({ lat: p.lat, lng: p.lng });
+            setForm((f) => ({
+              ...f,
+              ...(p.street && { street: [p.street, p.neighbourhood].filter(Boolean).join(', ') }),
+              ...(p.municipality && zones.data?.some((z) => z.municipality === p.municipality) && { municipality: p.municipality }),
+            }));
+          }} />
+        </div>
         <Field label={t('label')}><input required value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} /></Field>
         <Field label={t('municipality')}>
           <select value={form.municipality} onChange={(e) => setForm({ ...form, municipality: e.target.value })}>{zones.data?.map((z) => <option key={z.id}>{z.municipality}</option>)}</select>

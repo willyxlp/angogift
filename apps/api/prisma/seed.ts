@@ -112,6 +112,7 @@ const STORES: {
 async function main() {
   console.log('Clearing…');
   await prisma.$transaction([
+    prisma.message.deleteMany(), prisma.conversation.deleteMany(),
     prisma.paymentWebhookEvent.deleteMany(), prisma.payment.deleteMany(), prisma.delivery.deleteMany(),
     prisma.orderEvent.deleteMany(), prisma.orderItem.deleteMany(), prisma.order.deleteMany(),
     prisma.stockMovement.deleteMany(), prisma.favorite.deleteMany(), prisma.productOccasion.deleteMany(),

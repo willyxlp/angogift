@@ -4,6 +4,7 @@ import * as esbuild from 'esbuild';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, 'dist');
@@ -27,12 +28,16 @@ await esbuild.build({
   define: {
     'process.env.NEXT_PUBLIC_API_URL': JSON.stringify('https://api.angogift.preview/v1'),
     'process.env.NODE_ENV': '"production"',
+    // The preview page can't load map tiles from outside; the pin still works on a plain grid.
+    'process.env.NEXT_PUBLIC_MAP_TILE_URL': '"none"',
+    'process.env.NEXT_PUBLIC_MAP_TILE_ATTRIBUTION': 'undefined',
   },
-  loader: { '.json': 'json' },
+  loader: { '.json': 'json', '.css': 'empty' },
   logLevel: 'warning',
 });
 
-const css = readFileSync(join(here, '..', 'app', 'globals.css'), 'utf8') + readFileSync(join(here, 'preview.css'), 'utf8');
+const leaflet = readFileSync(createRequire(import.meta.url).resolve('leaflet/dist/leaflet.css'), 'utf8').replace(/url\(images\/[^)]*\)/g, 'none');
+const css = leaflet + readFileSync(join(here, '..', 'app', 'globals.css'), 'utf8') + readFileSync(join(here, 'preview.css'), 'utf8');
 writeFileSync(join(out, 'app.css'), css);
 cpSync(join(here, 'public'), out, { recursive: true });
 writeFileSync(join(out, 'index.html'), `<!DOCTYPE html>

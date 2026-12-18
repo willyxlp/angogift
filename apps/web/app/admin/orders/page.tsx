@@ -1,6 +1,7 @@
 'use client';
 import { nextStatuses, OrderStatus, FulfilmentType } from '@angogift/shared';
 import { useState } from 'react';
+import { MapView } from '@/components/shop/Map';
 import { Loading, Modal, OrderBadge, PayBadge } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks';
@@ -81,6 +82,7 @@ function AdminOrderModal({ id, onClose, onChanged }: { id: string; onClose: () =
             <div className="row between muted"><span>Comissão ({order.commissionBps / 100}%)</span><span>{kz(order.commission)}</span></div>
           </div>
           {order.deliveryAddress && <div className="small">📍 {order.deliveryAddress}, {order.deliveryMunicipality}{order.recipientName && ` · Para ${order.recipientName} (${order.recipientPhone})`}</div>}
+          {order.deliveryLat != null && order.deliveryLng != null && <MapView lat={order.deliveryLat} lng={order.deliveryLng} height={180} />}
           <div>
             <h3>Pagamentos</h3>
             {order.payments.map((p: any) => (

@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { MapPicker, type Place } from '@/components/shop/Map';
 import { Chip, Field, Toggle } from '@/components/shop/ui';
 import { api } from '@/lib/api';
 import { useArea } from '@/lib/area';
@@ -45,6 +46,7 @@ export default function Checkout() {
   const [municipality, setMunicipality] = useState(area);
   const [street, setStreet] = useState('');
   const [reference, setReference] = useState('');
+  const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null);
   const [isGift, setIsGift] = useState(true);
   const [recipientName, setRecipientName] = useState('');
   const [recipientPhone, setRecipientPhone] = useState('');
@@ -74,15 +76,26 @@ export default function Checkout() {
   }, [store]);
   useEffect(() => {
     const def = addresses.data?.find((a) => a.isDefault);
-    if (def && !street) { setMunicipality(def.municipality); setStreet(def.street); setReference(def.reference ?? ''); }
+    if (def && !street) pickAddress(def);
   }, [addresses.data]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (methods.data?.length && !methods.data.includes(method)) setMethod(methods.data[0]); }, [methods.data, method]);
+
+  function pickAddress(a: any) {
+    setMunicipality(a.municipality); setStreet(a.street); setReference(a.reference ?? '');
+    setPin(a.lat != null && a.lng != null ? { lat: a.lat, lng: a.lng } : null);
+  }
+  /** A pin on the map fills in the street and municipality when the lookup finds them. */
+  function onPick(p: Place) {
+    setPin({ lat: p.lat, lng: p.lng });
+    if (p.street) setStreet([p.street, p.neighbourhood].filter(Boolean).join(', '));
+    if (p.municipality && zones.data?.some((z) => z.municipality === p.municipality)) setMunicipality(p.municipality);
+  }
 
   const body = cart && {
     storeId: cart.storeId,
     items: cart.lines.map((l) => ({ productId: l.productId, variantId: l.variantId, quantity: l.quantity, personalization: l.personalization })),
     fulfilment,
-    ...(fulfilment !== 'PICKUP' && { deliveryMunicipality: municipality, deliveryAddress: street || undefined, deliveryReference: reference || undefined }),
+    ...(fulfilment !== 'PICKUP' && { deliveryMunicipality: municipality, deliveryAddress: street || undefined, deliveryReference: reference || undefined, ...(pin && { deliveryLat: pin.lat, deliveryLng: pin.lng }) }),
     isGift,
     ...(isGift && { recipientName: recipientName || undefined, recipientPhone: recipientPhone || undefined, giftMessage: giftMessage || undefined, hideSender }),
     giftWrap,
@@ -163,12 +176,13 @@ export default function Checkout() {
             {!!addresses.data?.length && (
               <div className="row" style={{ marginBottom: 12 }}>
                 {addresses.data.map((a) => (
-                  <Chip key={a.id} on={a.street === street} onClick={() => { setMunicipality(a.municipality); setStreet(a.street); setReference(a.reference ?? ''); }}>
+                  <Chip key={a.id} on={a.street === street} onClick={() => pickAddress(a)}>
                     {a.label} · {a.municipality}
                   </Chip>
                 ))}
               </div>
             )}
+            <div style={{ marginBottom: 12 }}><MapPicker value={pin} onPick={onPick} /></div>
             <div className="grid k2">
               <Field label={t('municipality')}>
                 <select value={municipality} onChange={(e) => setMunicipality(e.target.value)}>

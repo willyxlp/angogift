@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { OrderBadge } from '@/components/ui';
+import { MapView } from '@/components/shop/Map';
 import { Field, State } from '@/components/shop/ui';
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks';
@@ -167,12 +168,18 @@ function OrderView() {
                 </section>
               )}
               {order.fulfilment === 'PICKUP' ? (
-                <section className="card"><h3>🏪 {t('pickup')}</h3><div>{order.store.address}</div><div className="small muted">{order.store.phone}</div></section>
+                <section className="card"><h3>🏪 {t('pickup')}</h3><div>{order.store.address}</div></section>
               ) : order.deliveryAddress && (
                 <section className="card"><h3>📍 {t('address')}</h3><div>{order.deliveryAddress}</div><div className="small muted">{order.deliveryMunicipality}{order.deliveryReference ? ` · ${order.deliveryReference}` : ''}</div>
                   {order.windowLabel && <div className="small">🗓 {order.scheduledFor?.slice(0, 10)} · {order.windowLabel}</div>}
+                  {order.deliveryLat != null && order.deliveryLng != null && <div style={{ marginTop: 10 }}><MapView lat={order.deliveryLat} lng={order.deliveryLng} height={180} /></div>}
                 </section>
               )}
+              <section className="card">
+                <h3>💬 {order.store.name}</h3>
+                <p className="small muted" style={{ marginTop: 0 }}>{t('chatIntro')}</p>
+                <Link className="btn ghost block" href={`/mensagens?loja=${order.store.id}&encomenda=${order.id}`}>{t('contactStore')}</Link>
+              </section>
             </aside>
           </div>
         </>

@@ -1,6 +1,9 @@
 'use client';
 import { nextStatuses, OrderStatus, FulfilmentType } from '@angogift/shared';
-import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import { MapView } from '@/components/shop/Map';
 import { Loading, Modal, OrderBadge, PayBadge, Tabs } from '@/components/ui';
 import { useStore } from '@/components/merchant/store-context';
 import { api } from '@/lib/api';
@@ -16,11 +19,17 @@ const GROUPS: Record<Tab, string[] | null> = {
 };
 
 export default function OrdersPage() {
+  return <Suspense><Orders /></Suspense>;
+}
+
+function Orders() {
   const { store } = useStore();
+  const params = useSearchParams();
   const [tab, setTab] = useState<Tab>('new');
   // Polls every 15s so new orders show up without a refresh.
   const orders = useApi<any[]>(`/merchant/stores/${store.id}/orders`, 15_000);
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(params.get('encomenda'));
+  useEffect(() => { const id = params.get('encomenda'); if (id) setOpenId(id); }, [params]);
   const list = (orders.data ?? []).filter((o) => !GROUPS[tab] || GROUPS[tab]!.includes(o.status));
   const newCount = (orders.data ?? []).filter((o) => o.status === 'CONFIRMED').length;
   const open = orders.data?.find((o) => o.id === openId);
@@ -105,8 +114,10 @@ function OrderModal({ order, storeId, onClose, onChanged }: { order: any; storeI
             {order.deliveryReference && <div className="small muted">Referência: {order.deliveryReference}</div>}
             {order.windowLabel && <div className="small">Janela: {order.windowLabel}</div>}
             {order.delivery?.courier && <div className="small">Estafeta: {order.delivery.courier.name} ({order.delivery.courier.phone})</div>}
+            {order.deliveryLat != null && order.deliveryLng != null && <div style={{ marginTop: 8 }}><MapView lat={order.deliveryLat} lng={order.deliveryLng} height={180} /></div>}
           </div>
         )}
+        <OrderChat storeId={storeId} orderId={order.id} />
         {order.notes && <div className="small"><b>Notas do cliente:</b> {order.notes}</div>}
         <div className="small">
           <div className="row between"><span>Subtotal</span><span>{kz(order.subtotal)}</span></div>
@@ -146,5 +157,40 @@ function OrderModal({ order, storeId, onClose, onChanged }: { order: any; storeI
         </div>
       </div>
     </Modal>
+  );
+}
+
+/** Message the customer about this order, inside AngoGift. */
+function OrderChat({ storeId, orderId }: { storeId: string; orderId: string }) {
+  const router = useRouter();
+  const thread = useApi<{ id: string | null }>(`/merchant/stores/${storeId}/chats/for-order/${orderId}`);
+  const [body, setBody] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const inbox = `/merchant/${storeId}/mensagens`;
+  if (!thread.data) return null;
+  if (thread.data.id) {
+    return <div><Link className="btn ghost sm" href={`${inbox}?c=${thread.data.id}&encomenda=${orderId}`}>💬 Abrir conversa com o cliente</Link></div>;
+  }
+  async function start() {
+    setBusy(true);
+    setError(null);
+    try {
+      const c = await api<{ id: string }>(`/merchant/stores/${storeId}/chats`, { body: { orderId, body: body.trim() } });
+      router.push(`${inbox}?c=${c.id}`);
+    } catch (e) {
+      setError((e as Error).message);
+      setBusy(false);
+    }
+  }
+  return (
+    <div>
+      <h3>💬 Mensagem ao cliente</h3>
+      {error && <div className="alert">{error}</div>}
+      <div className="row nowrap">
+        <input value={body} onChange={(e) => setBody(e.target.value)} maxLength={1000} placeholder="Ex.: Temos rosas brancas, pode ser?" aria-label="Mensagem ao cliente" style={{ flex: 1 }} />
+        <button className="btn sm" disabled={busy || !body.trim()} onClick={start}>Enviar</button>
+      </div>
+    </div>
   );
 }

@@ -97,6 +97,8 @@ model User {
   courierProfile   CourierProfile?
   importantDates   ImportantDate[]
   notifications    Notification[]
+  conversations    Conversation[]
+  messagesSent     Message[]
 }
 
 model Address {
@@ -140,6 +142,7 @@ model Store {
   updatedAt       DateTime      @updatedAt
 
   members    StoreMember[]
+  conversations Conversation[]
   products   Product[]
   orders     Order[]
   categories StoreCategory[]
@@ -311,6 +314,9 @@ model Order {
   deliveryMunicipality String?
   deliveryAddress String?
   deliveryReference String?
+  // Pin the customer dropped on the map (WGS84). Optional: typed addresses still work.
+  deliveryLat       Float?
+  deliveryLng       Float?
   recipientName  String?
   recipientPhone String?
   scheduledFor   DateTime?
@@ -474,4 +480,42 @@ model AuditLog {
   createdAt  DateTime @default(now())
 
   @@index([entityType, entityId])
+}
+
+enum ChatSide {
+  CUSTOMER
+  STORE
+}
+
+/// One thread per customer and store; customers talk to stores inside AngoGift instead of by phone.
+model Conversation {
+  id             String    @id @default(cuid())
+  customerId     String
+  storeId        String
+  lastMessageAt  DateTime  @default(now())
+  customerReadAt DateTime?
+  storeReadAt    DateTime?
+  createdAt      DateTime  @default(now())
+
+  customer User      @relation(fields: [customerId], references: [id])
+  store    Store     @relation(fields: [storeId], references: [id])
+  messages Message[]
+
+  @@unique([customerId, storeId])
+  @@index([storeId, lastMessageAt])
+}
+
+model Message {
+  id             String   @id @default(cuid())
+  conversationId String
+  senderId       String
+  from           ChatSide
+  body           String
+  orderId        String?  // when the message is about a specific order
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation(fields: [senderId], references: [id])
+
+  @@index([conversationId, createdAt])
 }

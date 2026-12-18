@@ -185,3 +185,50 @@ test('cash on delivery confirms immediately and marks paid on delivery', async (
   const m = (await http.get('/v1/admin/metrics').set('Authorization', `Bearer ${admin}`).expect(200)).body;
   expect(m.deliveredOrders).toBeGreaterThan(0);
 });
+
+test('store chat: customers write to stores, no phone numbers in public store data', async () => {
+  const stores = (await http.get('/v1/catalog/stores').expect(200)).body;
+  expect(stores.every((s: object) => !('phone' in s) && !('nif' in s) && !('commissionBps' in s))).toBe(true);
+  const { store } = await firstProduct('pastelaria-kianda');
+  expect(store.phone).toBeUndefined();
+  const auth = (t: string) => ({ Authorization: `Bearer ${t}` });
+
+  const convo = (await http.post('/v1/chats').set(auth(customer)).send({ storeId: store.id, body: '  Olá, entregam no Kilamba?  ' }).expect(201)).body;
+  expect(convo.messages.at(-1)).toMatchObject({ from: 'CUSTOMER', body: 'Olá, entregam no Kilamba?' });
+  // The same thread is reused for the same store.
+  const again = (await http.post('/v1/chats').set(auth(customer)).send({ storeId: store.id, body: 'E ao sábado?' }).expect(201)).body;
+  expect(again.id).toBe(convo.id);
+
+  // Staff who handle orders see it; finance staff and other customers can't.
+  const inbox = (await http.get(`/v1/merchant/stores/${store.id}/chats`).set(auth(employee)).expect(200)).body;
+  expect(inbox.find((c: { id: string }) => c.id === convo.id).unread).toBeGreaterThanOrEqual(2);
+  await http.get(`/v1/merchant/stores/${store.id}/chats`).set(auth(finance)).expect(403);
+  await http.get(`/v1/chats/${convo.id}`).set(auth(courier)).expect(404);
+  await http.post(`/v1/chats/${convo.id}/messages`).set(auth(employee)).send({ body: 'x' }).expect(404);
+  // Staff of another store can't read it either.
+  await http.get(`/v1/merchant/stores/${store.id}/chats/${convo.id}`).set(auth(owner)).expect(404);
+
+  await http.post(`/v1/merchant/stores/${store.id}/chats/${convo.id}/messages`).set(auth(employee)).send({ body: 'Sim, entregamos.' }).expect(201);
+  expect((await http.get('/v1/chats/unread').set(auth(customer)).expect(200)).body.count).toBeGreaterThanOrEqual(1);
+  const thread = (await http.get(`/v1/chats/${convo.id}`).set(auth(customer)).expect(200)).body;
+  expect(thread.messages.at(-1)).toMatchObject({ from: 'STORE', body: 'Sim, entregamos.' });
+  expect((await http.get('/v1/chats/unread').set(auth(customer)).expect(200)).body.count).toBe(0);
+
+  // Order references must be the customer's own order with this store.
+  await http.post(`/v1/chats/${convo.id}/messages`).set(auth(customer)).send({ body: 'Sobre isto', orderId: 'not-mine' }).expect(400);
+  await http.post('/v1/chats').set(auth(customer)).send({ storeId: store.id, body: '' }).expect(400);
+  await http.post(`/v1/merchant/stores/${store.id}/chats`).set(auth(employee)).send({ body: 'Olá' }).expect(400);
+});
+
+test('checkout keeps the map pin', async () => {
+  const { product } = await firstProduct('flores-da-ilha');
+  const base = {
+    storeId, items: [{ productId: product.id, variantId: product.variants[0].id, quantity: 1 }],
+    fulfilment: 'PLATFORM_DELIVERY', deliveryMunicipality: 'Talatona', deliveryAddress: 'Rua 1', isGift: false,
+  };
+  await checkout({ ...base, deliveryLat: 200, deliveryLng: 13.2 }).expect(400);
+  const order = (await checkout({ ...base, deliveryLat: -8.9123, deliveryLng: 13.1834 }).expect(201)).body;
+  const seen = (await http.get(`/v1/orders/${order.id}`).set('Authorization', `Bearer ${customer}`).expect(200)).body;
+  expect([seen.deliveryLat, seen.deliveryLng]).toEqual([-8.9123, 13.1834]);
+  expect(seen.store.phone).toBeUndefined();
+});
