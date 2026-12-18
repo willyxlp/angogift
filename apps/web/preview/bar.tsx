@@ -14,7 +14,9 @@ const ROLES: [string, string, string][] = [
 /** Preview only: switch demo accounts in one click and reset the demo data. */
 export function PreviewBar() {
   const { user, signIn } = useSession();
-  const [open, setOpen] = useState(false);
+  // Opens by itself on a first visit, so people find the demo accounts.
+  const [open, setOpen] = useState(() => !localStorage.getItem('ag_token') && !sessionStorage.getItem('ag_pv_seen'));
+  if (open) sessionStorage.setItem('ag_pv_seen', '1');
   async function as(phone: string, to: string) {
     const { token, user: u } = await api<{ token: string; user: Me }>('/auth/login', { body: { phone, password: 'angogift123' } });
     signIn(token, u);

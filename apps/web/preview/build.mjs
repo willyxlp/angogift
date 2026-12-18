@@ -7,8 +7,11 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const out = join(here, 'dist');
-rmSync(out, { recursive: true, force: true });
+// artifact: the Claude preview page (no outside requests allowed, so a stand-in map).
+// pages: GitHub Pages (real OpenStreetMap tiles and address search). Usage: node preview/build.mjs [pages <outdir>]
+const target = process.argv[2] === 'pages' ? 'pages' : 'artifact';
+const out = process.argv[3] ? join(process.cwd(), process.argv[3]) : join(here, 'dist');
+rmSync(out, { recursive: true, force: true }); // only the build folder
 mkdirSync(out, { recursive: true });
 
 await esbuild.build({
@@ -28,8 +31,9 @@ await esbuild.build({
   define: {
     'process.env.NEXT_PUBLIC_API_URL': JSON.stringify('https://api.angogift.preview/v1'),
     'process.env.NODE_ENV': '"production"',
-    // The preview page can't load map tiles from outside; the pin still works on a plain grid.
-    'process.env.NEXT_PUBLIC_MAP_TILE_URL': '"none"',
+    // The artifact page can't load map tiles from outside; the pin still works on a plain grid.
+    'process.env.NEXT_PUBLIC_MAP_TILE_URL': target === 'pages' ? 'undefined' : '"none"',
+    __REAL_GEO__: String(target === 'pages'),
     'process.env.NEXT_PUBLIC_MAP_TILE_ATTRIBUTION': 'undefined',
   },
   loader: { '.json': 'json', '.css': 'empty' },
@@ -37,7 +41,8 @@ await esbuild.build({
 });
 
 const leaflet = readFileSync(createRequire(import.meta.url).resolve('leaflet/dist/leaflet.css'), 'utf8').replace(/url\(images\/[^)]*\)/g, 'none');
-const css = leaflet + readFileSync(join(here, '..', 'app', 'globals.css'), 'utf8') + readFileSync(join(here, 'preview.css'), 'utf8');
+const css = leaflet + readFileSync(join(here, '..', 'app', 'globals.css'), 'utf8') + readFileSync(join(here, 'preview.css'), 'utf8')
+  + (target === 'artifact' ? readFileSync(join(here, 'preview-offline.css'), 'utf8') : '');
 writeFileSync(join(out, 'app.css'), css);
 cpSync(join(here, 'public'), out, { recursive: true });
 writeFileSync(join(out, 'index.html'), `<!DOCTYPE html>

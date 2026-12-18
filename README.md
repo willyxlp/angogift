@@ -55,6 +55,15 @@ the store inside AngoGift. One conversation per customer and store; staff who ha
 message. Each message creates an in-app notification. Pages poll every few seconds;
 Supabase Realtime can replace polling later.
 
+## Online demo (GitHub Pages)
+
+**https://willyxlp.github.io/angogift/** opens a clickable demo of the web app: shop, store portal
+and admin, with the real OpenStreetMap map and address search. It runs entirely in the browser
+with demo data (an in-browser stand-in for the API, in `apps/web/preview`), so anything you add
+stays in your browser; the **Pré-visualização** button switches between demo accounts and resets
+the data. Payments are simulated. Rebuild it after changing the web app:
+`pnpm --filter @angogift/web preview:pages` (writes `demo/`), then commit.
+
 ## Database: Supabase
 
 The API uses Prisma, so the database is plain PostgreSQL: Supabase in production, a local

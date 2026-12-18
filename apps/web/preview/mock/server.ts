@@ -243,6 +243,41 @@ function nearest(lat: number, lng: number) {
   for (const [k, [a, b]] of Object.entries(CENTRES)) { const x = (a - lat) ** 2 + (b - lng) ** 2; if (x < d) { d = x; best = k; } }
   return best;
 }
+declare const __REAL_GEO__: boolean;
+// On GitHub Pages the demo asks OpenStreetMap's Nominatim directly (one request a second, cached),
+// like the real API does. Anything that fails falls back to the stand-in above.
+const geoCache = new Map<string, unknown>();
+let geoQueue: Promise<unknown> = Promise.resolve();
+const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+function nominatim(path: string, params: Record<string, string>) {
+  const qs = new URLSearchParams({ format: 'jsonv2', addressdetails: '1', 'accept-language': 'pt', ...params });
+  const key = `${path}?${qs}`;
+  if (geoCache.has(key)) return Promise.resolve(geoCache.get(key));
+  const run = geoQueue.then(async () => {
+    const res = await fetch(`https://nominatim.openstreetmap.org/${key}`);
+    if (!res.ok) throw new Error(`geocoder ${res.status}`);
+    const data = await res.json();
+    geoCache.set(key, data);
+    return data;
+  });
+  geoQueue = run.catch(() => null).then(() => new Promise((r) => setTimeout(r, 1100)));
+  return run;
+}
+function toPlace(r: A) {
+  const a = r.address ?? {};
+  const zones = db.zones.map((z: A) => z.municipality as string);
+  let municipality: string | null = null;
+  for (const c of [a.municipality, a.city_district, a.county, a.town, a.city, a.suburb, a.village].filter(Boolean).map(String)) {
+    municipality = zones.find((z: string) => norm(z) === norm(c)) ?? zones.find((z: string) => norm(c).includes(norm(z)) || norm(z).includes(norm(c))) ?? null;
+    if (municipality) break;
+  }
+  return {
+    lat: Number(r.lat), lng: Number(r.lon), label: String(r.display_name ?? '').split(',').slice(0, 4).join(',').trim(),
+    street: [a.road ?? a.pedestrian ?? a.footway, a.house_number].filter(Boolean).join(', ') || null,
+    neighbourhood: a.neighbourhood ?? a.suburb ?? a.quarter ?? null, municipality, province: a.state ?? null,
+  };
+}
+
 function fakePlace(lat: number, lng: number, municipality = nearest(lat, lng)) {
   const street = STREETS[Math.abs(Math.round(lat * 1000 + lng * 1000)) % STREETS.length];
   return { lat, lng, label: `${street}, ${municipality}, Luanda`, street, neighbourhood: null, municipality, province: 'Luanda' };
@@ -349,12 +384,24 @@ export async function handle(method: string, path: string, q: Record<string, str
     need();
     const lat = +q.lat, lng = +q.lng;
     if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) fail(400, 'Coordenadas inválidas');
+    if (__REAL_GEO__) {
+      try {
+        const r: A = await nominatim('reverse', { lat: lat.toFixed(6), lon: lng.toFixed(6), zoom: '18' });
+        if (r && !r.error) return toPlace(r);
+      } catch { /* fall back to the stand-in */ }
+    }
     return fakePlace(lat, lng);
   }
   if (r === 'GET /geo/search') {
     need();
     const t = (q.q ?? '').trim().toLowerCase();
     if (t.length < 3) fail(400, 'Escreva pelo menos 3 letras');
+    if (__REAL_GEO__) {
+      try {
+        const rows: A = await nominatim('search', { q: q.q.trim(), countrycodes: 'ao', limit: '5', viewbox: '12.9,-8.6,13.6,-9.3' });
+        if (Array.isArray(rows) && rows.length) return rows.map(toPlace);
+      } catch { /* fall back to the stand-in */ }
+    }
     const zones = Object.keys(CENTRES).filter((k) => k.toLowerCase().includes(t));
     const streets = STREETS.filter((x) => x.toLowerCase().includes(t));
     return [
