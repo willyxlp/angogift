@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "AngoGift",
+    "name": "EntreLaços",
     "slug": "angogift",
     "scheme": "angogift",
     "version": "0.1.0",
@@ -11,7 +11,7 @@
     "android": {
       "package": "ao.angogift.app",
       "adaptiveIcon": {
-        "backgroundColor": "#B3134F",
+        "backgroundColor": "#D81B60",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"

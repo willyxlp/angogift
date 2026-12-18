@@ -1,8 +1,15 @@
-# AngoGift
+# EntreLaços
 
 Gifts and multi-vendor marketplace for Angola. Customers buy gifts and products from local
 businesses in Luanda, pay with **Multicaixa Express** (or cash on delivery), and get them
 delivered to themselves or straight to someone else.
+
+**Brand.** The logo (a heart tied from one ribbon, pink fading into black) lives in [`brand/`](brand/)
+with a transparent PNG and an SVG traced from it. The web app draws it from
+`apps/web/components/logo-data.ts` and animates it. Colours: pink `#D81B60`, bright pink `#FF3D84`,
+wine `#6E0F3A`, near-black `#170B12`, gold accent `#FFB547`. Type: Fraunces (headings) and Plus Jakarta
+Sans (text). Code names (`@angogift/*` packages, database name, app ids) still say `angogift`; only
+what people see was renamed.
 
 This repository is the **Phase 1 MVP** from the product concept: one backend shared by every
 interface, with **Supabase** as the database and photo storage.
@@ -51,7 +58,7 @@ fails, the customer types the address as before; the pin is saved either way.
 ### Chat with stores
 
 Customers no longer see store phone numbers: the public API leaves them out, and customers message
-the store inside AngoGift. One conversation per customer and store; staff who handle orders
+the store inside EntreLaços. One conversation per customer and store; staff who handle orders
 (owner, manager, employee) answer from the store portal, and either side can attach an order to a
 message. Each message creates an in-app notification. Pages poll every few seconds;
 Supabase Realtime can replace polling later.
@@ -114,7 +121,7 @@ store application for trying the admin approval flow.
 
 ## Try the whole flow
 
-1. In the web shop (http://localhost:3000) or the app, open a product, add it to the cart, and check out as a gift with AngoGift delivery.
+1. In the web shop (http://localhost:3000) or the app, open a product, add it to the cart, and check out as a gift with EntreLaços delivery.
 2. Pay with Multicaixa Express. In sandbox mode the order screen shows **Simular aprovação**,
    which plays the part of the customer approving on their phone.
 3. In the merchant portal the order appears under **Novas**. Accept it, then move it through

@@ -54,7 +54,7 @@ export default function StaffPage() {
       </table>
       <form className="card" style={{ maxWidth: 520 }} onSubmit={add}>
         <h2>Adicionar membro</h2>
-        <p className="small muted">A pessoa precisa de ter conta AngoGift com este telefone.</p>
+        <p className="small muted">A pessoa precisa de ter conta EntreLaços com este telefone.</p>
         <div className="field"><label>Telefone</label><input required value={phone} onChange={(e) => setPhone(e.target.value)} /></div>
         <div className="field"><label>Perfil</label><select value={role} onChange={(e) => setRole(e.target.value)}>{Object.entries(ROLES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
         <button className="btn">Adicionar</button>

@@ -338,11 +338,11 @@ export class MerchantController {
     return this.prisma.storeMember.findMany({ where: { storeId }, include: { user: { select: { id: true, name: true, phone: true } } } });
   }
 
-  /** Adds an existing AngoGift account (by phone) to the store team. */
+  /** Adds an existing EntreLaços account (by phone) to the store team. */
   @Post('stores/:storeId/staff') async addStaff(@CurrentUser() u: AuthUser, @Param('storeId') storeId: string, @Body() dto: StaffDto) {
     await this.access.require(u, storeId, 'manageStaff');
     const user = await this.prisma.user.findUnique({ where: { phone: normalisePhone(dto.phone) } });
-    if (!user) throw new NotFoundException('Peça à pessoa para criar uma conta AngoGift com este telefone primeiro');
+    if (!user) throw new NotFoundException('Peça à pessoa para criar uma conta EntreLaços com este telefone primeiro');
     const m = await this.prisma.storeMember.upsert({
       where: { storeId_userId: { storeId, userId: user.id } },
       create: { storeId, userId: user.id, role: dto.role },

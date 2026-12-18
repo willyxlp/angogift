@@ -125,7 +125,7 @@ function OrderModal({ order, storeId, onClose, onChanged }: { order: any; storeI
           <div className="row between"><span>Entrega</span><span>{kz(order.deliveryFee)}</span></div>
           {order.giftWrapFee > 0 && <div className="row between"><span>Embrulho</span><span>{kz(order.giftWrapFee)}</span></div>}
           <div className="row between"><b>Total pago pelo cliente</b><b>{kz(order.total)}</b></div>
-          <div className="row between muted"><span>Comissão AngoGift</span><span>−{kz(order.commission)}</span></div>
+          <div className="row between muted"><span>Comissão EntreLaços</span><span>−{kz(order.commission)}</span></div>
           <div className="row between"><b>Os seus ganhos</b><b>{kz(order.storeEarnings)}</b></div>
           <div className="row" style={{ marginTop: 6 }}>
             {order.payments.map((p: any, i: number) => <span key={i} className="row small">{methodPt[p.method]} <PayBadge s={p.status} /></span>)}
@@ -160,7 +160,7 @@ function OrderModal({ order, storeId, onClose, onChanged }: { order: any; storeI
   );
 }
 
-/** Message the customer about this order, inside AngoGift. */
+/** Message the customer about this order, inside EntreLaços. */
 function OrderChat({ storeId, orderId }: { storeId: string; orderId: string }) {
   const router = useRouter();
   const thread = useApi<{ id: string | null }>(`/merchant/stores/${storeId}/chats/for-order/${orderId}`);

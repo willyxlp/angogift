@@ -29,7 +29,7 @@ export default function FinancePage() {
         <>
           <div className="grid k4" style={{ marginBottom: 20 }}>
             <Stat label="Vendas concluídas" value={kz(f.data.grossSales)} hint={`${f.data.completedOrders} encomendas`} />
-            <Stat label="Comissão AngoGift" value={kz(f.data.commission)} />
+            <Stat label="Comissão EntreLaços" value={kz(f.data.commission)} />
             <Stat label="Ganhos finalizados" value={kz(f.data.finalizedEarnings)} />
             <Stat label="Ganhos estimados (em curso)" value={kz(f.data.estimatedEarnings)} />
             <Stat label="Canceladas / recusadas" value={f.data.cancelledOrders} />

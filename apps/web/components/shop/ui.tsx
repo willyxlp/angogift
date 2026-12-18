@@ -2,6 +2,8 @@
 import Link from 'next/link';
 import { cloneElement, ReactElement, ReactNode, useId } from 'react';
 import { useT } from '@/lib/i18n';
+import { Icon } from '@/components/icons';
+import { Skeleton } from '@/components/brand';
 
 export type ProductCardData = {
   id: string; name: string; price: number; compareAtPrice?: number | null; images: string[]; isAvailable?: boolean;
@@ -16,7 +18,7 @@ export function ProductCard({ p }: { p: ProductCardData }) {
   const { kz, t } = useT();
   return (
     <Link href={`/produto/${p.id}`} className="pcard">
-      <div className="pimg">
+      <div className="pimg" data-cta={t('seeGift')}>
         {p.images[0] ? <img src={p.images[0]} alt={p.name} loading="lazy" /> : <div className="noimg">🎁</div>}
         {p.isAvailable === false && <span className="soldout">{t('outOfStock')}</span>}
         {!!p.compareAtPrice && p.compareAtPrice > p.price && <span className="sale">−{Math.round((1 - p.price / p.compareAtPrice) * 100)}%</span>}
@@ -41,7 +43,7 @@ export function Section({ title, href, children }: { title: string; href?: strin
     <section className="section">
       <div className="section-head">
         <h2>{title}</h2>
-        {href && <Link href={href}>{t('seeAll')} →</Link>}
+        {href && <Link href={href}>{t('seeAll')} <Icon name="arrow" size={16} /></Link>}
       </div>
       {children}
     </section>
@@ -60,7 +62,7 @@ export function StoreCard({ s }: { s: { slug: string; name: string; logoUrl?: st
         {s.logoUrl ? <img className="slogo" src={s.logoUrl} alt="" /> : <div className="slogo noimg">🏪</div>}
         <div>
           <div className="sname">{s.name}</div>
-          <div className="small muted">📍 {s.municipality}</div>
+          <div className="small muted row" style={{ gap: 4 }}><Icon name="pin" size={14} />{s.municipality}</div>
         </div>
       </div>
     </Link>
@@ -74,7 +76,7 @@ export function Chip({ on, onClick, children, disabled }: { on?: boolean; onClic
 export function State({ loading, error, onRetry, children }: { loading?: boolean; error?: string | null; onRetry?: () => void; children?: ReactNode }) {
   const { t } = useT();
   if (error) return <div className="empty">{error}{onRetry && <div style={{ marginTop: 10 }}><button className="btn ghost" onClick={onRetry}>{t('retry')}</button></div>}</div>;
-  if (loading) return <div className="empty"><span className="spinner" /> {t('loading')}</div>;
+  if (loading) return <div aria-label={t('loading')}><Skeleton rows={4} cards /></div>;
   return <>{children}</>;
 }
 

@@ -31,7 +31,7 @@ export default function Login() {
 
   return (
     <KeyboardAvoidingView style={[s.screen, s.pad]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Text style={[s.h1, { marginBottom: 4 }]}>Ango<Text style={{ color: colors.brand }}>Gift</Text></Text>
+      <Text style={[s.h1, { marginBottom: 4 }]}>Entre<Text style={{ color: colors.brand, fontStyle: 'italic' }}>Laços</Text></Text>
       <Text style={[s.muted, { marginBottom: 24 }]}>{t('loginToContinue')}</Text>
       <Field label={t('phone')} value={phone} onChangeText={setPhone} keyboardType="phone-pad" placeholder="923 000 000" autoComplete="tel" />
       <Field label={t('password')} value={password} onChangeText={setPassword} secureTextEntry autoComplete="password" />

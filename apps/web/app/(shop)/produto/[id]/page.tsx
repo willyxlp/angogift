@@ -28,7 +28,7 @@ export default function ProductPage() {
     rememberViewed(p.data.id);
     setFav(p.data.isFavorite);
     setVariantId(p.data.variants.find((v: any) => v.inStock)?.id ?? null);
-    document.title = `${p.data.name} · AngoGift`;
+    document.title = `${p.data.name} · EntreLaços`;
   }, [p.data]);
 
   const product = p.data;

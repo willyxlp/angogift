@@ -20,7 +20,7 @@ export default function AdminZones() {
   return (
     <>
       <h1>Zonas de entrega</h1>
-      <p className="muted">Taxa cobrada ao cliente pela entrega AngoGift, por município de destino.</p>
+      <p className="muted">Taxa cobrada ao cliente pela entrega EntreLaços, por município de destino.</p>
       <Loading loading={zones.loading} error={zones.error} />
       <table style={{ marginBottom: 20 }}>
         <thead><tr><th>Município</th><th>Taxa</th><th>Tempo estimado</th><th>Ativa</th></tr></thead>

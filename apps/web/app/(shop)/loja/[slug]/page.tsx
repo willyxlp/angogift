@@ -15,7 +15,7 @@ export default function StorePage() {
   const s = useApi(`/catalog/stores/${slug}`);
   const [cat, setCat] = useState<string | null>(null);
   const store = s.data;
-  useEffect(() => { if (store) document.title = `${store.name} · AngoGift`; }, [store]);
+  useEffect(() => { if (store) document.title = `${store.name} · EntreLaços`; }, [store]);
 
   const cats: { slug: string; namePt: string; nameEn: string }[] = store
     ? [...new Map(store.products.map((p: any) => [p.category.slug, p.category])).values()] as any

@@ -1,5 +1,5 @@
 /*
- * Preview only: an in-browser stand-in for the AngoGift API so the real web app
+ * Preview only: an in-browser stand-in for the EntreLaços API so the real web app
  * runs as a static page. It follows the API's rules (order state machine, stock,
  * prices, coupons, store roles) using the same shared package, starts from the
  * seeded Luanda demo data, and keeps everything in this browser's localStorage.
@@ -550,7 +550,7 @@ export async function handle(method: string, path: string, q: Record<string, str
     if (c.role !== 'COURIER' && c.role !== 'ADMIN') fail(403, 'Sem permissão');
     if (r === 'PUT /courier/availability') {
       const p = c.courierProfile ?? fail(404, 'Perfil de estafeta não encontrado');
-      if (body.isOnline && !p.isVerified) fail(400, 'A sua conta ainda não foi verificada pela AngoGift');
+      if (body.isOnline && !p.isVerified) fail(400, 'A sua conta ainda não foi verificada pela EntreLaços');
       p.isOnline = !!body.isOnline; return { ...p, userId: c.id };
     }
     const view = (o: A) => {
@@ -716,7 +716,7 @@ export async function handle(method: string, path: string, q: Record<string, str
     if (sub === '/staff' && method === 'GET') { access(me_, sid, 'manageStaff'); return db.members.filter((x: A) => x.storeId === sid).map((x: A) => ({ ...x, user: (({ id, name, phone }) => ({ id, name, phone }))(userById(x.userId)) })); }
     if (sub === '/staff' && method === 'POST') {
       access(me_, sid, 'manageStaff');
-      const target = db.users.find((x: A) => x.phone === phoneNorm(body.phone)) ?? fail(404, 'Peça à pessoa para criar uma conta AngoGift com este telefone primeiro');
+      const target = db.users.find((x: A) => x.phone === phoneNorm(body.phone)) ?? fail(404, 'Peça à pessoa para criar uma conta EntreLaços com este telefone primeiro');
       const ex = db.members.find((x: A) => x.storeId === sid && x.userId === target.id);
       if (ex) { ex.role = body.role; return ex; }
       const nm = { id: cuid('sm'), storeId: sid, userId: target.id, role: body.role, createdAt: now() }; db.members.push(nm); return nm;

@@ -48,7 +48,7 @@ export default function Home() {
           <Text style={{ fontWeight: '700', color: colors.ink }}>{municipality}, Luanda</Text>
           <Ionicons name="chevron-down" size={16} color={colors.ink} />
         </Pressable>
-        <Text style={[s.h1, { paddingHorizontal: 16, marginTop: 6 }]}>Ango<Text style={{ color: colors.brand }}>Gift</Text></Text>
+        <Text style={[s.h1, { paddingHorizontal: 16, marginTop: 6 }]}>Entre<Text style={{ color: colors.brand, fontStyle: 'italic' }}>Laços</Text></Text>
 
         {/* 2. Search */}
         <Pressable onPress={() => router.push('/search')} style={[s.input, s.row, { marginHorizontal: 16, marginTop: 12 }]}>

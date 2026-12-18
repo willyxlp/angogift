@@ -27,7 +27,7 @@ export class GeoService {
   constructor(private config: ConfigService, private prisma: PrismaService) {}
 
   private get base() { return this.config.get('GEOCODER_URL', 'https://nominatim.openstreetmap.org').replace(/\/$/, ''); }
-  private get userAgent() { return `AngoGift/0.1 (${this.config.get('GEOCODER_CONTACT', 'marketplace de presentes em Luanda')})`; }
+  private get userAgent() { return `EntreLacos/0.1 (${this.config.get('GEOCODER_CONTACT', 'marketplace de presentes em Luanda')})`; }
 
   private cached<T>(key: string, load: () => Promise<T>): Promise<T> {
     const hit = this.cache.get(key);

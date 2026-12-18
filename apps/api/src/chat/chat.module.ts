@@ -23,7 +23,7 @@ const storeCard = { select: { id: true, name: true, slug: true, logoUrl: true } 
 const lastMessage = { orderBy: { createdAt: 'desc' as const }, take: 1, select: { body: true, from: true, createdAt: true } };
 
 /**
- * Customers and stores talk inside AngoGift instead of by phone. One thread per
+ * Customers and stores talk inside EntreLaços instead of by phone. One thread per
  * customer and store; a message can point at one of the customer's orders with
  * that store. Clients poll; Supabase Realtime can replace polling later.
  */
