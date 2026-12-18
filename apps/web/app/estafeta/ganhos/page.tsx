@@ -13,12 +13,12 @@ export default function CourierEarnings() {
       <Loading loading={e.loading} error={e.error} />
       {e.data && (
         <div className="grid k4" style={{ marginBottom: 20 }}>
-          <Stat label="Hoje" value={kz(e.data.today.earnings)} hint={`${e.data.today.deliveries} entregas`} />
-          <Stat label="Este mês" value={kz(e.data.month.earnings)} hint={`${e.data.month.deliveries} entregas`} />
-          <Stat label="Desde o início" value={kz(e.data.allTime.earnings)} hint={`${e.data.allTime.deliveries} entregas`} />
+          <Stat icon="zap" label="Hoje" value={kz(e.data.today.earnings)} hint={`${e.data.today.deliveries} entregas`} />
+          <Stat icon="chart" label="Este mês" value={kz(e.data.month.earnings)} hint={`${e.data.month.deliveries} entregas`} />
+          <Stat icon="heart" label="Desde o início" value={kz(e.data.allTime.earnings)} hint={`${e.data.allTime.deliveries} entregas`} />
         </div>
       )}
-      <p className="small muted">Os pagamentos aos estafetas são feitos pela AngoGift. O dinheiro recebido em numerário entrega-se à equipa AngoGift no fim do dia.</p>
+      <p className="small muted">Os pagamentos aos estafetas são feitos pela EntreLaços. O dinheiro recebido em numerário entrega-se à equipa EntreLaços no fim do dia.</p>
       {done.length > 0 && (
         <table>
           <thead><tr><th>Encomenda</th><th>Entregue</th><th>Loja</th><th>Zona</th><th>Ganho</th></tr></thead>

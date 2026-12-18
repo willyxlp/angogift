@@ -47,10 +47,10 @@ export default function StockPage() {
                 <td>{p.name}</td>
                 <td>{v.name}</td>
                 <td><b style={{ color: v.stock <= v.lowStockAt ? 'var(--err)' : undefined }}>{v.stock}</b></td>
-                <td className="row" style={{ flexWrap: 'nowrap' }}>
+                <td><div className="row nowrap">
                   <input type="number" style={{ width: 100 }} value={delta[v.id] ?? ''} onChange={(e) => setDelta({ ...delta, [v.id]: e.target.value })} placeholder="ex.: 5" />
                   <button className="btn sm" onClick={() => adjust(v.id)}>Aplicar</button>
-                </td>
+                </div></td>
               </tr>
             ))}
           </tbody>

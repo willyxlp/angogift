@@ -1,5 +1,7 @@
 'use client';
 import { Field } from '@/components/shop/ui';
+import { Wordmark } from '@/components/brand';
+import { AuthFrame } from '@/components/AuthFrame';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FormEvent, Suspense, useState } from 'react';
@@ -34,8 +36,9 @@ function LoginForm() {
 
   return (
     <form className="login" onSubmit={submit}>
-      <Link href="/" className="logo">Ango<span>Gift</span></Link>
-      <p className="muted" style={{ marginTop: 0 }}>{t('loginToContinue')}</p>
+      <Link href="/" className="logo" aria-label="EntreLaços"><Wordmark size={40} /></Link>
+      <h1>{t('welcome')}</h1>
+      <p className="muted" style={{ marginTop: 0, marginBottom: 22 }}>{t('loginToContinue')}</p>
       {error && <div className="alert">{error}</div>}
       <Field label={t('phone')}>
         <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="923 000 000" inputMode="tel" autoComplete="tel" required />
@@ -49,6 +52,11 @@ function LoginForm() {
   );
 }
 
+function Frame() {
+  const { t } = useT();
+  return <AuthFrame a={t('loginArtA')} em={t('loginArtEm')} p={t('loginArtP')}><LoginForm /></AuthFrame>;
+}
+
 export default function LoginPage() {
-  return <div className="login-wrap"><Suspense><LoginForm /></Suspense></div>;
+  return <Suspense><Frame /></Suspense>;
 }

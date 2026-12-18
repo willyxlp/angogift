@@ -6,7 +6,7 @@ export const payStatusPt = (s: string) => (paymentStatusLabel.pt as Record<strin
 export const dateTime = (d: string | Date) =>
   new Date(d).toLocaleString('pt-PT', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Luanda' });
 export const fulfilmentPt: Record<string, string> = {
-  PLATFORM_DELIVERY: 'Entrega AngoGift',
+  PLATFORM_DELIVERY: 'Entrega EntreLaços',
   STORE_DELIVERY: 'Entrega pela loja',
   PICKUP: 'Levantamento na loja',
 };

@@ -7,6 +7,8 @@ import { recentlyViewed, useArea } from '@/lib/area';
 import { useApi } from '@/lib/hooks';
 import { useT } from '@/lib/i18n';
 import { useSession } from '@/lib/session';
+import { LogoMark } from '@/components/brand';
+import { Icon } from '@/components/icons';
 
 const bannerHref = (link: string | null) => {
   if (!link) return '/pesquisa';
@@ -34,17 +36,25 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-text">
-          <h1>{t('heroTitle')}</h1>
+          <span className="blob a" /><span className="blob b" />
+          <div className="heart-bg"><LogoMark size={300} /></div>
+          <span className="eyebrow"><b>{t('heroKickerTag')}</b>{t('heroKicker')}</span>
+          <h1>{t('heroTitleA')} <em>{t('heroTitleEm')}</em></h1>
           <p>{t('heroSub')}</p>
           <div className="row">
-            <Link href="/pesquisa" className="btn lg">{t('explore')}</Link>
+            <Link href="/pesquisa" className="btn lg">{t('explore')} <Icon name="arrow" size={18} /></Link>
             {!user && <Link href="/registar" className="btn lg light">{t('register')}</Link>}
+          </div>
+          <div className="hero-trust">
+            <span><Icon name="shield" size={16} />{t('heroTrust1')}</span>
+            <span><Icon name="card" size={16} />{t('heroTrust2')}</span>
+            <span><Icon name="heart" size={16} />{t('heroTrust3')}</span>
           </div>
         </div>
         {d?.banners?.length > 0 && (
           <div className="banners">
             {d.banners.map((b: any) => (
-              <Link key={b.id} href={bannerHref(b.link)} className="banner" style={{ backgroundImage: `linear-gradient(180deg, transparent 30%, rgba(31,27,36,.85)), url(${b.imageUrl})` }}>
+              <Link key={b.id} href={bannerHref(b.link)} className="banner" style={{ backgroundImage: `linear-gradient(180deg, transparent 25%, rgba(23,11,18,.88)), url(${b.imageUrl})` }}>
                 <b>{b.title}</b>
                 {b.subtitle && <span>{b.subtitle}</span>}
               </Link>
@@ -52,6 +62,16 @@ export default function Home() {
           </div>
         )}
       </section>
+
+      {d?.occasions?.length > 0 && (
+        <div className="marquee" aria-label={t('occasionsMarquee')}>
+          <div className="track">
+            {[...d.occasions, ...d.occasions].map((o: any, i: number) => (
+              <Link key={i} href={`/pesquisa?occasion=${o.slug}`} tabIndex={i >= d.occasions.length ? -1 : undefined}>{o.emoji} {name(o)}</Link>
+            ))}
+          </div>
+        </div>
+      )}
 
       <State loading={home.loading && !d} error={!d ? home.error : null} onRetry={home.reload}>
         {d && (
@@ -68,6 +88,16 @@ export default function Home() {
             </Section>
 
             {d.popular.length > 0 && <Section title={t('popular')} href="/pesquisa?sort=popular"><Rail items={d.popular} /></Section>}
+
+            <section className="steps" aria-label={t('howTitle')}>
+              {([['gift', 'step1T', 'step1P'], ['heart', 'step2T', 'step2P'], ['bike', 'step3T', 'step3P']] as const).map(([ico, ti, p]) => (
+                <div key={ti} className="step">
+                  <div className="ico-wrap"><Icon name={ico} size={24} /></div>
+                  <h3>{t(ti)}</h3>
+                  <p>{t(p)}</p>
+                </div>
+              ))}
+            </section>
 
             {d.nearbyStores.length > 0 && (
               <Section title={`${t('nearby')} · ${municipality}`} href="/lojas">
@@ -96,11 +126,12 @@ export default function Home() {
             {recent.length > 0 && <Section title={t('recentlyViewed')}><Rail items={recent} /></Section>}
 
             <section className="sell-cta">
+              <LogoMark size={220} animate={false} />
               <div>
                 <h2>{t('sellWithUs')}</h2>
                 <p>{t('sellPitch')}</p>
               </div>
-              <Link href="/vender" className="btn lg light">{t('applyStore')}</Link>
+              <Link href="/vender" className="btn lg gold">{t('applyStore')} <Icon name="arrow" size={18} /></Link>
             </section>
           </>
         )}

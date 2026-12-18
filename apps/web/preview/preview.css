@@ -1,7 +1,8 @@
-
 /* ---------- Preview bar (preview build only) ---------- */
-.pv { position: fixed; right: 12px; bottom: 12px; z-index: 100; max-width: calc(100vw - 24px); }
-.pv-tab { background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13px; cursor: pointer; box-shadow: 0 6px 20px rgba(31,27,36,.25); }
-.pv-body { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 8px; box-shadow: 0 12px 30px rgba(31,27,36,.18); display: flex; flex-direction: column; gap: 10px; width: 320px; max-width: 100%; }
+.pv { position: fixed; right: 14px; bottom: 14px; z-index: 100; max-width: calc(100vw - 28px); }
+.pv-tab { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 9px 16px 9px 12px; font: inherit; font-size: 13px; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(110,15,58,.6); transition: transform .25s var(--spring); }
+.pv-tab::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); animation: pulse-ring 2s infinite; }
+.pv-tab:hover { transform: translateY(-2px); }
+.pv-body { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 16px; margin-bottom: 10px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 10px; width: 330px; max-width: 100%; animation: pop .35s var(--spring) both; transform-origin: bottom right; }
 .pv.open { display: flex; flex-direction: column-reverse; align-items: flex-end; }
 .pv-roles { display: flex; flex-wrap: wrap; gap: 6px; }

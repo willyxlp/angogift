@@ -1,5 +1,7 @@
 'use client';
 import { Field } from '@/components/shop/ui';
+import { Wordmark } from '@/components/brand';
+import { AuthFrame } from '@/components/AuthFrame';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FormEvent, Suspense, useState } from 'react';
@@ -33,8 +35,9 @@ function RegisterForm() {
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [k]: e.target.value });
   return (
     <form className="login" onSubmit={submit}>
-      <Link href="/" className="logo">Ango<span>Gift</span></Link>
-      <p className="muted" style={{ marginTop: 0 }}>{t('register')}</p>
+      <Link href="/" className="logo" aria-label="EntreLaços"><Wordmark size={40} /></Link>
+      <h1>{t('joinUs')}</h1>
+      <p className="muted" style={{ marginTop: 0, marginBottom: 22 }}>{t('register')}</p>
       {error && <div className="alert">{error}</div>}
       <Field label={t('name')}><input value={form.name} onChange={set('name')} autoComplete="name" required minLength={2} /></Field>
       <Field label={t('phone')}><input value={form.phone} onChange={set('phone')} placeholder="923 000 000" inputMode="tel" autoComplete="tel" required /></Field>
@@ -46,6 +49,11 @@ function RegisterForm() {
   );
 }
 
+function Frame() {
+  const { t } = useT();
+  return <AuthFrame a={t('registerArtA')} em={t('registerArtEm')} p={t('registerArtP')}><RegisterForm /></AuthFrame>;
+}
+
 export default function RegisterPage() {
-  return <div className="login-wrap"><Suspense><RegisterForm /></Suspense></div>;
+  return <Suspense><Frame /></Suspense>;
 }

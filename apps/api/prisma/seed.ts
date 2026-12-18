@@ -128,7 +128,7 @@ async function main() {
   const user = (name: string, phone: string, role: 'CUSTOMER' | 'COURIER' | 'ADMIN' = 'CUSTOMER') =>
     prisma.user.create({ data: { name, phone, role, passwordHash } });
 
-  await user('Admin AngoGift', '+244900000001', 'ADMIN');
+  await user('Admin EntreLaços', '+244900000001', 'ADMIN');
   const customer = await user('Ana Domingos', '+244923000001');
   await prisma.address.create({
     data: { userId: customer.id, label: 'Casa', municipality: 'Talatona', neighbourhood: 'Condomínio Jardim de Rosas', street: 'Rua 12, Casa 34', reference: 'Perto da escola Elizângela Filomena', isDefault: true },

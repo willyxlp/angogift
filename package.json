@@ -2,7 +2,7 @@
   "name": "angogift",
   "private": true,
   "version": "0.1.0",
-  "description": "AngoGift: gifts and multi-vendor marketplace for Angola",
+  "description": "EntreLaços: gifts and multi-vendor marketplace for Angola",
   "scripts": {
     "db:up": "docker compose up -d db",
     "dev:api": "pnpm --filter @angogift/api dev",

@@ -1,15 +1,16 @@
+// EntreLaços palette: the heart ribbon runs pink → wine → black.
 export const colors = {
-  brand: '#B3134F',
-  brandDark: '#8A0D3C',
-  brandSoft: '#FBE8EF',
-  gold: '#F2B544',
-  ink: '#1F1B24',
-  muted: '#6B6474',
-  line: '#ECE8EF',
-  bg: '#FAF8FB',
+  brand: '#D81B60',
+  brandDark: '#A3134A',
+  brandSoft: '#FFE6EF',
+  gold: '#FFB547',
+  ink: '#170B12',
+  muted: '#7D6873',
+  line: '#F2E3E9',
+  bg: '#FFF7F8',
   card: '#FFFFFF',
-  ok: '#1F8A4C',
-  warn: '#B7791F',
-  err: '#C53030',
+  ok: '#138A5E',
+  warn: '#B26A00',
+  err: '#C62839',
 };
-export const radius = 14;
+export const radius = 18;

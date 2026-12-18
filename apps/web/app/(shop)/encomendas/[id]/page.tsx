@@ -1,4 +1,5 @@
 'use client';
+import { Confetti } from '@/components/brand';
 import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
@@ -55,7 +56,7 @@ function OrderView() {
       {order && (
         <>
           <nav className="crumbs small"><Link href="/encomendas">{t('myOrders')}</Link> / #{order.number}</nav>
-          {isNew && order.status !== 'AWAITING_PAYMENT' && <div className="alert ok">✅ {t('orderPlaced')}</div>}
+          {isNew && order.status !== 'AWAITING_PAYMENT' && <><Confetti /><div className="alert ok">💝 {t('orderPlaced')}</div></>}
           <div className="two-col">
             <div className="stack">
               <section className="card">

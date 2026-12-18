@@ -31,7 +31,7 @@ export class CourierController {
   @Put('availability') async availability(@CurrentUser() u: AuthUser, @Body() dto: AvailabilityDto) {
     const p = await this.prisma.courierProfile.findUnique({ where: { userId: u.id } });
     if (!p) throw new NotFoundException('Perfil de estafeta não encontrado');
-    if (dto.isOnline && !p.isVerified) throw new BadRequestException('A sua conta ainda não foi verificada pela AngoGift');
+    if (dto.isOnline && !p.isVerified) throw new BadRequestException('A sua conta ainda não foi verificada pela EntreLaços');
     return this.prisma.courierProfile.update({ where: { userId: u.id }, data: { isOnline: dto.isOnline } });
   }
 

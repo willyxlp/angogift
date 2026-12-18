@@ -92,7 +92,7 @@ export default function ProductsPage() {
                 <td>{kz(p.price)}{p.compareAtPrice && <div className="small muted"><s>{kz(p.compareAtPrice)}</s></div>}</td>
                 <td>{p.variants.reduce((s: number, v: any) => s + v.stock, 0)}</td>
                 <td><button className={`btn sm ${p.isAvailable ? '' : 'ghost'}`} onClick={() => toggle(p)}>{p.isAvailable ? 'Sim' : 'Não'}</button></td>
-                <td className="row"><button className="btn ghost sm" onClick={() => edit(p)}>Editar</button><button className="btn ghost sm" onClick={() => archive(p)}>Remover</button></td>
+                <td><div className="row nowrap"><button className="btn ghost sm" onClick={() => edit(p)}>Editar</button><button className="btn ghost sm" onClick={() => archive(p)}>Remover</button></div></td>
               </tr>
             ))}
           </tbody>

@@ -1,12 +1,12 @@
-# Running AngoGift on Supabase
+# Running EntreLaços on Supabase
 
-AngoGift keeps its own backend (`apps/api`, NestJS + Prisma). Supabase provides the
+EntreLaços keeps its own backend (`apps/api`, NestJS + Prisma). Supabase provides the
 **PostgreSQL database** and **Storage** for product photos. The web app and mobile app
 still talk only to the API, so every business rule (payments, stock, order states,
 store permissions) stays in one place.
 
 ```
-Browser / phone  →  AngoGift API (NestJS)  →  Supabase Postgres
+Browser / phone  →  EntreLaços API (NestJS)  →  Supabase Postgres
                                            →  Supabase Storage (photos)
 ```
 
@@ -16,7 +16,7 @@ Browser / phone  →  AngoGift API (NestJS)  →  Supabase Postgres
    Angola that your plan offers (for example `eu-west` or `af-south` if available).
 2. Open **SQL Editor**, paste [`setup.sql`](./setup.sql), change the password in it, and run it.
    This creates a `prisma` database user and the `product-images` bucket.
-3. Under **Project Settings → Data API**, turn the Data API **off**. AngoGift doesn't use it.
+3. Under **Project Settings → Data API**, turn the Data API **off**. EntreLaços doesn't use it.
    (Even if it's left on, the migration `supabase_lockdown` turns on Row Level Security with
    no policies on every table, so the anon key can't read anything.)
 

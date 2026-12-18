@@ -32,25 +32,29 @@ export default function CourierDeliveries() {
 
   return (
     <>
-      <div className="row between" style={{ marginBottom: 12 }}>
-        <h1 style={{ margin: 0 }}>Entregas</h1>
+      <div className="courier-hero">
+        <div>
+          <div className="page-kicker" style={{ color: '#ff9ec0' }}>Olá{user ? `, ${user.name.split(' ')[0]}` : ''} 👋</div>
+          <h1>Entregas</h1>
+          {profile && <div className="small muted">{profile.vehicle}{profile.plate ? ` · ${profile.plate}` : ''} · {activeCount} em curso</div>}
+        </div>
         {profile && (
-          <button className={`btn ${profile.isOnline ? '' : 'ghost'}`} onClick={() => setOnline(!profile.isOnline)} aria-pressed={profile.isOnline}>
-            {profile.isOnline ? '🟢 Disponível' : '⚪ Indisponível'}
+          <button className={`online-switch${profile.isOnline ? ' on' : ''}`} onClick={() => setOnline(!profile.isOnline)} aria-pressed={profile.isOnline}>
+            <i />{profile.isOnline ? 'Disponível' : 'Indisponível'}
           </button>
         )}
       </div>
-      {profile && !profile.isVerified && <div className="alert">A sua conta ainda não foi verificada. A equipa AngoGift entra em contacto.</div>}
+      {profile && !profile.isVerified && <div className="alert">A sua conta ainda não foi verificada. A equipa EntreLaços entra em contacto.</div>}
       {profile && (
         <p className="small muted" style={{ marginTop: 0 }}>
-          {profile.isOnline ? 'Está a receber novas entregas.' : 'Não recebe entregas novas enquanto estiver indisponível.'} · {profile.vehicle}{profile.plate ? ` ${profile.plate}` : ''}
+          {profile.isOnline ? 'Está a receber novas entregas.' : 'Não recebe entregas novas enquanto estiver indisponível.'}
         </p>
       )}
       {error && <div className="alert">{error}</div>}
       <Tabs value={tab} onChange={setTab} options={[['active', `Em curso (${activeCount})`], ['done', 'Concluídas']]} />
       <Loading loading={list.loading && !list.data} error={list.error} />
       {list.data && rows.length === 0 && (
-        <div className="card empty">{tab === 'active' ? 'Sem entregas atribuídas. Quando a AngoGift lhe atribuir uma, aparece aqui.' : 'Ainda sem entregas concluídas.'}</div>
+        <div className="card empty">{tab === 'active' ? 'Sem entregas atribuídas. Quando a EntreLaços lhe atribuir uma, aparece aqui.' : 'Ainda sem entregas concluídas.'}</div>
       )}
       <div className="stack">
         {rows.map((d) => <DeliveryCard key={d.id} d={d} onChanged={list.reload} />)}
