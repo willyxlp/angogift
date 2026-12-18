@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import {
-  ArrayMaxSize, ArrayMinSize, IsBoolean, IsDateString, IsEnum, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, ValidateNested,
+  ArrayMaxSize, ArrayMinSize, IsBoolean, IsNumber, IsDateString, IsEnum, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, ValidateNested,
 } from 'class-validator';
 import { FulfilmentType, OrderStatus, PaymentMethod } from '@prisma/client';
 
@@ -19,6 +19,8 @@ export class CheckoutDto {
   @IsOptional() @IsString() deliveryMunicipality?: string;
   @IsOptional() @IsString() @MaxLength(300) deliveryAddress?: string;
   @IsOptional() @IsString() @MaxLength(300) deliveryReference?: string;
+  @IsOptional() @IsNumber() @Min(-90) @Max(90) deliveryLat?: number;
+  @IsOptional() @IsNumber() @Min(-180) @Max(180) deliveryLng?: number;
   @IsOptional() @IsString() @MaxLength(100) recipientName?: string;
   @IsOptional() @Matches(/^\+?[\d\s]{9,15}$/) recipientPhone?: string;
   @IsOptional() @IsDateString() scheduledFor?: string;

@@ -1,0 +1,78 @@
+# Run by hand (Actions → "Supabase check" → Run workflow) to prove the app works on your
+# Supabase project: applies the migrations, checks Row Level Security, and, only if you
+# choose "reset", wipes the database, loads the demo data and runs the end-to-end tests.
+#
+# Needs repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_DATABASE_URL  session pooler string for the prisma user (see supabase/README.md)
+#   SUPABASE_DIRECT_URL    the same string (port 5432)
+#   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY  optional: also tests a photo upload to Storage
+name: Supabase check
+on:
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: 'Type "reset" to WIPE the database, load demo data and run the full tests. Leave empty to only migrate and check.'
+        required: false
+        default: ''
+
+jobs:
+  supabase:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.SUPABASE_DATABASE_URL }}
+      DIRECT_URL: ${{ secrets.SUPABASE_DIRECT_URL }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_STORAGE_BUCKET: product-images
+      JWT_SECRET: supabase-check-secret
+      MCX_PROVIDER: sandbox
+      MCX_WEBHOOK_SECRET: supabase-check-webhook
+    steps:
+      - name: Secrets are set
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$DIRECT_URL" ]; then
+            echo "::error::Add SUPABASE_DATABASE_URL and SUPABASE_DIRECT_URL as repository secrets first (see supabase/README.md)."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Apply migrations
+        working-directory: apps/api
+        run: npx prisma migrate deploy
+      - name: Check Row Level Security is on for every table
+        working-directory: apps/api
+        run: |
+          cat > /tmp/rls.ts <<'EOF'
+          import { PrismaClient } from '@prisma/client';
+          const prisma = new PrismaClient();
+          (async () => {
+            const rows = await prisma.$queryRaw<{ tablename: string; rowsecurity: boolean }[]>`
+              select tablename, rowsecurity from pg_tables where schemaname = 'public'`;
+            const off = rows.filter((r) => !r.rowsecurity && r.tablename !== '_prisma_migrations');
+            console.log(`${rows.length} tables, RLS off on: ${off.map((r) => r.tablename).join(', ') || 'none'}`);
+            await prisma.$disconnect();
+            if (off.length) process.exit(1);
+          })();
+          EOF
+          cp /tmp/rls.ts ./rls-check.ts && npx ts-node --transpile-only rls-check.ts; status=$?; rm -f rls-check.ts; exit $status
+      - name: Reset, seed and run the end-to-end tests
+        if: ${{ github.event.inputs.reset == 'reset' }}
+        run: |
+          (cd apps/api && npx prisma db seed)
+          pnpm --filter @angogift/api test
+      - name: Upload a photo to Supabase Storage
+        if: ${{ env.SUPABASE_URL != '' && env.SUPABASE_SERVICE_ROLE_KEY != '' }}
+        run: |
+          printf '\x89PNG\r\n\x1a\n' > /tmp/check.png
+          path="checks/github-actions-$GITHUB_RUN_ID.png"
+          code=$(curl -s -o /tmp/up.json -w '%{http_code}' -X POST "$SUPABASE_URL/storage/v1/object/$SUPABASE_STORAGE_BUCKET/$path" \
+            -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H 'Content-Type: image/png' --data-binary @/tmp/check.png)
+          echo "upload: $code $(cat /tmp/up.json)"
+          test "$code" = 200
+          curl -s -X DELETE "$SUPABASE_URL/storage/v1/object/$SUPABASE_STORAGE_BUCKET/$path" \
+            -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" > /dev/null

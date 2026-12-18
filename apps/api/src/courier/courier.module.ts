@@ -14,7 +14,7 @@ class AvailabilityDto { @IsBoolean() isOnline: boolean; }
  */
 const courierOrderSelect = {
   id: true, number: true, status: true, fulfilment: true, scheduledFor: true, windowLabel: true,
-  deliveryMunicipality: true, deliveryAddress: true, deliveryReference: true, recipientName: true, recipientPhone: true,
+  deliveryMunicipality: true, deliveryAddress: true, deliveryReference: true, deliveryLat: true, deliveryLng: true, recipientName: true, recipientPhone: true,
   isGift: true, notes: true, total: true,
   customer: { select: { name: true, phone: true } },
   store: { select: { name: true, phone: true, address: true, municipality: true } },

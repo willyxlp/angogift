@@ -138,7 +138,7 @@ export default function OrderScreen() {
               </View>
             )}
             {order.fulfilment === 'PICKUP' && (
-              <View style={s.card}><Text style={s.h2}>🏪 {t('pickup')}</Text><Text style={{ color: colors.ink }}>{order.store.address}</Text><Text style={s.muted}>{order.store.phone}</Text></View>
+              <View style={s.card}><Text style={s.h2}>🏪 {t('pickup')}</Text><Text style={{ color: colors.ink }}>{order.store.address}</Text></View>
             )}
           </ScrollView>
         )}

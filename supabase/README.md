@@ -68,3 +68,12 @@ these settings the portal falls back to pasting image links.
   URL ending in `/v1`.
 - Keep `MCX_PROVIDER=sandbox` until real Multicaixa Express credentials exist. The
   "Simular aprovação" test buttons only appear while the API is in sandbox mode.
+
+## 5. Check it from GitHub (no local setup)
+
+Add the connection strings as repository secrets (**Settings → Secrets and variables → Actions**):
+`SUPABASE_DATABASE_URL`, `SUPABASE_DIRECT_URL`, and optionally `SUPABASE_URL` and
+`SUPABASE_SERVICE_ROLE_KEY`. Then **Actions → Supabase check → Run workflow**. It applies the
+migrations, checks Row Level Security on every table and, if Storage secrets are set, uploads and
+deletes a test photo. Type `reset` in the box only for a test project: it wipes the database,
+loads the demo data and runs the full end-to-end tests against Supabase.

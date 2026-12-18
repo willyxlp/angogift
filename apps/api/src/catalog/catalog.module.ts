@@ -25,6 +25,12 @@ const productCard = {
   category: { select: { slug: true, namePt: true, nameEn: true } },
 } satisfies Prisma.ProductSelect;
 
+/** What anyone may see about a store: no phone (customers use the chat), tax number or commission. */
+const publicStore = {
+  id: true, slug: true, name: true, description: true, logoUrl: true, coverUrl: true, municipality: true,
+  isFeatured: true, offersPickup: true, offersStoreDelivery: true, offersPlatformDelivery: true,
+} satisfies Prisma.StoreSelect;
+
 /** Only products from approved stores, not removed by admin, are ever public. */
 const visible: Prisma.ProductWhereInput = { isRemoved: false, store: { status: 'APPROVED' } };
 
@@ -38,7 +44,7 @@ export class CatalogService {
       this.prisma.category.findMany({ orderBy: { sortOrder: 'asc' } }),
       this.upcomingOccasions(),
       this.prisma.product.findMany({ where: { ...visible, isAvailable: true }, orderBy: { popularity: 'desc' }, take: 10, select: productCard }),
-      this.prisma.store.findMany({ where: { status: 'APPROVED', isFeatured: true }, take: 8 }),
+      this.prisma.store.findMany({ where: { status: 'APPROVED', isFeatured: true }, take: 8, select: publicStore }),
       this.prisma.product.findMany({ where: { ...visible, isAvailable: true, isFeatured: true }, take: 10, select: productCard }),
     ]);
     const nearbyStores = municipality
@@ -48,6 +54,7 @@ export class CatalogService {
             OR: [{ municipality }, { serviceZones: { some: { zone: { municipality } } } }],
           },
           take: 10,
+          select: publicStore,
         })
       : [];
     return { banners, categories, occasions, popular, nearbyStores, recommended, featuredStores };
@@ -137,7 +144,7 @@ export class CatalogService {
     const store = await this.prisma.store.findFirst({
       where: { slug, status: 'APPROVED' },
       select: {
-        id: true, slug: true, name: true, description: true, logoUrl: true, coverUrl: true, phone: true,
+        id: true, slug: true, name: true, description: true, logoUrl: true, coverUrl: true,
         municipality: true, address: true, openingHours: true, policies: true, giftWrapFee: true,
         offersPickup: true, offersStoreDelivery: true, offersPlatformDelivery: true, minOrderValue: true,
         products: { where: { isRemoved: false }, select: productCard, orderBy: { popularity: 'desc' } },
@@ -159,7 +166,7 @@ export class CatalogController {
   @Get('zones') zones() { return this.prisma.deliveryZone.findMany({ where: { isActive: true }, orderBy: { municipality: 'asc' } }); }
   @Get('products') search(@Query() dto: SearchDto) { return this.catalog.search(dto); }
   @Get('products/:id') product(@Param('id') id: string, @CurrentUser() user?: AuthUser) { return this.catalog.product(id, user); }
-  @Get('stores') stores() { return this.prisma.store.findMany({ where: { status: 'APPROVED' }, orderBy: [{ isFeatured: 'desc' }, { name: 'asc' }] }); }
+  @Get('stores') stores() { return this.prisma.store.findMany({ where: { status: 'APPROVED' }, orderBy: [{ isFeatured: 'desc' }, { name: 'asc' }], select: publicStore }); }
   @Get('stores/:slug') store(@Param('slug') slug: string) { return this.catalog.store(slug); }
 }
 

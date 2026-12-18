@@ -171,6 +171,8 @@ export class OrdersService {
           deliveryMunicipality: dto.fulfilment === 'PICKUP' ? null : dto.deliveryMunicipality,
           deliveryAddress: dto.fulfilment === 'PICKUP' ? null : dto.deliveryAddress,
           deliveryReference: dto.deliveryReference,
+          deliveryLat: dto.fulfilment === 'PICKUP' ? null : dto.deliveryLat ?? null,
+          deliveryLng: dto.fulfilment === 'PICKUP' ? null : dto.deliveryLng ?? null,
           recipientName: dto.recipientName,
           recipientPhone: dto.recipientPhone,
           scheduledFor: dto.scheduledFor ? new Date(dto.scheduledFor) : null,
@@ -208,7 +210,8 @@ export class OrdersService {
       where: { id },
       include: {
         items: true,
-        store: { select: { id: true, name: true, slug: true, phone: true, address: true, municipality: true } },
+        // No store phone: customers reach stores through the in-app chat.
+        store: { select: { id: true, name: true, slug: true, address: true, municipality: true } },
         payments: { orderBy: { createdAt: 'desc' }, select: { id: true, method: true, status: true, amount: true, providerReference: true, createdAt: true, confirmedAt: true } },
         events: { orderBy: { createdAt: 'asc' } },
         delivery: { include: { courier: { select: { id: true, name: true, phone: true } } } },

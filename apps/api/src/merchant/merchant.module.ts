@@ -91,7 +91,7 @@ class CouponDto {
 /** Order fields store staff can see. No delivery code: it's the customer's proof of delivery. */
 const merchantOrderSelect = {
   id: true, number: true, status: true, fulfilment: true, createdAt: true, scheduledFor: true, windowLabel: true,
-  deliveryMunicipality: true, deliveryAddress: true, deliveryReference: true, recipientName: true, recipientPhone: true,
+  deliveryMunicipality: true, deliveryAddress: true, deliveryReference: true, deliveryLat: true, deliveryLng: true, recipientName: true, recipientPhone: true,
   isGift: true, giftMessage: true, giftWrap: true, notes: true, hideSender: true,
   subtotal: true, discount: true, deliveryFee: true, giftWrapFee: true, total: true, commission: true, storeEarnings: true,
   rejectReason: true,

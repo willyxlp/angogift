@@ -15,6 +15,8 @@ import { MerchantModule } from './merchant/merchant.module';
 import { CourierModule } from './courier/courier.module';
 import { AdminModule } from './admin/admin.module';
 import { UploadsModule } from './uploads/uploads.module';
+import { ChatModule } from './chat/chat.module';
+import { GeoModule } from './geo/geo.module';
 
 @Controller()
 class HealthController {
@@ -51,6 +53,8 @@ class PublicConfigController {
     CourierModule,
     AdminModule,
     UploadsModule,
+    ChatModule,
+    GeoModule,
   ],
   controllers: [HealthController, PublicConfigController],
   providers: [
