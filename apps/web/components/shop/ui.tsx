@@ -1,0 +1,100 @@
+'use client';
+import Link from 'next/link';
+import { cloneElement, ReactElement, ReactNode, useId } from 'react';
+import { useT } from '@/lib/i18n';
+
+export type ProductCardData = {
+  id: string; name: string; price: number; compareAtPrice?: number | null; images: string[]; isAvailable?: boolean;
+  store: { name: string; slug?: string; municipality?: string };
+};
+
+export const CAT_EMOJI: Record<string, string> = {
+  flower: '💐', cake: '🎂', candy: '🍫', sparkles: '✨', pen: '✍️', basket: '🧺', shirt: '👗', phone: '📱', home: '🏠',
+};
+
+export function ProductCard({ p }: { p: ProductCardData }) {
+  const { kz, t } = useT();
+  return (
+    <Link href={`/produto/${p.id}`} className="pcard">
+      <div className="pimg">
+        {p.images[0] ? <img src={p.images[0]} alt={p.name} loading="lazy" /> : <div className="noimg">🎁</div>}
+        {p.isAvailable === false && <span className="soldout">{t('outOfStock')}</span>}
+        {!!p.compareAtPrice && p.compareAtPrice > p.price && <span className="sale">−{Math.round((1 - p.price / p.compareAtPrice) * 100)}%</span>}
+      </div>
+      <div className="pname">{p.name}</div>
+      <div className="pstore">{p.store.name}</div>
+      <div className="pprice">
+        <b>{kz(p.price)}</b>
+        {!!p.compareAtPrice && <s>{kz(p.compareAtPrice)}</s>}
+      </div>
+    </Link>
+  );
+}
+
+export function ProductGrid({ items }: { items: ProductCardData[] }) {
+  return <div className="pgrid">{items.map((p) => <ProductCard key={p.id} p={p} />)}</div>;
+}
+
+export function Section({ title, href, children }: { title: string; href?: string; children: ReactNode }) {
+  const { t } = useT();
+  return (
+    <section className="section">
+      <div className="section-head">
+        <h2>{title}</h2>
+        {href && <Link href={href}>{t('seeAll')} →</Link>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+export function Rail({ items }: { items: ProductCardData[] }) {
+  return <div className="rail">{items.map((p) => <ProductCard key={p.id} p={p} />)}</div>;
+}
+
+export function StoreCard({ s }: { s: { slug: string; name: string; logoUrl?: string | null; coverUrl?: string | null; municipality: string; description?: string } }) {
+  return (
+    <Link href={`/loja/${s.slug}`} className="scard">
+      <div className="scover" style={s.coverUrl ? { backgroundImage: `url(${s.coverUrl})` } : undefined} />
+      <div className="sbody">
+        {s.logoUrl ? <img className="slogo" src={s.logoUrl} alt="" /> : <div className="slogo noimg">🏪</div>}
+        <div>
+          <div className="sname">{s.name}</div>
+          <div className="small muted">📍 {s.municipality}</div>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+export function Chip({ on, onClick, children, disabled }: { on?: boolean; onClick?: () => void; children: ReactNode; disabled?: boolean }) {
+  return <button type="button" className={`chip${on ? ' on' : ''}`} onClick={onClick} disabled={disabled}>{children}</button>;
+}
+
+export function State({ loading, error, onRetry, children }: { loading?: boolean; error?: string | null; onRetry?: () => void; children?: ReactNode }) {
+  const { t } = useT();
+  if (error) return <div className="empty">{error}{onRetry && <div style={{ marginTop: 10 }}><button className="btn ghost" onClick={onRetry}>{t('retry')}</button></div>}</div>;
+  if (loading) return <div className="empty"><span className="spinner" /> {t('loading')}</div>;
+  return <>{children}</>;
+}
+
+export function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: ReactNode }) {
+  return (
+    <label className="toggle">
+      <span>{label}</span>
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <i />
+    </label>
+  );
+}
+
+/** Label + control, linked by id so screen readers (and tests) find the field by its label. */
+export function Field({ label, className, children }: { label: ReactNode; className?: string; children: ReactElement<{ id?: string }> }) {
+  const id = useId();
+  return (
+    <div className={`field${className ? ` ${className}` : ''}`}>
+      <label htmlFor={id}>{label}</label>
+      {cloneElement(children, { id })}
+    </div>
+  );
+}

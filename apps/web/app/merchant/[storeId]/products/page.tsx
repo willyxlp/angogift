@@ -2,7 +2,7 @@
 import { FormEvent, useState } from 'react';
 import { Loading, Modal } from '@/components/ui';
 import { useStore } from '@/components/merchant/store-context';
-import { api } from '@/lib/api';
+import { api, uploadStoreImage } from '@/lib/api';
 import { useApi } from '@/lib/hooks';
 import { kz } from '@/lib/format';
 
@@ -16,6 +16,23 @@ export default function ProductsPage() {
   const occs = useApi<any[]>('/catalog/occasions');
   const [editing, setEditing] = useState<(typeof blank & { id?: string }) | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const config = useApi<{ imageUploads: boolean }>('/config');
+
+  async function upload(files: FileList | null) {
+    if (!files?.length || !editing) return;
+    setUploading(true);
+    setError(null);
+    try {
+      const urls: string[] = [];
+      for (const f of Array.from(files)) urls.push(await uploadStoreImage(store.id, f));
+      setEditing((e) => (e ? { ...e, images: [...e.images.filter(Boolean), ...urls] } : e));
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setUploading(false);
+    }
+  }
 
   function edit(p: any) {
     setError(null);
@@ -97,11 +114,30 @@ export default function ProductsPage() {
               <div className="field"><label>Preço (Kz)</label><input type="number" min={1} required value={editing.price || ''} onChange={(e) => set({ price: +e.target.value })} /></div>
               <div className="field"><label>Preço antes da promoção (opcional)</label><input type="number" min={0} value={editing.compareAtPrice ?? ''} onChange={(e) => set({ compareAtPrice: e.target.value ? +e.target.value : null })} /></div>
             </div>
-            <div className="field"><label>Fotografias (links)</label>
-              {editing.images.map((url, i) => (
-                <input key={i} style={{ marginBottom: 6 }} value={url} placeholder="https://…" onChange={(e) => set({ images: editing.images.map((x, j) => (j === i ? e.target.value : x)) })} />
-              ))}
-              <button type="button" className="btn ghost sm" onClick={() => set({ images: [...editing.images, ''] })}>+ Foto</button>
+            <div className="field"><label>Fotografias</label>
+              {editing.images.some(Boolean) && (
+                <div className="row" style={{ marginBottom: 8 }}>
+                  {editing.images.filter(Boolean).map((url) => (
+                    <div key={url} className="photo">
+                      <img src={url} alt="" />
+                      <button type="button" title="Remover" onClick={() => set({ images: editing.images.filter((x) => x !== url) })}>×</button>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {config.data?.imageUploads && (
+                <label className="btn ghost sm upload">
+                  {uploading ? 'A enviar…' : '📷 Carregar fotos'}
+                  <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden disabled={uploading} onChange={(e) => { upload(e.target.files); e.target.value = ''; }} />
+                </label>
+              )}
+              <details style={{ marginTop: 6 }}>
+                <summary className="small muted">Ou colar links de imagens</summary>
+                {editing.images.map((url, i) => (
+                  <input key={i} style={{ margin: '6px 0 0' }} value={url} placeholder="https://…" onChange={(e) => set({ images: editing.images.map((x, j) => (j === i ? e.target.value : x)) })} />
+                ))}
+                <button type="button" className="btn ghost sm" style={{ marginTop: 6 }} onClick={() => set({ images: [...editing.images, ''] })}>+ Link</button>
+              </details>
             </div>
             <div className="field"><label>Opções (tamanho, sabor, cor…)</label>
               {editing.variants.map((v, i) => (
@@ -125,7 +161,7 @@ export default function ProductsPage() {
               </div>
             </div>
             <label className="row" style={{ fontWeight: 400 }}><input type="checkbox" style={{ width: 'auto' }} checked={editing.isPersonalizable} onChange={(e) => set({ isPersonalizable: e.target.checked })} /> O cliente pode personalizar (nome, mensagem…)</label>
-            <div className="row" style={{ marginTop: 16 }}><button className="btn">Guardar</button></div>
+            <div className="row" style={{ marginTop: 16 }}><button className="btn" disabled={uploading}>Guardar</button></div>
           </form>
         </Modal>
       )}
