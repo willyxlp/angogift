@@ -5,6 +5,7 @@ import { api, getToken, setToken } from './api';
 export type Me = {
   id: string; name: string; phone: string; email: string | null; role: 'CUSTOMER' | 'COURIER' | 'ADMIN'; locale: string;
   memberships: { role: string; store: { id: string; name: string; slug: string; status: string } }[];
+  courierProfile?: { vehicle: string; plate: string | null; isVerified: boolean; isOnline: boolean } | null;
 };
 
 const Ctx = createContext<{ user: Me | null; ready: boolean; refresh: () => Promise<void>; signIn: (token: string, user: Me) => void; signOut: () => void }>(null as never);
@@ -42,6 +43,7 @@ export const useSession = () => useContext(Ctx);
 /** Where a user lands after logging in when no page asked for them. */
 export function homeFor(u: Me) {
   if (u.role === 'ADMIN') return '/admin';
+  if (u.role === 'COURIER') return '/estafeta';
   if (u.memberships.length) return '/merchant';
   return '/';
 }

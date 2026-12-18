@@ -61,6 +61,7 @@ export class AuthService {
       select: {
         id: true, name: true, phone: true, email: true, role: true, locale: true,
         memberships: { select: { role: true, store: { select: { id: true, name: true, slug: true, status: true } } } },
+        courierProfile: { select: { vehicle: true, plate: true, isVerified: true, isOnline: true } },
       },
     });
   }

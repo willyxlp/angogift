@@ -84,6 +84,7 @@ export function Header() {
                   <Link href="/mensagens">{t('messages')}</Link>
                   <Link href="/conta?tab=favorites">{t('favorites')}</Link>
                   {user.memberships.length > 0 && <Link href="/merchant">{t('storePortal')}</Link>}
+                  {user.role === 'COURIER' && <Link href="/estafeta">{t('courierPortal')}</Link>}
                   {user.role === 'ADMIN' && <Link href="/admin">{t('admin')}</Link>}
                   <button onClick={() => { signOut(); router.push('/'); }}>{t('logout')}</button>
                 </div>

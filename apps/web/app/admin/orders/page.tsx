@@ -98,7 +98,7 @@ function AdminOrderModal({ id, onClose, onChanged }: { id: string; onClose: () =
               <div className="row" style={{ flexWrap: 'nowrap' }}>
                 <select value={courierId} onChange={(e) => setCourierId(e.target.value)}>
                   <option value="">Escolher estafeta…</option>
-                  {couriers.data?.map((c) => <option key={c.id} value={c.id}>{c.name} {c.courierProfile?.isOnline ? '🟢' : '⚪'} ({c._count.courierDeliveries} ativas)</option>)}
+                  {couriers.data?.filter((c) => c.courierProfile?.isVerified).map((c) => <option key={c.id} value={c.id}>{c.name} {c.courierProfile?.isOnline ? '🟢' : '⚪'} ({c._count.courierDeliveries} ativas)</option>)}
                 </select>
                 <button className="btn" disabled={!courierId} onClick={() => run(() => api(`/admin/orders/${id}/assign`, { body: { courierId } }))}>Atribuir</button>
               </div>

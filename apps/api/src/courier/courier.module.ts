@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Module, NotFoundException, Param, Post, Put } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, Module, NotFoundException, Param, Post, Put } from '@nestjs/common';
 import { IsBoolean } from 'class-validator';
 import { PrismaService } from '../prisma.service';
 import { AuthUser, CurrentUser, Roles } from '../common/auth';
@@ -19,6 +19,7 @@ const courierOrderSelect = {
   customer: { select: { name: true, phone: true } },
   store: { select: { name: true, phone: true, address: true, municipality: true } },
   items: { select: { name: true, variantName: true, quantity: true } },
+  giftWrap: true, hideSender: true,
   payments: { select: { method: true, status: true } },
 } as const;
 
@@ -27,7 +28,10 @@ const courierOrderSelect = {
 export class CourierController {
   constructor(private prisma: PrismaService, private orders: OrdersService) {}
 
-  @Put('availability') availability(@CurrentUser() u: AuthUser, @Body() dto: AvailabilityDto) {
+  @Put('availability') async availability(@CurrentUser() u: AuthUser, @Body() dto: AvailabilityDto) {
+    const p = await this.prisma.courierProfile.findUnique({ where: { userId: u.id } });
+    if (!p) throw new NotFoundException('Perfil de estafeta não encontrado');
+    if (dto.isOnline && !p.isVerified) throw new BadRequestException('A sua conta ainda não foi verificada pela AngoGift');
     return this.prisma.courierProfile.update({ where: { userId: u.id }, data: { isOnline: dto.isOnline } });
   }
 

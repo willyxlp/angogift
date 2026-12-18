@@ -30,6 +30,7 @@ The courier app from the concept is Phase 2. Couriers already have API endpoints
 | `/conta` | Profile and language, saved addresses (with a map pin), favourites, important dates, notifications, my stores |
 | `/vender` | Store application (an admin approves it in `/admin/stores`) |
 | `/login`, `/registar` | One login for everyone; customers land in the shop, store staff in `/merchant`, admins in `/admin` |
+| `/estafeta`, `/estafeta/ganhos` | Delivery operator (courier) portal: assigned deliveries with pickup and drop-off, map pin, call buttons, one-tap next step (picked up, on the way, delivered with the customer's code), cash to collect, available/unavailable switch, earnings. Admins add and verify operators in `/admin/couriers` |
 | `/merchant/*`, `/admin/*` | Store portal (with a **Mensagens** inbox, and the delivery pin on each order) and admin dashboard |
 
 Portuguese by default with an **EN** switch in the header. All data goes through the API.
@@ -180,7 +181,7 @@ These are listed in the concept and left for later phases or need decisions firs
 - A real Multicaixa Express adapter (needs provider access, see above).
 - Push notifications (Firebase). Notifications are stored and shown in-app; `NotificationService` is the hook.
 - Chat in the mobile app (the web app has it), photos in chat, and live chat updates (pages poll).
-- Courier mobile app, live courier tracking on the map, automatic courier assignment (Phase 2).
+- Live courier tracking on the map and automatic courier assignment (Phase 2). The courier portal is in the web app; the mobile app is still customer-only.
 - Multi-store checkout (Phase 2, after single-store is reliable).
 - Settlement payouts to stores. Earnings and settlements are calculated and shown, payouts are manual.
 - Reviews, support tickets, sponsored listings, subscriptions (Phase 3).
